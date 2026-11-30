@@ -1,0 +1,870 @@
+%%------------------ Package -------------------------
+\documentclass[11pt,a4paper,fleqn]{cas-sc}
+
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[vietnamese,english]{babel} 
+
+\usepackage{amsmath}
+\usepackage{booktabs,longtable}
+\usepackage{caption}
+\usepackage{tabularx}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\usepackage{tikz}
+\usepackage{natbib}
+\usepackage{indentfirst}
+\pgfplotsset{compat=1.18}
+\def\tsc#1{\csdef{#1}{\textsc{\lowercase{#1}}\xspace}}
+\tsc{WGM}
+\tsc{QE}
+\tsc{EP}
+\tsc{PMS}
+\tsc{BEC}
+\tsc{DE}
+
+%--------------space for section -----------------
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2ex \@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\Large\bfseries}}
+
+\renewcommand{\subsection}{\@startsection{subsection}{2}%
+  {1em}%
+  {-2ex \@plus -1ex \@minus -.2ex}%
+  {1ex \@plus .2ex}%
+  {\normalfont\large\bfseries}} 
+
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}%
+  {2em}%
+  {-2ex \@plus -1ex \@minus -.2ex}%
+  {1ex \@plus .2ex}%
+  {\normalfont\bfseries}} 
+\makeatother
+
+%% ------------------- Start Document ----------------
+
+\begin{document}
+
+% ------------- Title Page -------------------
+\begin{titlepage}
+    \centering
+
+    \vspace*{1.5cm}
+
+    {\Large\bfseries VIETNAM NATIONAL UNIVERSITY, HANOI\par}
+    \vspace{0.5cm}
+    {\large UNIVERSITY OF ENGINEERING AND TECHNOLOGY\par}
+
+    \vspace{2.5cm}
+
+    {\Large\bfseries COURSE PROJECT REPORT\par}
+    \vspace{1cm}
+
+    {\LARGE\bfseries
+    SAT-Based Exact Approaches for the Cyclic Bandwidth Minimization Problem\par}
+
+    \vspace{1.5cm}
+
+    {\large Course: Problems in Computer Science \par }
+     {\large Class: 2627I\_INT3011E\_4 \par}
+
+    \vfill
+
+    \begin{tabular}{rl}
+        Student: & Tuong Gia Han - 24021461 \\
+        Instructor: & Dr. To Van Khanh \\
+        Academic Year: & 2026
+    \end{tabular}
+
+    \vspace{1.5cm}
+\end{titlepage}
+
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+
+% Short title / authors
+\shorttitle{SAT-Based Approaches for the CBMP}
+\shortauthors{Tường Gia Hân}
+
+% Main title of the paper
+\title [mode = title] {\bfseries SAT-Based Exact Approaches for the Cyclic Bandwidth Minimization Problem}
+\tnotemark[1]
+
+\tnotetext[1]{Bản báo cáo này được sử dụng để nộp Bài tập lớn 2 cho lớp Các vấn đề trong Khoa Học Máy Tính}
+
+% Author
+\author{Tường Gia Hân}
+\credit{Tác giả của bài báo cáo}
+
+
+% Here goes the abstract
+\begin{abstract}
+Bài báo cáo này nghiên cứu bài toán Cyclic Bandwidth Minimization Problem (CBMP) - một bài toán tối ưu tổ hợp trên đồ thị, nhằm tìm cách sắp xếp các đỉnh trên một chu trình sao cho khoảng cách tuần hoàn lớn nhất giữa hai đầu mút của mọi cạnh được tối thiểu hóa. Bài báo cáo triển khai hai phương pháp SAT Encoding: Pairwise Encoding và Order Encoding và 4 bộ giải tối ưu CPLEX CP, CPLEX MIP, Gurobi và CP-SAT. Các phương pháp được đánh giá trên bộ dữ liệu gồm 113 instances thuộc nhiều họ đồ thị khác nhau, nhằm so sánh khả năng tìm nghiệm khả thi, chứng minh tính tối ưu và hiệu năng giải. Báo cáo cung cấp một nghiên cứu thực nghiệm về các phương pháp giải chính xác cho CBMP, đồng thời phân tích ưu điểm, hạn chế và sự khác biệt giữa các cách tiếp cận SAT-based và các bộ giải tối ưu hóa hiện đại.
+\end{abstract}
+
+\begin{keywords}
+CBMP \sep SAT Encoding \sep Solver
+\end{keywords}
+
+\maketitle
+
+%% ----------------- First section ---------------
+\section{Introduction}
+Các bài toán tối ưu trên đồ thị đóng vai trò quan trọng trong việc nghiên cứu và thiết kế các cấu trúc mạng, khi những yêu cầu về kết nối, bố trí và sử dụng tài nguyên cần được đáp ứng đồng thời. Một hướng nghiên cứu trong lĩnh vực này là các bài toán sắp xếp đỉnh, trong đó cấu trúc của đồ thị được ánh xạ lên một không gian bố trí nhất định nhằm tối ưu hóa một tiêu chí liên quan đến các cạnh. Những bài toán như vậy thường có không gian nghiệm lớn, khiến việc tìm kiếm lời giải hiệu quả và xác định tính tối ưu trở thành một thách thức đáng kể.
+
+Trong các bài toán bố trí dạng chu trình, cấu trúc vòng cung cấp một mô hình phù hợp cho những hệ thống mà các vị trí được kết nối theo dạng tuần hoàn. Bài toán Cyclic Bandwidth Minimization Problem (CBMP) nghiên cứu việc sắp xếp các đỉnh của một đồ thị trên cấu trúc chu trình với mục tiêu tối thiểu hóa băng thông chu trình \citep{leung1984, ren2020nils}. Khác với các bài toán bố trí tuyến tính, cấu trúc chu trình cho phép các vị trí ở hai đầu thứ tự tuyến tính được xem là gần nhau thông qua điểm nối giữa hai đầu chu trình. Đặc điểm này tạo nên những khác biệt trong cách đánh giá các phép gán đỉnh và khiến việc xây dựng mô hình giải chính xác cho CBMP trở thành một hướng nghiên cứu đáng quan tâm.
+
+Một khó khăn quan trọng khi giải CBMP là không chỉ tìm được một cách sắp xếp thỏa mãn các ràng buộc, mà còn xác định liệu cách sắp xếp đó có đạt giá trị tối ưu hay không. Khi kích thước đồ thị tăng, việc tìm kiếm và chứng minh nghiệm tối ưu có thể trở nên tốn kém về thời gian và tài nguyên tính toán. Do đó, việc nghiên cứu các phương pháp giải chính xác với những cách biểu diễn và mô hình hóa khác nhau có thể giúp đánh giá khả năng giải bài toán trên các instance có đặc điểm và kích thước đa dạng.
+
+Trong báo cáo này, phương pháp SAT-based được nghiên cứu thông qua hai cách mã hóa, Pairwise Encoding và Order Encoding. Cả hai phương pháp đều chuyển CBMP thành các bài toán quyết định SAT, nhưng sử dụng cách biểu diễn và xây dựng ràng buộc khác nhau, từ đó có thể ảnh hưởng đến kích thước công thức và hiệu năng của SAT solver. Để đánh giá các phương pháp này trong một bối cảnh rộng hơn, báo cáo đồng thời triển khai và so sánh với bốn bộ giải tối ưu bao gồm CPLEX CP, CPLEX MIP, Gurobi và CP-SAT. Thực nghiệm được thực hiện trên 113 instances thuộc nhiều họ đồ thị, tập trung vào khả năng tìm nghiệm khả thi, chứng minh tính tối ưu và thời gian giải của từng phương pháp.
+
+Bài báo cáo có những nội dung chính như sau:
+\begin{itemize}
+    \item Xây dựng hai phương pháp SAT encodings, Pairwise Encoding và Order Encoding, cho CBMP.
+    \item Triển khai bốn bộ giải tối ưu hóa làm các phương pháp đối chiếu với những cách mô hình hóa khác nhau.
+    \item Thực hiện đánh giá thực nghiệm trên một bộ benchmark gồm 113 instances, phân tích kết quả theo phương pháp giải và theo các họ đồ thị.
+    \item So sánh khả năng tìm nghiệm, chứng minh tính tối ưu và hiệu năng thực nghiệm, từ đó nhận xét về ưu điểm và hạn chế của các phương pháp được nghiên cứu.
+\end{itemize}
+
+Phần còn lại của báo cáo được tổ chức như sau. Section 2 trình bày bài toán Cyclic Bandwidth Minimization Problem, các tính chất cơ bản và mô hình bài toán quyết định. Section 3 giới thiệu hai phương pháp SAT Encoding được sử dụng. Section 4 mô tả các bộ giải cơ sở và cách mô hình hóa CBMP trên từng solver. Section 5 trình bày kết quả thực nghiệm và phân tích hiệu năng của các phương pháp. Cuối cùng, Section 6 tổng kết những kết quả chính và đưa ra một số hướng phát triển trong tương lai.
+%% --------------- Second Section ------------
+\section{The Cyclic Bandwidth Minimization Problem }
+
+\subsection{Problem definition}
+Đặt $G=(V,E)$ là một đồ thị hữu hạn, vô hướng đơn có $n=|V| \ge 2$ là số đỉnh và $m = |E|$ là số cạnh. Ta có ánh xạ song ánh $\varphi: V \to \{ 0, 1, ..., n-1 \}$, tức là đặt các đỉnh lên chu trình chủ $C_n$, mỗi đỉnh nhận đúng một nhãn và mỗi nhãn chỉ được dùng một lần.
+
+Khoảng cách chu kỳ với hai đỉnh u và v là:
+\begin{equation}
+    d_c(u,v) = min(|\varphi(u)-\varphi(v)|, n-|\varphi(u)-\varphi(v)|)
+\end{equation}
+
+Khoảng cách $d_c(u,v)$ là số cạnh trên đường đi ngắn nhất giữa hai vị trí u và v tương ứng trên chu trình $C_n$ , hay còn là số bước ít nhất để đi từ u đến v dọc theo chu kỳ theo hướng ngắn hơn. Ví dụ: Với $n=8$, xét hai đỉnh có nhãn 1 và 6, khoảng cách tuyến tính là 5 nhưng khoảng cách vòng tròn là: $d_c(u,v) = min(5,8-5) = 3$.
+    
+Băng thông chu kỳ của $\varphi$ là khoảng cách lớn nhất trong tất cả các cạnh:
+\begin{equation}
+    B_c(G,\varphi) = max_{uv \in E} d_c(\varphi(u),\varphi(v))
+\end{equation}
+    
+với quy ước $B_c(G,\varphi) = 0$ nếu $E= \emptyset$. Băng thông chu kỳ của đồ thị G là $B^{*}_c(G) = min_{\varphi}B_c(G,\varphi)$, giá trị nhỏ nhất lấy trên tất cả $n!$ phép gán nhãn.
+
+Cho đồ thị G, bài toán Cyclic Bandwidth Minimization, hay còn là bài toán tối thiểu hoá độ rộng băng thông chu trình yêu cầu tìm một phép gán nhãn đỉnh tối ưu sao cho băng thông vòng của đồ thị đạt giá trị nhỏ nhất. Tương ứng, bài toán quyết định với một ngưỡng nguyên $K$ xác định liệu có tồn tại phép gán nhãn nào thỏa mãn $(B_c(G,\varphi)\le K$) hay không \citep{leung1984, ren2020nils}. Dạng bài toán quyết định tương ứng, với số nguyên K cho trước đặt câu hỏi: Liệu tồn tại một cách đánh số đỉnh nào sao cho độ rộng băng thông vòng của đồ thị không vượt quá K hay không.
+
+Về mặt trực quan, phép gán nhãn $\varphi$ đặt n đỉnh lên n vị trí trên một vòng, mỗi đỉnh chiếm một vị trí. Mỗi cạnh của G là một cặp đỉnh cần kết nối với nhau, và $d_c$ đếm số bước ngắn nhất (hops) giữa hai vị trí dọc theo chu trình. Độ rộng băng thông vòng là khoảng cách lớn nhất tính trên tất cả các cạnh, và bài toán yêu cầu tìm cách xếp chỗ sao cho trường hợp xấu nhất này là nhỏ nhất có thể. Đây chính xác là bối cảnh mà bài toán lần đầu được giới thiệu, cụ thể là trong việc thiết kế các mạng kết nối dạng vòng \citep{leung1984}.
+
+Bài toán CBMP là phiên bản vòng của bài toán tối tiểu hóa độ rộng băng thông kinh điển, trong đó không gian chứa là một đường đi thay vì một chu trình: \emph{độ rộng băng thông} của một cách đánh số là $B(G,\varphi)=\max_{uv\in E}\vert{}\varphi(u)-\varphi(v)\vert{}$ và $B(G)=\min_\varphi B(G,\varphi)$ \citep{harper1964,chinn1982}. Vì $d_c(p,q)\le |p-q|$, ta luôn có $B_c(G,\varphi) \le B(G,\varphi)$, do đó $B_c(G)\le B(G)$; khả năng "vòng quanh" từ vị trí $n-1$ sang vị trí $0$ là điểm khác biệt duy nhất giữa hai bài toán này.
+
+\begin{center}
+    
+\includegraphics[scale = 0.4]{thumbnails/fig2_1_graph_labeling.png}
+\includegraphics[scale = 0.4]{thumbnails/fig2_2_cycle_embedding.png}
+
+Hình 2.1, 2.2 : Đồ thị G được gán nhãn từ 0 đến n-1 và Đồ thị G đặt lên chu trình $C_{n}$
+\end{center}
+
+Xét đồ thị $G=(V,E)$ gồm mười đỉnh được minh họa trong Hình 2.1, 2.2 \citep{ren2020nils}. Mỗi đỉnh $v\in V$ được gán một nhãn phân biệt $\varphi(v)$ lấy từ tập hợp $\{0,1,\ldots,9\}$. Hình 2.2 minh họa phép nhúng tương ứng của $G$ vào chu trình $C_{10}$, trong đó các đỉnh được sắp xếp theo chiều kim đồng hồ dựa trên nhãn đã gán của chúng. Với mỗi cạnh $(u,v)\in E$, khoảng cách vòng của nó được tính theo công thức $d_{10}(u,v)=\min\{\vert{}\varphi(u)-\varphi(v)\vert{},10-\vert{}\varphi(u)-\varphi(v)\vert{}\}$. Ví dụ, xét cạnh $(b,d)$ với $\varphi(b)=7$ và $\varphi(d)=0$. Hiệu tuyệt đối giữa hai nhãn là 7, nhưng khoảng cách vòng bằng $\min\{7,10-7\}=3$, vì đường đi ngắn hơn giữa hai đỉnh này trên chu trình có độ dài bằng 3. Tương tự, các cạnh $(d,e)$, $(e,g)$ và $(i,j)$ đều có khoảng cách vòng bằng 4. Do không có cạnh nào có khoảng cách vòng lớn hơn 4, băng thông vòng của phép gán nhãn này là $B_c(G,\varphi)=4$.
+
+\subsection{Các thuộc tính và giới hạn cơ bản}
+Khoảng cách theo chu kỳ chỉ phụ thuộc vào vị trí tương đối của các đỉnh trên chu trình. Do đó, việc quay hoặc lấy đối xứng một cách đánh số đỉnh trên vòng tròn, khoảng cách vòng giữa các cặp đỉnh vẫn giữ nguyên. Tính đối xứng này có nghĩa là một cách đánh số hợp lệ có thể biến đổi thành một cách đánh số khác mà vẫn giữ nguyên độ rộng băng thông. Tính đối xứng quay cho phép ta cố định vị trí một đỉnh mà không làm mất đi tính tối ưu của lời giải.
+
+Gọi $B_c(G)$ là băng thông vòng tối ưu và $B(G)$ là băng thông tuyến tính tối ưu. Với mọi cách đánh số $\varphi$, ta có 
+\begin{itemize}
+    \item Khoảng cách vòng giữa hai đỉnh bất kỳ không lớn hơn khoảng cách tuyến tính của chúng:
+    \begin{equation}
+        B_c(G) \le B(G)
+    \end{equation}
+    \item Băng thông vòng tối ưu không nhỏ hơn một nửa băng thông tuyến tính tối ưu, liên hệ thông qua một cận dưới toàn cục:    
+    \begin{equation}
+        \frac{1}{2} B(G) \le B_c(G) \le B(G)
+    \end{equation}
+    \item Với một đồ thị có ít nhất một cạnh gọi $\Delta (G)$ là bậc lớn nhất của các đỉnh. Một đỉnh chỉ liên kết tối đa $2K$ đỉnh khác trong khoảng cách vòng tròn nếu có một phép gán nhãn có băng thông vòng không vượt quá $K$, do đó băng thông vòng luôn nằm trong khoảng từ 1 đến một nửa số đỉnh (Cận dưới theo bậc lớn nhất):
+    \begin{equation}
+        B_c(G) \ge [\frac{\Delta(G)}{2}]
+    \end{equation}
+    \item Khoảng cách vòng giữa hai vị trí bất kỳ trên vòng tròn gồm $n$ đỉnh tối đa là $[n/2]$, ta được cận trên:
+    \begin{equation}
+        B_c(G) \le [\frac{n}{2}]
+    \end{equation}
+    \item Nếu $G$ là đồ thị liên thông và có đường kính $D$, ta được cận theo đường kính $D$ của đồ thị liên thông:
+    \begin{equation}
+        B_c(G) \ge [\frac{[n/2]}{D}]
+    \end{equation}
+\end{itemize}
+Các cận trên và cận dưới được dùng để thu hẹp phạm vi các ngưỡng ứng viên cần xét trong một thuật toán giải chính xác. Đối với đồ thị không có cạnh, ta quy ước $B_c(G) = 0$
+
+\subsection{Từ bài toán Tối ưu hoá đến bài toán Quyết định (SAT)}
+Mục tiêu tối ưu hoá bài toán là tìm băng thông vòng nhỏ nhất $B_c(G)$ \citep{lin1994}. Với một ngưỡng số nguyên $K$ cho trước, bài toán quyết định được định nghĩa là xác định xem có tồn tại một song ánh đánh số $\varphi$ sao cho: 
+\begin{equation}
+    B_c(G,\varphi) \le K
+\end{equation}
+
+Tính đơn điệu theo ngưỡng $K$ cho phép ta suy ra rằng, nếu bài toán quyết định có nghiệm tại ngưỡng $K$, thì nó cũng có nghiệm tại mọi ngưỡng lớn hơn $K$. Ngược lại, nếu bài toán không có nghiệm tại $K$, thì mọi ngưỡng nhỏ hơn $K$ cũng không thể có nghiệm. Do đó, bài toán quyết định với ngưỡng $K$ trả lời "True" khi và chỉ khi $K$ lớn hơn hoặc bằng băng thông vòng của đồ thị. Độ rộng băng thông vòng chính là giá trị $K$ nhỏ nhất sao cho bài toán quyết định trả lời đúng.
+Kết hợp với các ngưỡng đánh giá cơ bản, ta chỉ cần kiểm tra các ngưỡng $K$ nằm trong khoảng từ giá trị lớn nhất giữa 1 và một nửa bậc lớn nhất của đồ thị, cho đến một nửa số đỉnh. Kết quả tối ưu được xác định bằng một chuỗi các câu hỏi kiểm tra bài toán quyết định:
+\begin{itemize}
+    \item Khi giảm dần ngưỡng K từ một giới hạn trên xuống, một câu trả lời SAT sẽ cho ta biết tồn tại một cách gán nhãn thoả mãn ngưỡng mới, từ đó cận trên của nghiệm tối ưu được cập nhật.
+    \item Khi nhận kết quả UNSAT đầu tiên, ta kết luận rằng không tồn tại phép gán nhãn nào có băng thông không vượt quá $K$, chứng minh rằng cách gán nhãn tìm được cho đến thời điểm đó là giá trị băng thông vòng tối ưu.
+\end{itemize}
+Mỗi truy vấn quyết định là một bài toán thoả mãn ràng buộc hữu hạn: gán cho mỗi đỉnh một vị trí sao cho các vị trí là duy nhất (một hoán vị) và với mỗi cạnh, các vị trí được sử dụng không trùng nhau, khoảng cách vòng giữa hai vị trí không vượt quá K. Bài toán này có thể biểu diễn dưới dạng một công thức Boolean (dạng chuẩn hội CNF) mà các nghiệm thoả mãn của nó chính là cách gán nhãn hợp lệ.
+
+\subsection{Related work}
+Các nghiên cứu về bài toán băng thông vòng (Cyclic Bandwidth Problem) đã khai thác cả các tính chất lý thuyết của việc gán nhãn đồ thị lẫn các thuật toán thực tiễn nhằm tìm kiếm các nghiệm chất lượng cao. Những nghiên cứu ban đầu chủ yếu khảo sát các giá trị chính xác cho một số lớp đồ thị đặc thù, mối quan hệ giữa băng thông vòng với các tham số đồ thị liên quan, cũng như việc thiết lập các cận dưới và cận trên. Những kết quả này cung cấp nền tảng lý thuyết hữu ích để hiểu rõ bản chất bài toán và đánh giá các nghiệm ứng viên. Bên cạnh đó, các phương pháp giải chính xác dựa trên thuật toán Nhánh và Cận (Branch-and-Bound) \citep{romero2012branchbound} cũng đã được nghiên cứu để giải các bộ dữ liệu kích thước nhỏ, mặc dù khả năng áp dụng của chúng trở nên hạn chế khi kích thước và độ phức tạp của đồ thị tăng lên. Khi bài toán trở nên thách thức hơn về mặt tính toán, các phương pháp heuristic và metaheuristic bắt đầu được nhiều quan tâm hơn. Tìm kiếm Tabu (Tabu Search) \citep{rodrigueztello2015} đã được giới thiệu như một hướng tiếp cận thực tiễn để khám phá không gian các phép gán nhãn đồ thị, với nhiều nghiên cứu tính toán chứng minh tính hiệu quả của nó trên các bộ dữ liệu chuẩn. Thuật toán Simulated Annealing \citep{rodrigueztello2015} cũng đã được điều chỉnh để áp dụng cho bài toán này, mang lại một chiến lược tìm kiếm thay thế. Các nghiên cứu tiếp theo đã đề xuất những phương pháp heuristic đa pha giúp cải thiện các kết quả được công bố trước đó trên nhiều bộ dữ liệu. Các hướng tiếp cận dựa trên quần thể kết hợp toán tử di truyền dựa trên hoán vị với tìm kiếm cục bộ cũng đã được khảo sát, tuy nhiên hiệu năng thực nghiệm của chúng chưa vượt trội một cách nhất quán so với các phương pháp mạnh nhất hiện có.
+
+Những công trình gần đây hơn tiếp tục cải thiện hiệu năng của các thuật toán metaheuristic. Cụ thể, Iterated Local Search (ILS) do Ren và cộng sự đề xuất đã kết hợp một thủ tục tìm kiếm cục bộ chuyên biệt với các chiến lược nhiễu loạn bổ trợ nhằm nâng cao khả năng khám phá không gian nghiệm \citep{ren2019}. Kết quả đánh giá thuật toán này trên tập dữ liệu chuẩn đã làm nổi bật tầm quan trọng liên tục của các chiến lược tìm kiếm chuyên biệt trong việc giải quyết các bộ dữ liệu đầy thách thức của bài toán. Bất chấp những tiến bộ đạt được từ các hướng tiếp cận trên, các phương pháp heuristic nhìn chung chỉ tập trung vào việc tìm kiếm các nghiệm chất lượng cao mà không nhất thiết cung cấp được một chứng minh về tính tối ưu. Điều này thúc đẩy việc nghiên cứu các phương pháp tối ưu hóa chính xác có khả năng duyệt không gian tìm kiếm một cách có hệ thống và chứng nhận nghiệm tối ưu \citep{ren2020recombination, ren2020nils}. Trong bối cảnh đó, mô hình hóa dựa trên SAT cung cấp một khuôn khổ thay thế để biểu diễn bài toán bằng các biến Boolean và các ràng buộc logic, trong khi các bộ giải lập trình ràng buộc và quy hoạch toán học hiện đại mang lại những hướng tiếp cận bổ sung cho bài toán tối ưu hóa chính xác.
+
+%% ------------ Third Section ---------------
+\section{SAT-Based Exact Approach}
+
+\subsection{Tổng quan về SAT Encoding}
+
+Bài toán Cyclic Bandwidth Minimization - CBMP được mô hình hoá dưới dạng một chuỗi các bài toán quyết định SAT. Cho một đồ thị $G = (V,E)$ và một ngưỡng số nguyên không âm $K$, mục tiêu bài toán là xác định xem có tồn tại một phép gán nhãn song ánh sao cho mỗi cạnh có khoảng cách tuần hoàn không vượt quá $K$, tức là $B_c(G,\varphi) \le K $.
+
+Để giải quyết vấn đề quyết định này, chúng ta xây dựng một công thức Boolean ở dạng chuẩn liên hợp (CNF), ký hiệu là $F(G,K)$. Công thức được xây dựng sao cho có một phép gán thỏa mãn khi và chỉ khi có nhãn tuần hoàn hợp lệ với băng thông không vượt quá $K$. Công thức bao gồm bốn thành phần:
+\begin{equation}
+    F(G,K)= \Phi_{\mathrm{assign}} \wedge \Phi_{\mathrm{occ}} \wedge
+        \Phi_{\mathrm{dist}}(K) \wedge \Phi_{\mathrm{sym}}.
+\end{equation}
+Bốn thành phần phục vụ các mục đích sau:
+\begin{itemize}
+    \item $\Phi_{\mathrm{assign}}$ đảm bảo rằng mỗi đỉnh được gán cho chính xác một vị trí trên chu trình. 
+
+    \item $\Phi_{\mathrm{occ}}$ đảm bảo rằng không có hai đỉnh phân biệt nào chiếm cùng một vị trí. Hai thành phần $\Phi_{\mathrm{assign}}$ và $\Phi_{\mathrm{occ}}$ cùng đảm bảo rằng phép gán các đỉnh vào vị trí trên chu trình tạo thành một ánh xạ song ánh hợp lệ. 
+
+    \item $\Phi_{\mathrm{dist}}(K)$ đảm bảo mọi cạnh có khoảng cách vòng không vượt quá $K$. Đây là thành phần duy nhất phụ thuộc vào ngưỡng $K$. 
+
+    \item $\Phi_{\mathrm{sym}}$ giới thiệu các ràng buộc phá vỡ tính đối xứng để loại bỏ các nghiệm tương đương thu được thông qua các phép quay và phản xạ của chu trình. Những ràng buộc này làm giảm không gian tìm kiếm mà không làm thay đổi tính thỏa mãn của công thức.
+\end{itemize}
+
+Thành phần phá vỡ đối xứng khai thác tính đối xứng nhị diện của một chu trình. Vì việc quay hoặc phản xạ tất cả các vị trí đỉnh sẽ bảo toàn khoảng cách tuần hoàn, nên các giải pháp tương đương có thể được giới hạn ở dạng đại diện bằng cách cố định một đỉnh neo và ràng buộc vị trí của đỉnh thứ hai.
+
+Vấn đề tối ưu hóa được giải quyết bằng cách tìm ngưỡng nhỏ nhất $K$ mà $F(G,K)$ có thể thỏa mãn. Đặc biệt, sự tương đương sau đây chứng minh tính đúng đắn của công thức SAT:
+\begin{equation}
+    F(G,K)\text{ là SAT} \iff \exists\varphi: B_c(G,\varphi)\leq K.
+\end{equation}
+Nếu $F(G,K)$ là SAT, phép gán thỏa mãn tương ứng với một phép gán nhãn hợp lệ có băng thông vòng không vượt quá $K$. Ngược lại, nếu $F(G,K)$ là UNSAT, thì không tồn tại phép gán nhãn nào thỏa mãn ngưỡng này. Tính tương đương trên là cơ sở để sử dụng SAT solver kiểm tra tính khả thi tại từng ngưỡng $K$ \citep{prestwich2009}.
+
+Trong báo cáo này, hai mã hóa SAT được nghiên cứu: Mã hóa theo cặp (Pairwise Encoding) và Mã hóa thứ tự (Order Encoding). Mặc dù cả hai SAT encodings đều thể hiện cùng một vấn đề quyết định CBMP và sử dụng cùng bốn nhóm ràng buộc, nhưng chúng khác nhau về cách biểu diễn biến Boolean cũng như cách mã hóa các ràng buộc phân công và chiếm chỗ.
+
+
+\subsection{Pairwise Encoding}
+Pairwise Encoding - Mã hoá theo cặp dùng một biến Boolean cho mỗi cặp gồm một đỉnh và một vị trí, biểu diễn mọi ràng buộc bằng các mệnh đề logic trên từng cặp biến \citep{prestwich2009}. Với $n$ đỉnh và $n$ vị trí, mã hóa này sử dụng tổng cộng $n^2$ biến Boolean định nghĩa như sau:
+
+\begin{equation}
+x_{v,p}=
+\begin{cases}
+1 & \text{nếu đỉnh }v\text{ được gán vào vị trí }p,\\
+0 & \text{ngược lại}.
+\end{cases}
+\end{equation}
+
+\begin{itemize}
+    \item Ràng buộc gán vị trí (Assignment Constraints):
+
+    Mỗi đỉnh phải được gán vào đúng một vị trí trên chu trình. Điều kiện này được biểu diễn thông qua hai loại ràng buộc: At-Least-One (ALO) và At-Most-One (AMO).
+
+    Ràng buộc ALO yêu cầu mỗi đỉnh phải được gán vào ít nhất một vị trí. Ràng buộc AMO đảm bảo một đỉnh không thể đồng thời được gán vào hai vị trí khác nhau. Khi kết hợp hai loại ràng buộc này, ta thu được:
+
+    \begin{equation}
+    \label{eq:assign}
+    \Phi^{\mathrm{pair}}_{\mathrm{assign}} = \bigwedge_{v\in V} \left(
+        \bigvee_{p=0}^{n-1}x_{v,p} \wedge \bigwedge_{0\leq p<q<n}
+        (\neg x_{v,p}\vee\neg x_{v,q}) \right).
+    \end{equation}
+
+    Trong đó, mệnh đề ALO chứa $n$ biến tương ứng với $n$ vị trí của một đỉnh, còn mỗi mệnh đề AMO chứa hai literal phủ định nhằm loại trừ việc một đỉnh được gán đồng thời hai vị trí khác nhau.
+
+    \item Ràng buộc chiếm vị trí (Occupancy Constraints):
+
+    Bên cạnh việc mỗi đỉnh chỉ được gán vào một vị trí, mỗi vị trí trên chu trình cũng chỉ được chiếm bởi đúng một đỉnh. Do đó, ta cần thêm các ràng buộc ALO và AMO cho từng vị trí:
+
+    \begin{equation}
+    \label{eq:occ}
+    \Phi^{\mathrm{pair}}_{\mathrm{occ}} = \bigwedge_{p=0}^{n-1} \left( \bigvee_{v\in V}x_{v,p} \wedge \bigwedge_{\substack{u,v\in V\\u<v}} (\neg x_{u,p}\vee\neg x_{v,p}) \right).
+    \end{equation}
+
+    Ràng buộc ALO yêu cầu mỗi vị trí phải có ít nhất một đỉnh được gán vào, trong khi ràng buộc AMO ngăn không cho hai đỉnh khác nhau cùng chiếm một vị trí.
+
+    \item Ràng buộc khoảng cách vòng (Cyclic Distance Constraints):
+
+    Đối với mỗi cạnh $\{u,v\}\in E$, khoảng cách vòng giữa hai vị trí được gán cho hai đầu mút của cạnh không được vượt quá ngưỡng $K$. Với hai vị trí $p,q\in\{0,1,\ldots,n-1\}$, khoảng cách vòng được xác định bởi:
+\begin{equation}
+    \label{eq:cyclic_distance}
+    d_c(p,q)=\min(|p-q|,n-|p-q|).
+    \end{equation}
+    Để đảm bảo điều kiện bandwidth, mọi cặp vị trí $(p,q)$ có khoảng cách vòng lớn hơn $K$ phải bị loại trừ. Cụ thể, nếu $d_c(p,q)>K$, hai đỉnh $u$ và $v$ không thể đồng thời được gán vào hai vị trí tương ứng. Ràng buộc CNF được viết như sau:
+    \begin{equation}
+    \label{eq:dist}
+    \Phi^{\mathrm{pair}}_{\mathrm{dist}}(K) = \bigwedge_{\substack{\{u,v\}\in E\\u<v}} \; 
+    \bigwedge_{\substack{0\leq p,q<n\\d_c(p,q)>K}} (\neg x_{u,p}\vee\neg x_{v,q}).
+    \end{equation}
+    Mỗi mệnh đề trong công thức trên loại trừ một trường hợp gán vị trí không hợp lệ. Cụ thể, mệnh đề bị vi phạm khi cả $x_{u,p}$ và $x_{v,q}$ cùng nhận giá trị 1, tức là hai đầu mút của một cạnh được đặt tại hai vị trí có khoảng cách vòng lớn hơn $K$.
+
+    Trong chương trình, thay vì duyệt trực tiếp mọi cặp vị trí $(p,q)$, ta cố định vị trí $p$ và sử dụng một độ lệch $\delta$ để xác định vị trí còn lại: $ q=(p+\delta)\bmod n$. Khi đó $ d_c(p,q)=\min(\delta,n-\delta)$.
+    Điều kiện $d_c(p,q)>K$ tương đương với $K<\delta<n-K$. Vì vậy, chương trình chỉ cần xét các giá trị $\delta=K+1,\ldots,n-K-1$, giúp tạo trực tiếp các mệnh đề cần thiết mà không phải kiểm tra lại toàn bộ các cặp vị trí.
+
+    \item Ràng buộc phá vỡ đối xứng (Symmetry-Breaking Constraints):
+
+    Do chu trình có tính đối xứng qua phép quay và phép phản xạ, nhiều cách gán nhãn khác nhau có thể biểu diễn cùng một cấu hình tương đương và có cùng giá trị cyclic bandwidth. Để giảm số lượng trường hợp cần xét, ta bổ sung các ràng buộc phá vỡ đối xứng.
+
+    Trước tiên, chọn một đỉnh neo $a$ theo thứ tự ưu tiên sau:
+    \begin{enumerate}
+        \item Đỉnh có bậc lớn nhất.
+        \item Nếu có nhiều đỉnh cùng bậc, chọn đỉnh có tổng bậc của các hàng xóm lớn nhất.
+        \item Nếu vẫn có nhiều lựa chọn, chọn đỉnh có chỉ số nhỏ nhất.
+    \end{enumerate}
+
+    Tiếp theo, chọn đỉnh thứ hai $b$ có thứ tự ưu tiên cao nhất trong tập các hàng xóm của $a$ theo cùng tiêu chí xếp hạng. Nếu $a$ là đỉnh cô lập, $b$ được chọn từ tất cả các đỉnh khác với $a$. Sử dụng tính bất biến qua phép quay, ta có thể cố định đỉnh $a$ tại vị trí $0$. Sau đó, nhờ phép phản xạ chu trình, vị trí của đỉnh $b$ có thể được giới hạn trong nửa đầu chu trình. Do đó, các ràng buộc phá vỡ đối xứng được biểu diễn bởi:
+    \begin{equation}
+    \label{eq:sym}
+    \Phi^{\mathrm{pair}}_{\mathrm{sym}} = x_{a,0} \wedge \bigwedge_{p=\lfloor n/2\rfloor+1}^{n-1} \neg x_{b,p}.
+    \end{equation}
+    Ràng buộc thứ nhất cố định đỉnh neo $a$ tại vị trí $0$, trong khi các ràng buộc còn lại ngăn đỉnh $b$ được gán vào các vị trí lớn hơn $\lfloor n/2\rfloor$.
+
+    Các ràng buộc đảm bảo mỗi lớp nghiệm tương đương dưới phép quay và phản xạ của chu trình vẫn có ít nhất một nghiệm đại diện thỏa mãn symmetry breaking. Do các phép biến đổi trên bảo toàn khoảng cách vòng, chúng không làm thay đổi tính khả thi của bài toán tại ngưỡng $K$. Vì các phép biến đổi trên bảo toàn khoảng cách vòng, chúng không làm thay đổi tính thỏa mãn của bài toán quyết định tại ngưỡng $K$.
+
+    \item Kích thước của mã hóa: Ta có thể xác định số lượng biến và mệnh đề của Pairwise Encoding dựa trên từng nhóm ràng buộc.
+
+    Với $n$ đỉnh, số lượng mệnh đề của thành phần Assignment là:
+    \begin{equation}
+    N_{\mathrm{assign}} = n\left(1+\binom{n}{2}\right).
+    \end{equation}
+    Tương tự, khi sử dụng cả ALO và AMO cho mỗi vị trí, thành phần Occupancy có:
+    \begin{equation}
+    N_{\mathrm{occ}} = n\left(1+\binom{n}{2}\right).
+    \end{equation}
+    Với $m=|E|$, tại mỗi vị trí $p$ có đúng
+    $\max\{0,n-2K-1\}$ vị trí $q$ thỏa mãn $d_c(p,q)>K$. Do đó, số mệnh đề của thành phần Distance là:
+    \begin{equation}
+    N_{\mathrm{dist}} = mn\max\{0,n-2K-1\}.
+    \end{equation}
+    Cuối cùng, khi bật symmetry breaking, số mệnh đề đơn vị của thành phần này là:
+    \begin{equation}
+    N_{\mathrm{sym}}= \left\lceil\frac{n}{2}\right\rceil.
+    \end{equation}
+    Như vậy, trong cấu hình mặc định của chương trình, với cả ALO cho từng vị trí và symmetry breaking được bật, tổng số mệnh đề là:
+    \begin{equation}
+    \label{eq:size}
+    \begin{aligned}
+    |F^{\mathrm{pair}}(G,K)|
+    ={}n^2(n-1)+2n+\left\lceil\frac{n}{2}\right\rceil+mn\max\{0,n-2K-1\}.
+    \end{aligned}
+    \end{equation}
+    Mã hóa sử dụng $n^2$ biến Boolean chính. Số lượng mệnh đề có bậc tăng trưởng là $O(n^3+mn^2)$. Trong đó, thành phần Assignment và Occupancy tạo ra số lượng mệnh đề AMO tăng theo bậc ba của $n$, còn thành phần Distance phụ thuộc thêm vào số cạnh $m$ và ngưỡng $K$.
+
+    Ví dụ, xét một đồ thị có $n=8$ đỉnh, $m=10$ cạnh và ngưỡng $K=2$. Khi đó, số mệnh đề của hai thành phần Assignment và Occupancy lần lượt là $232$, thành phần Distance có $240$ mệnh đề và thành phần Symmetry Breaking có $4$ mệnh đề. Tổng số mệnh đề thu được là:
+    \begin{equation}
+    |F^{\mathrm{pair}}(G,2)|
+    =232+232+240+4
+    =\boxed{708}.
+    \end{equation}
+    Mặc dù Pairwise Encoding có cách biểu diễn trực tiếp và không cần biến phụ, số lượng mệnh đề AMO tăng nhanh khi số đỉnh tăng. Đây là hạn chế chính của phương pháp và là động lực để xem xét Order Encoding trong mục tiếp theo.
+
+\end{itemize}
+
+%%---------------------------------------------------
+\subsection{Order Encoding}
+
+Order Encoding (mã hóa thứ tự) biểu diễn vị trí của mỗi đỉnh bằng một dãy biến Boolean ngưỡng. Với mỗi đỉnh $v\in V$ và mỗi $i\in\{0,\ldots,n-2\}$, biến $y_{v,i}$ đúng khi và chỉ khi $\varphi(v)\le i$. Để viết các mệnh đề một cách thống nhất, ta quy ước $y_{v,j}=\bot$ với $j<0$ và $y_{v,j}=\top$ với $j\ge n-1$. Đây là các hằng chứ không phải biến, nên khi viết mệnh đề ta bỏ mọi mệnh đề chứa literal $\top$ và bỏ mọi literal $\bot$.
+
+Bên cạnh đó, mã hóa sử dụng $n^2$ biến trực tiếp $x_{v,p}$, đúng khi và chỉ khi $\varphi(v)=p$, với $p\in\{0,\ldots,n-1\}$, và ba biến chọn $s^1_e,s^2_e,s^3_e$ cho mỗi cạnh $e\in E$. Ưu điểm của cách biểu diễn này là một bất đẳng thức giữa hai biến nguyên chỉ cần $O(n)$ mệnh đề, thay vì $O(n^2)$ mệnh đề cấm từng cặp giá trị
+như trong mã hóa Pairwise \citep{ansotegui2004}.
+
+Phương trình định nghĩa $\Phi^{\mathrm{ord}}_{\mathrm{assign}}$.
+\begin{equation}
+\label{eq:o-chain}
+\Phi^{\mathrm{ord}}_{\mathrm{assign}}
+=
+\bigwedge_{v\in V}
+\bigwedge_{i=0}^{n-3}
+\left(\neg y_{v,i}\vee y_{v,i+1}\right)
+\end{equation}
+Các mệnh đề này buộc dãy $y_{v,0},\ldots,y_{v,n-2}$ đơn điệu không giảm: nếu $y_{v,i}$ đúng thì $y_{v,i+1}$ cũng phải đúng. Do đó, tồn tại duy nhất một vị trí $t_v\in\{0,\ldots,n-1\}$ sao cho $y_{v,i}$ sai khi $i<t_v$ và đúng khi $i\ge t_v$. Ta xác định $\varphi(v)=t_v$; trường hợp $t_v=n-1$ xảy ra khi tất cả các biến ngưỡng đều sai. Như vậy, mỗi đỉnh nhận đúng một giá trị trong tập vị trí mà không cần các mệnh đề ALO và AMO riêng. Nhóm ràng buộc này chỉ cần $n(n-2)$ mệnh đề, thay vì $n\left(1+\binom{n}{2}\right)$ mệnh đề trong mã hóa Pairwise.
+
+Thành phần $\Phi^{\mathrm{ord}}_{\mathrm{occ}}$ yêu cầu hai đỉnh khác nhau không có cùng giá trị. Để thực hiện điều này, trước hết ta liên kết biến trực tiếp với biến ngưỡng bằng các Phương trình ~\eqref{eq:o-link1}--\eqref{eq:o-link3}, trong đó
+$x_{v,p}$ tương đương với $y_{v,p}\wedge\neg y_{v,p-1}$.
+
+\begin{align}
+\neg x_{v,p}\vee y_{v,p}
+&\qquad \forall v\in V,\ p\in\{0,\ldots,n-1\}
+\label{eq:o-link1}\\
+\neg x_{v,p}\vee\neg y_{v,p-1}
+&\qquad \forall v\in V,\ p\in\{0,\ldots,n-1\}
+\label{eq:o-link2}\\
+x_{v,p}\vee\neg y_{v,p}\vee y_{v,p-1}
+&\qquad \forall v\in V,\ p\in\{0,\ldots,n-1\}
+\label{eq:o-link3}
+\end{align}
+
+Hai mệnh đề CNF ~\eqref{eq:o-link1} và \eqref{eq:o-link2} bảo đảm rằng nếu $x_{v,p}$ đúng thì $\varphi(v)\le p$ và $\varphi(v)>p-1$. Phương trình~\eqref{eq:o-link3} bảo đảm chiều ngược lại: nếu $\varphi(v)=p$ thì $x_{v,p}$ phải đúng.
+
+Với các quy ước hằng ở trên, các mệnh đề tại hai đầu $p=0$ và $p=n-1$ được rút gọn bằng cách loại bỏ các literal hằng. Sau đó, với mỗi vị trí $p$, ta yêu cầu có không quá một đỉnh ở vị trí đó bằng Phương trình~\eqref{eq:o-amo}, và có ít nhất một đỉnh bằng Phương trình~\eqref{eq:o-alo}.
+\begin{equation}
+\label{eq:o-amo}
+\sum_{v\in V}x_{v,p}\le 1 \qquad \forall p\in\{0,\ldots,n-1\}
+\end{equation}
+\begin{equation}
+\label{eq:o-alo}
+\bigvee_{v\in V}x_{v,p} \qquad \forall p\in\{0,\ldots,n-1\}
+\end{equation}
+Ràng buộc~\eqref{eq:o-amo} được chuyển sang CNF bằng mã hóa Sequential Counter của Sinz \citep{sinz2005}, dùng $3n-4$ mệnh đề và $n-1$ biến phụ cho mỗi vị trí. Giống như Pairwise Encoding, mệnh đề ALO~\eqref{eq:o-alo} là hệ quả của các mệnh đề còn lại và được giữ lại để hỗ trợ quá trình lan truyền của SAT solver. Thành phần $\Phi^{\mathrm{ord}}_{\mathrm{occ}}$ là hội của các Phương trình ~\eqref{eq:o-link1}--\eqref{eq:o-alo}, và có $\Theta(n^2)$ mệnh đề.
+
+Để biểu diễn ràng buộc khoảng cách, trước hết ta định nghĩa nhóm mệnh đề diễn tả bất đẳng thức $\varphi(a)\le\varphi(b)+c$ có điều kiện bởi một biến chọn $s$, theo Phương trình~\eqref{eq:o-diff}.
+\begin{equation}
+\label{eq:o-diff}
+D(a,b,c;s)
+=
+\bigwedge_{i=0}^{n-1}
+\left(\neg s\vee\neg y_{b,i}\vee y_{a,i+c}\right)
+\end{equation}
+Giả sử các nhóm mệnh đề D được thỏa mãn. Khi đó nhóm mệnh đề $D(a,b,c;s)$ được thỏa khi và chỉ khi $s$ sai hoặc $\varphi(a)\le\varphi(b)+c$. Nếu $s$ sai thì mọi mệnh đề của $D(a,b,c;s)$ được thỏa. Giả sử $s$ đúng. Do tính đơn điệu, $y_{v,j}$ đúng khi và chỉ khi $\varphi(v)\le j$ với mọi số nguyên $j$, theo quy ước hằng. Mệnh đề thứ $i$ bị vi phạm đúng khi $\varphi(b)\le i$ và $\varphi(a)>i+c$. Nếu $\varphi(a)\le\varphi(b)+c$ thì $\varphi(a)\le i+c$ với mọi $i\ge\varphi(b)$, nên không mệnh đề nào bị vi phạm. Ngược lại, nếu $\varphi(a)>\varphi(b)+c$ thì mệnh đề ứng với $i=\varphi(b)$ bị vi phạm. Do đó, bổ đề được chứng minh.
+
+Phương trình~\eqref{eq:o-dist} định nghĩa ràng buộc khoảng cách. Với mỗi cạnh $e=\{u,v\}$, đặt $\delta=\varphi(u)-\varphi(v)$. Khoảng cách vòng không vượt quá $K$ khi và chỉ khi $|\delta|\le K$ hoặc $|\delta|\ge n-K$.
+
+Điều kiện này được chia thành ba trường hợp: $|\delta|\le K$, tương đương với hai bất đẳng thức $\varphi(u)\le\varphi(v)+K$ và $\varphi(v)\le\varphi(u)+K$; $\delta\ge n-K$, tương đương với $\varphi(v)\le\varphi(u)+(K-n)$; và $\delta\le-(n-K)$, tương đương với
+$\varphi(u)\le\varphi(v)+(K-n)$. Hai trường hợp sau biểu diễn các cạnh đi qua mối nối giữa vị trí $n-1$ và vị trí $0$.
+\begin{equation}
+\label{eq:o-dist}
+\begin{aligned}
+\Phi^{\mathrm{ord}}_{\mathrm{dist}}(K) = \bigwedge_{\substack{e=\{u,v\}\in E\\u<v}}
+\Bigl( &\bigl(s^1_e\vee s^2_e\vee s^3_e\bigr) \wedge D(u,v,K;s^1_e) \wedge D(v,u,K;s^1_e)
+\\ &\wedge D(v,u,K-n;s^2_e) \wedge D(u,v,K-n;s^3_e) \Bigr)
+\end{aligned}
+\end{equation}
+Phương trình~\eqref{eq:o-dist} áp dụng khi $K<\lfloor n/2\rfloor$; khi $K\ge\lfloor n/2\rfloor$, mọi khoảng cách vòng đều không vượt quá $K$, nên $\Phi^{\mathrm{ord}}_{\mathrm{dist}}(K)$ rỗng.
+
+Khi khai triển các nhóm $D(\cdot)$ thành CNF, các mệnh đề hiển nhiên được loại bỏ
+(do $i+c\ge n-1$). Với $c<0$, các mệnh đề có $i+c<0$  được rút gọn thành $\neg s\vee\neg y_{b,i}$. Nhờ tính đơn điệu của các biến ngưỡng, các mệnh đề này có thể được thay bằng mệnh đề ứng với chỉ số lớn nhất trong nhóm đó. Kết quả là mỗi cạnh sinh đúng $2n+1$ mệnh đề, không phụ thuộc vào $K$.
+
+Ví dụ, với $n=4$ và $K=1$, trường hợp thứ hai chỉ cho phép $(\varphi(u),\varphi(v))=(3,0)$, còn trường hợp thứ ba chỉ cho phép $(\varphi(u),\varphi(v))=(0,3)$. Đây chính là hai cặp vị trí kề nhau qua mối nối của vòng tròn.
+
+Phá đối xứng sử dụng cùng đỉnh neo $a$ và đỉnh thứ hai $b$ như Pairwise Encoding. Ta cố định đỉnh neo tại vị trí $0$ và giới hạn đỉnh thứ hai ở các vị trí không lớn hơn $\lfloor n/2\rfloor$. Điều kiện này được biểu diễn bởi
+\begin{equation}
+\label{eq:o-sym}
+\Phi^{\mathrm{ord}}_{\mathrm{sym}} = y_{a,0}\wedge y_{b,\lfloor n/2\rfloor}
+\end{equation}
+Trong đó, $y_{a,0}$ cố định $\varphi(a)=0$, còn $y_{b,\lfloor n/2\rfloor}$ bảo đảm $\varphi(b)\le\lfloor n/2\rfloor$. Với $n=2$, literal thứ hai là hằng $\top$ và được loại bỏ; do đó chỉ còn một mệnh đề đơn vị.
+
+Số biến của mã hóa gồm $n(n-1)$ biến ngưỡng $y$, $n^2$ biến trực tiếp $x$, $n(n-1)$ biến phụ của Sequential Counter và $3m$ biến chọn. Tổng số biến là $N_{\mathrm{vars}}=3n^2-2n+3m$. Số mệnh đề gồm $n(n-2)$ mệnh đề cho $\Phi^{\mathrm{ord}}_{\mathrm{assign}}$, $n(3n-2)$ mệnh đề liên kết, $n(3n-4)$ mệnh đề AMO, $n$ mệnh đề ALO, hai mệnh đề phá đối xứng và $m(2n+1)$ mệnh đề khoảng cách.
+
+Do đó, với $n\ge3$ và $0\le K<\lfloor n/2\rfloor$, tổng số mệnh đề là
+\begin{equation}
+\label{eq:o-size}
+\boxed{
+|F^{\mathrm{ord}}(G,K)|
+=
+7n(n-1)+2+m(2n+1)
+}
+\end{equation}
+
+Vậy mã hóa Order có $\Theta(n^2+mn)$ mệnh đề, so với $\Theta(n^3+mn^2)$ của mã hóa Pairwise, đổi lại số biến tăng từ $n^2$ lên khoảng $3n^2$.
+
+Với $n=100$, $m=180$, $K=10$, số mệnh đề của Order xấp xỉ $1.05\cdot10^5$, so với $2.4\cdot10^6$ của Pairwise.
+
+Với $n=1000$, $m=1000$, $K=1$, số mệnh đề của Order xấp xỉ $9.0\cdot10^6$, so với $2.0\cdot10^9$ của Pairwise.
+
+%% ------------ Fourth Section -----------------
+\section{Các bộ giải cơ sở - Baseline Solvers}
+\label{sec:baseline}
+
+Để đánh giá các phép mã hóa SAT được phát triển trong Phần 3, bốn bộ giải tối ưu hóa chính xác được triển khai làm phương pháp đối chiếu: IBM CPLEX CP Optimizer, IBM CPLEX MIP, Gurobi MIP và Google OR-Tools CP-SAT. Các bộ giải này cung cấp những cách tiếp cận thay thế để giải quyết Bài toán Tối thiểu hóa Băng thông Vòng (CBMP), cho phép so sánh hiệu năng của các phương pháp dựa trên SAT với các mô hình lập trình ràng buộc (CP) và quy hoạch nguyên hỗn hợp (MIP). Khác với cách tiếp cận dựa trên SAT, vốn giải một chuỗi các bài toán quyết định bằng cách kiểm tra xem có tồn tại một phép gán nhãn với ngưỡng băng thông vòng $K$ cho trước hay không, các bộ giải cơ sở mô hình hóa CBMP trực tiếp dưới dạng một bài toán tối ưu hóa với mục tiêu là tối thiểu hóa băng thông vòng $B$ trên tất cả các phép gán nhãn đỉnh hợp lệ. Do đó, các bộ giải này không yêu cầu một quá trình tìm kiếm bên ngoài trên các ngưỡng băng thông cần xét.
+
+Bốn phương pháp triển khai cơ sở có thể được chia thành hai nhóm mô hình hóa chính. CPLEX CP Optimizer và CP-SAT sử dụng các biến vị trí nguyên cùng với ràng buộc toàn cục khác nhau đôi một (AllDifferent) để biểu diễn một phép gán nhãn đỉnh hợp lệ. Ngược lại, CPLEX MIP và Gurobi MIP sử dụng các biến gán nhị phân để biểu diễn tường minh sự tương ứng giữa các đỉnh và các vị trí trên vòng tròn, được bổ sung bởi các biến nguyên liên kết các quyết định gán với vị trí của các đỉnh. Mặc dù cả bốn bộ giải đều có chung mục tiêu toán học và quy trình tiền xử lý, chúng khác nhau ở cách biểu diễn hoán vị của các đỉnh cũng như cách mô hình hóa các phép toán giá trị tuyệt đối và giá trị nhỏ nhất khi tính toán khoảng cách vòng.
+
+\subsection{Các thành phần dùng chung}
+
+Trước khi xây dựng mô hình đặc thù cho từng bộ giải, mỗi bộ dữ liệu (instance) được xử lý bởi một quy trình tiền xử lý chung. Quy trình này cung cấp một phép gán nhãn đỉnh ban đầu, các cận dưới và cận trên cho băng thông vòng tối ưu, một cặp đỉnh neo để phá vỡ đối xứng, và một chỉ báo xác định xem tính tối ưu đã được thiết lập hay chưa.
+
+Gọi $\varphi_0$ là phép gán nhãn ban đầu do quá trình tiền xử lý tạo ra. Băng thông vòng của nó cung cấp một cận trên $ub$, vì nó tương ứng với một nghiệm hợp lệ của bài toán. Một cận dưới $lb$ được xác định từ các cận cơ bản của bài toán. Do đó, băng thông vòng tối ưu thỏa mãn $ lb \leq B_c^*(G) \leq ub $ . Phép gán nhãn ban đầu cũng được sử dụng để xây dựng một cận trên cho biến mục tiêu $B$, giới hạn miền giá trị của nó trong khoảng $ lb \leq B \leq ub $
+
+Khoảng giới hạn này giúp thu hẹp không gian tìm kiếm của mô hình tối ưu hóa trong khi vẫn bảo toàn nghiệm tối ưu. Nếu phép gán nhãn ban đầu đạt tới cận dưới, tức là $ub=lb$, tính tối ưu của bộ dữ liệu đã được khẳng định. Trong trường hợp này, mô hình đặc thù của bộ giải sẽ không được xây dựng, và kết quả tiền xử lý được trả về trực tiếp. Những bộ dữ liệu như vậy được báo cáo là tối ưu (OPT) với thời gian giải bằng không, vì không có quá trình tìm kiếm tối ưu hóa nào của solver được thực hiện sau khi tiền xử lý.
+
+Cấu trúc vòng của CBMP tạo ra các phép gán nhãn tương đương dưới các phép quay và phép lật của đường tròn. Các phép biến đổi này bảo toàn khoảng cách vòng giữa các đỉnh và do đó không làm thay đổi băng thông vòng. Việc duyệt qua tất cả các phép gán nhãn tương đương có thể gây ra sự tìm kiếm dư thừa. Để giảm bớt tính đối xứng này, quy trình tiền xử lý chọn ra hai đỉnh neo là $a$ và $b$. Các mô hình bộ giải áp dụng các ràng buộc phá vỡ đối xứng sau:
+
+$$
+\varphi(a)=0,
+\qquad
+\varphi(b)\leq \left\lfloor \frac{n}{2}\right\rfloor.
+$$
+
+Ràng buộc đầu tiên cố định một đỉnh neo tại vị trí không, loại bỏ các phép gán nhãn tương đương sinh ra từ phép quay. Ràng buộc thứ hai giới hạn vị trí của đỉnh neo còn lại vào một nửa đường tròn, giúp giảm các cấu hình tương đương sinh ra từ phép lật. Các ràng buộc này không làm thay đổi băng thông vòng tối ưu, vì một phép gán nhãn tối ưu luôn có thể được biến đổi thành một phép gán nhãn tương đương thỏa mãn các giới hạn của đỉnh neo. Cùng một chiến lược phá vỡ đối xứng được áp dụng trên cả bốn bộ giải cơ sở nhằm duy trì tính nhất quán trong quá trình so sánh.
+
+Với một đỉnh $v$, gọi $p_v$ là vị trí trên vòng tròn được gán cho nó. Với mọi cạnh $\{u,v\}\in E$, khoảng cách vòng giữa hai vị trí được gán là
+$$
+d_c(u,v) = \min\left( |p_u-p_v|, n-|p_u-p_v| \right).
+$$
+Băng thông vòng là khoảng cách vòng lớn nhất trên tất cả các cạnh. Bằng cách đưa vào một biến nguyên $B$, mục tiêu tối ưu hóa có thể được biểu diễn như sau
+$$
+\begin{aligned}
+\min \quad & B\\
+\text{s.t.}\quad
+& B\geq d_c(u,v),
+&&\forall \{u,v\}\in E,\\
+& lb\leq B\leq ub.
+\end{aligned}
+$$
+Mỗi bộ giải triển khai mục tiêu chung và mối quan hệ khoảng cách cạnh này bằng các công cụ mô hình hóa riêng của nó. Sự khác biệt chính nằm ở cách biểu diễn vị trí của các đỉnh và cách xử lý các phép toán giá trị tuyệt đối cũng như giá trị nhỏ nhất.
+
+\subsection{CPLEX CP Optimizer}
+
+CPLEX CP Optimizer mô hình hóa CBMP bằng cách sử dụng các biến quyết định nguyên biểu diễn vị trí trên vòng tròn của các đỉnh. Mô hình này biểu diễn trực tiếp hoán vị của các đỉnh mà không cần đến ma trận gán nhị phân \citep{ibm_cplex_cp}.
+
+Với mỗi đỉnh $v\in V$, một biến nguyên $p_v$ được đưa vào với miền giá trị $p_v\in\{0,\ldots,n-1\}$. Để đảm bảo mỗi đỉnh chiếm một vị trí duy nhất, mô hình áp dụng ràng buộc toàn cục khác nhau đôi một (AllDifferent):
+$$
+\mathrm{AllDifferent}(p_0,p_1,\ldots,p_{n-1}).
+$$
+Vì có $n$ đỉnh và $n$ vị trí khả dụng, ràng buộc này đảm bảo rằng các biến vị trí tạo thành một hoán vị hợp lệ của các vị trí trên vòng tròn. So với mô hình gán tường minh, cách biểu diễn này chỉ yêu cầu một biến vị trí cho mỗi đỉnh và thể hiện tính chất hoán vị thông qua một ràng buộc toàn cục duy nhất.
+
+Khoảng cách vòng giữa hai đỉnh được tính trực tiếp từ các biến vị trí của chúng. Với mọi cạnh $\{u,v\}\in E$, mô hình định nghĩa $\Delta_{uv}=|p_u-p_v|$ và sau đó tính khoảng cách vòng là $d_c(u,v)=\min(\Delta_{uv},n-\Delta_{uv})$ .
+
+Biến mục tiêu $B$ bị ràng buộc phải lớn hơn hoặc bằng khoảng cách vòng của mọi cạnh. Mô hình hoàn chỉnh có thể được biểu diễn như sau
+$$
+\begin{aligned}
+\min \quad & B\\
+\text{s.t.}\quad
+& \mathrm{AllDifferent}(p_0,\ldots,p_{n-1}),\\
+& p_a=0,\\
+& p_b\leq \left\lfloor n/2\right\rfloor,\\
+& B\geq \min\left(|p_u-p_v|, n-|p_u-p_v| \right),
+& \hspace{2.8cm}\forall \{u,v\}\in E,\\
+& p_v\in\{0,\ldots,n-1\},
+&\forall v\in V,\\
+& lb\leq B\leq ub.
+\end{aligned}
+$$
+Các phép toán giá trị tuyệt đối và giá trị nhỏ nhất được biểu diễn trực tiếp bằng các biểu thức toán học được mô hình CP hỗ trợ. Do đó, không cần đưa thêm các biến nhị phân tường minh để chọn dấu của hiệu vị trí hay chọn giá trị nhỏ hơn trong hai khoảng cách vòng.
+
+Mô hình được triển khai bằng thư viện \texttt{docplex.cp} của IBM CPLEX. Các biến vị trí được khai báo dưới dạng biến nguyên với miền từ $0$ đến \(n-1\). Sau đó, chương trình thiết lập ràng buộc `AllDifferent`, symmetry breaking và các ràng buộc khoảng cách trên từng cạnh. Biến \(B\) được khai báo trong miền \([lb,ub]\), với các cận được cung cấp bởi các bước tiền xử lý. Mô hình sử dụng biểu thức trị tuyệt đối và hàm `min` để biểu diễn khoảng cách vòng, sau đó tối thiểu hóa biến \(B\).
+
+Thời gian giới hạn được truyền vào solver nếu được thiết lập trong quá trình thực nghiệm. Sau khi solver kết thúc, chương trình trích xuất các vị trí của từng đỉnh và giá trị mục tiêu từ nghiệm được trả về. Nếu solver không trả về nghiệm, chương trình ghi nhận trạng thái "NOSOLUTION" hay còn là "NOSOL" trong bảng kết quả trả về và không thực hiện trích xuất nghiệm. Ngược lại, chương trình trả về kết quả bao gồm trạng thái giải, objective, phép gán vị trí, thời gian giải, cận dưới và cận trên.
+
+\subsection{CPLEX MIP}
+
+Khác với mô hình CP, CPLEX MIP biểu diễn việc gán đỉnh vào vị trí một cách tường minh thông qua các biến quyết định nhị phân \citep{ibm_cplex_mip}. Đặt
+\begin{equation}
+    x_{v,i}=
+    \begin{cases}
+    1,&\text{ nếu đỉnh }v\text{ gán vào vị trí }i,\\
+    0,&\text{ngược lại}.
+    \end{cases}    
+\end{equation}
+Mỗi đỉnh phải được gán vào đúng một vị trí, và mỗi vị trí phải được chiếm bởi đúng một đỉnh. Các ràng buộc thiết lập một tương ứng một-một giữa các đỉnh và các vị trí trên vòng tròn được thực thi bởi
+$$
+\sum_{i=0}^{n-1}x_{v,i}=1,
+\qquad
+\forall v\in V,
+$$
+$$
+\sum_{v\in V}x_{v,i}=1,
+\qquad
+\forall i\in\{0,\ldots,n-1\}.
+$$
+Để tính toán khoảng cách cạnh, mô hình cũng đưa vào một biến vị trí nguyên $p_v$ cho mỗi đỉnh. Các biến gán và biến vị trí được liên kết thông qua
+$$
+p_v=\sum_{i=0}^{n-1}i\,x_{v,i},
+\qquad
+\forall v\in V.
+$$
+Như vậy, ma trận gán nhị phân xác định vị trí của từng đỉnh, trong khi các biến vị trí nguyên được sử dụng trong công thức tính khoảng cách vòng. Cách biểu diễn này đưa vào $n^2$ biến gán nhị phân bên cạnh $n$ biến vị trí.
+
+Với mỗi cạnh $\{u,v\}\in E$, mô hình phải tính giá trị tuyệt đối  của hiệu giữa các vị trí được gán và chọn khoảng cách vòng ngắn hơn. Các phép toán này được mô hình hóa bằng cách sử dụng các biến phụ và các ràng buộc chỉ báo. Đặt $\delta_{uv}=p_u-p_v$ . Một biến nguyên phụ $q_{uv}$ biểu diễn giá trị tuyệt đối của hiệu này. Ta có các ràng buộc đảm bảo rằng $q_{uv}=|\delta_{uv}|$ bất kể dấu của hiệu vị trí với việc sử dụng một biến nhị phân $s_{uv}$ xác định trường hợp dấu nào đang có hiệu lực:
+$$
+\begin{aligned}
+s_{uv}=1
+&\Rightarrow
+\delta_{uv}\geq 0,\quad
+q_{uv}=\delta_{uv},\\
+s_{uv}=0
+&\Rightarrow
+\delta_{uv}\leq 0,\quad
+q_{uv}=-\delta_{uv}.
+\end{aligned}
+$$
+Khoảng cách vòng sau đó được xác định bằng cách chọn giá trị nhỏ hơn giữa $q_{uv}$ và $n-q_{uv}$. Một biến nhị phân thứ hai $m_{uv}$ xác định nhánh nào được kích hoạt, trong khi $d_{uv}$ biểu diễn khoảng cách vòng:
+$$
+\begin{aligned}
+m_{uv}=1
+&\Rightarrow
+q_{uv}\leq n-q_{uv},\quad
+d_{uv}=q_{uv},\\
+m_{uv}=0
+&\Rightarrow
+n-q_{uv}\leq q_{uv},\quad
+d_{uv}=n-q_{uv}.
+\end{aligned}
+$$
+Cuối cùng, biến mục tiêu bị ràng buộc bởi $B\geq d_{uv},\forall \{u,v\}\in E$. Băng thông vòng thu được sẽ được tối thiểu hóa trên tất cả các phép gán hợp lệ. Với mỗi cạnh, mô hình đưa vào hai biến nguyên phụ là $q_{uv}$ và $d_{uv}$, cùng với hai biến nhị phân là $s_{uv}$ và $m_{uv}$, để biểu diễn các trường hợp có điều kiện của phép toán giá trị tuyệt đối và giá trị nhỏ nhất.
+
+Mô hình được triển khai bằng \texttt{docplex.mp}, sử dụng CPLEX Mixed-Integer Programming (MIP). Chương trình khởi tạo ma trận biến nhị phân \(x_{v,i}\), các biến vị trí nguyên \(p_v\), cùng các biến phụ trợ cho từng cạnh nhằm biểu diễn trị tuyệt đối và cyclic distance. Các ràng buộc gán được xây dựng trước, sau đó các biến vị trí được liên kết với ma trận gán. Đối với mỗi cạnh, mô hình lần lượt tạo các biến và ràng buộc chỉ báo để xác định khoảng cách tuyến tính, khoảng cách vòng và liên kết khoảng cách với biến mục tiêu \(B\). Thời gian giới hạn được thiết lập thông qua tham số `timelimit` của mô hình. Sau khi quá trình giải kết thúc, nếu không có solution, chương trình trả về trạng thái solver, thời gian giải và các cận, đồng thời không trích xuất phép gán vị trí. Nếu có solution, các giá trị vị trí được trích xuất từ các biến \(p_v\), làm tròn về số nguyên, và giá trị mục tiêu được lấy từ biến \(B\). Kết quả trả về bao gồm trạng thái giải, giá trị, vị trí gán, thời gian giải, cận dưới và cận trên. Những dữ liệu này được chuyển tới quy trình benchmark để kiểm tra nghiệm và ghi nhận kết quả thực nghiệm.
+
+\subsection{Gurobi MIP}
+
+Gurobi sử dụng cùng một mô hình gán nhị phân như CPLEX MIP. Các biến nhị phân $x_{v,i}$ cho biết liệu đỉnh $v$ có chiếm vị trí $i$ hay không, và mô hình áp đặt các ràng buộc gán đỉnh và chiếm chỗ vị trí tương tự \citep{gurobi_docs}:
+$$
+\sum_{i=0}^{n-1}x_{v,i}=1,
+\qquad
+\forall v\in V,
+$$
+$$
+\sum_{v\in V}x_{v,i}=1,
+\qquad
+\forall i\in\{0,\ldots,n-1\}.
+$$
+Các biến vị trí nguyên $p_v$ được liên kết với các biến gán thông qua
+$$
+p_v=\sum_{i=0}^{n-1}i\,x_{v,i},
+\qquad
+\forall v\in V.
+$$
+Mô hình này đảm bảo rằng mỗi đỉnh được gán vào một vị trí duy nhất trên vòng tròn và cho phép xây dựng các ràng buộc khoảng cách vòng bằng cách sử dụng các biến vị trí. Các cận tiền xử lý và ràng buộc phá vỡ đối xứng dựa trên đỉnh neo tương tự như trong CPLEX MIP cũng được sử dụng. Mặc dù Gurobi dùng chung mô hình gán với CPLEX MIP, nó sử dụng các ràng buộc tổng quát (general constraints) tích hợp sẵn để biểu diễn các phép toán giá trị tuyệt đối và giá trị nhỏ nhất.
+
+Với mọi cạnh $\{u,v\}\in E$, một biến nguyên $\delta_{uv}$ biểu diễn hiệu vị trí có dấu $
+\delta_{uv}=p_u-p_v$. Một biến phụ $q_{uv}$ được dùng để biểu diễn giá trị tuyệt đối của nó, được thể hiện thông qua ràng buộc tổng quát giá trị tuyệt đối  $
+q_{uv}=|\delta_{uv}| $. Khoảng cách vòng theo chiều ngược lại được định nghĩa là $r_{uv}=n-q_{uv}$ . Khoảng cách vòng sau đó được mô hình hóa bằng một ràng buộc tổng quát giá trị nhỏ nhất $ d_{uv}=\min(q_{uv},r_{uv})$ .
+
+Mô hình tối thiểu hóa $B$ thỏa mãn các ràng buộc gán, liên kết vị trí, phá vỡ đối xứng và khoảng cách vòng. Biến mục tiêu $B$ phải lớn hơn hoặc bằng khoảng cách vòng của mọi cạnh:
+$$
+B\geq d_{uv}, \forall \{u,v\}\in E.
+$$
+Việc sử dụng các ràng buộc tổng quát cho phép biểu diễn trực tiếp các mối quan hệ giá trị tuyệt đối và giá trị nhỏ nhất thông qua giao diện mô hình hóa. Cách triển khai này không cần đưa vào thủ công các biến nhị phân cho dấu của hiệu vị trí hay cho việc chọn khoảng cách vòng nhỏ hơn như trong mô hình CPLEX MIP.
+
+Mô hình được triển khai bằng thư viện \texttt{gurobipy}. Các biến gán được khai báo dưới dạng biến nhị phân, trong khi biến vị trí, hiệu vị trí, khoảng cách tuyến tính, khoảng cách chiều ngược và khoảng cách vòng được khai báo dưới dạng biến nguyên với các cận tương ứng. Sau khi xây dựng các ràng buộc gán, chương trình liên kết biến vị trí với ma trận gán, áp dụng các ràng buộc phá vỡ đối xứng và tạo các biến khoảng cách cho từng cạnh. Các ràng buộc tổng quát \texttt{addGenConstrAbs} và \texttt{addGenConstrMin} được sử dụng để biểu diễn các phép toán khoảng cách. Cuối cùng, mô hình tối thiểu hóa $B$ và được thực thi thông qua \texttt{mdl.optimize()}.
+
+Thời gian giới hạn được thiết lập thông qua tham số \texttt{TimeLimit} nếu được chỉ định. Sau khi quá trình giải kết thúc, chương trình kiểm tra số lượng nghiệm mà Gurobi đã tìm được thông qua \texttt{SolCount}. Nếu tồn tại nghiệm, phép gán vị trí được trích xuất từ các biến $p_v$, objective được lấy từ $B$, và best bound được lấy từ thuộc tính \texttt{ObjBound} của mô hình. Trạng thái tối ưu được xác định dựa trên status code của Gurobi, cho phép phân biệt trường hợp đã chứng minh tính tối ưu với trường hợp solver tìm được nghiệm khả thi nhưng chưa chứng minh tối ưu. Nếu không có nghiệm khả thi, chương trình trả về \texttt{positions} và \texttt{objective} là \texttt{None}, đồng thời \texttt{bestbound} cũng được ghi nhận là \texttt{None} trong kết quả trả về. Trạng thái solver vẫn được giữ lại để phân biệt các trường hợp như hết thời gian, không khả thi hoặc bị gián đoạn.
+
+\subsection{OR-Tools CP-SAT}
+
+OR-Tools CP-SAT mô hình hóa CBMP bằng các biến vị trí nguyên, tương tự như CPLEX CP Optimizer. Với mỗi đỉnh $v\in V$, một biến nguyên $p_v$ được tạo với miền giá trị $p_v\in\{0,\ldots,n-1\}$. Yêu cầu hoán vị được thực thi bởi ràng buộc toàn cục $\mathrm{AllDifferent}(p_0,p_1,\ldots,p_{n-1})$. Mô hình đưa vào một biến mục tiêu nguyên $B$, được giới hạn bởi cận dưới và cận trên tiền xử lý. Các ràng buộc phá vỡ đối xứng dựa trên đỉnh neo được áp dụng cho các biến vị trí theo cách tương tự như trong các triển khai bộ giải khác \citep{ortools_cpsat}.
+
+Với mỗi cạnh $\{u,v\}\in E$, mô hình đưa vào các biến nguyên phụ để biểu diễn hiệu vị trí tuyệt đối, khoảng cách vòng ngược lại và khoảng cách vòng. Hiệu tuyệt đối được định nghĩa $\delta_{uv}=|p_u-p_v| $ và khoảng cách ngược là $r_{uv}=n-\delta_{uv}$ . Khoảng cách vòng sau đó được định nghĩa là $ d_{uv}=\min(\delta_{uv},r_{uv})$. 
+
+Biến mục tiêu bị ràng buộc bởi $ B\geq d_{uv}$ , $\forall \{u,v\}\in E$. Mô hình hoàn chỉnh tối thiểu hóa $B$ thỏa mãn các ràng buộc tất cả khác nhau (AllDifferent), phá vỡ đối xứng, khoảng cách vòng và giới hạn cận. Các phép toán giá trị tuyệt đối và giá trị nhỏ nhất được biểu diễn bằng các ràng buộc của CP-SAT là \texttt{AddAbsEquality} và \texttt{AddMinEquality}.
+
+Ngoài các ràng buộc phá vỡ đối xứng chung, CP-SAT còn nhận một tập các gợi ý tìm kiếm (search hints) rút ra từ phép gán nhãn ban đầu $\varphi_0$ do quá trình tiền xử lý tạo ra. Chương trình thêm một gợi ý cho mỗi biến vị trí $ p_v=\varphi_0(v), \forall v\in V,
+$ và cũng cung cấp giá trị mục tiêu ban đầu $B=ub$ như một gợi ý. Các giá trị này được cung cấp cho bộ giải thông qua API. Gợi ý tìm kiếm cung cấp cho bộ giải về các giá trị biến ứng viên ban đầu, nhưng chúng không phải là các ràng buộc bổ sung lên miền khả thi. Do đó, chúng không giới hạn bộ giải vào phép gán nhãn ban đầu, cũng như không đảm bảo rằng phép gán được gợi ý sẽ được sử dụng làm nghiệm khả thi ban đầu. Bộ giải vẫn hoàn toàn tự do khám phá các phép gán khác và cải thiện giá trị mục tiêu trong khi vẫn duy trì mô hình tối ưu hóa gốc.
+
+Quá trình triển khai sử dụng API của OR-Tools CP-SAT để xây dựng mô hình. Các biến vị trí được khai báo dưới dạng biến nguyên, ràng buộc khác nhau đôi một được thêm vào, và các ràng buộc khoảng cách vòng được mô hình hóa bằng các ràng buộc giá trị tuyệt đối và giá trị nhỏ nhất tương ứng. Mục tiêu được đặt là tối thiểu hóa $B$. Một giới hạn thời gian tùy chọn được cấu hình thông qua \texttt{max\_time\_in\_seconds}, và việc ghi nhật ký của bộ giải được tắt để giữ cho đầu ra đánh giá nhất quán. Sau khi giải, chương trình chuyển trạng thái bộ giải vào các nhóm \texttt{OPTIMAL}, \texttt{FEASIBLE}, \texttt{INFEASIBLE}, \texttt{MODEL\_INVALID} và \texttt{UNKNOWN}. Cả \texttt{OPTIMAL} và \texttt{FEASIBLE} đều cho biết có sẵn nghiệm. Tuy nhiên, chỉ có \texttt{OPTIMAL} mới khẳng định rằng bộ giải đã chứng minh được giá trị mục tiêu là tối ưu.
+
+Khi có nghiệm, vị trí các đỉnh và giá trị mục tiêu được trích xuất từ bộ giải, và cận mục tiêu tốt nhất được lấy thông qua \texttt{BestObjectiveBound()}. Nếu không có nghiệm nào khả dụng, chương trình trả về các giá trị không khả dụng cho vị trí, mục tiêu và cận tốt nhất, trong khi vẫn giữ lại trạng thái bộ giải và thời gian giải thực tế (wall-clock solving time). Điều này cho phép quá trình đánh giá phân biệt giữa các bộ dữ liệu đã chứng minh được nghiệm tối ưu, các bộ dữ liệu tìm thấy nghiệm khả thi nhưng chưa chứng minh được tính tối ưu, và các bộ dữ liệu không trả về nghiệm nào.
+
+%% ---------- Firth 5th Section -----------------
+\section{Thực nghiệm}
+
+\subsection{Thiết lập thực nghiệm và Bộ dữ liệu}
+
+Quá trình thực nghiệm của bài báo cáo này được tiến hành trên 113 đồ thị đã được sử dụng trong bài báo cáo \citep{ren2020newILS} để đánh giá hiệu năng của các thuật toán trong việc giải quyết bài toán tối thiểu hoá băng thông chu kỳ, với các thuật toán tiên tiến do Rodriguez-Tello và cộng sự công bố trong \citep{rodrigueztello2015}, sau đó là Ren và công sự trong \citep{ren2019}. Các đồ thị được phân thành hai nhóm. Nhóm đầu tiên gồm 85 đồ thị thuộc 7 họ đồ thị chuẩn khác nhau (đồ thị đường đi, chu trình, lưới hai chiều, lưới ba chiều, cây k-phân đầy đủ r mức, đồ thị Caterpillar và Hypercube r chiều) có $9 \le |V| \le 8192$ và $8 \le |E| \le 53248$, nghiệm tối ưu $C_b^*$ của cả $85$ đồ thị đã biết trong tài liệu. Nhóm thứ hai gồm 28 đồ thị được lấy từ bộ sưu tập ma trận thưa Harwell-Boeing \citep{duff1989, ren2020nils}.  Các bộ dữ liệu này được xây dựng trực tiếp từ các ma trận kề thưa sinh ra trong các ứng dụng thực tế và kỹ thuật. Bậc của chúng dao động trong khoảng $9 \leq \vert{}V\vert{} \leq 715$ và kích thước nằm trong phạm vi $32 \leq \vert{}E\vert{} \leq 3720$. Với nhóm này, tài liệu chỉ biết nghiệm tối ưu của 7 đồ thị nhỏ \citep{ren2020newILS}.
+
+\begin{center}
+\captionof{table}{Tóm tắt bộ dữ liệu thực nghiệm.}\label{tab:dataset}
+\input{tables/tab_dataset.tex}
+\end{center}
+
+Chúng ta đánh giá hiệu năng của 6 phương pháp: Pairwise Encoding, Order Encoding, CPLEX CP, CPLEX MIP, Gurobi và CP-SAT bằng 113 đồ thị trên, tuân theo các thiết lập cài đặt và cấu hình bộ giải tương ứng của từng phương pháp. Quá trình đánh giá tập trung vào khả năng tìm kiếm nghiệm khả thi, khả năng chứng minh tính tối ưu và hiệu năng tính toán. Cụ thể, số lượng bộ dữ liệu được giải đến mức tối ưu, độ bao phủ nghiệm khả thi và phân phối thời gian chạy đều được xem xét. Đối với các phép mã hóa SAT, các phép so sánh theo cặp bổ sung cũng được thực hiện nhằm kiểm tra hiệu năng tương đối của chúng trên những bộ dữ liệu mà cả hai phương pháp đều giải được. Về trạng thái kết quả, \texttt{OPT} nghĩa là đã chứng minh tối ưu, \texttt{FEAS} là có nghiệm nhưng chưa chứng minh, \texttt{TO} là hết giờ không có nghiệm, \texttt{ERR} là lỗi thực thi (bộ nhớ hoặc giới hạn của bộ giải), \texttt{SKIP} là bị bỏ qua vì số mệnh đề dự báo vượt $3\times10^{8}$ (chỉ áp dụng cho mã hóa SAT).
+
+Toàn bộ thực nghiệm được thực hiện trên máy tính có bộ xử lý Intel(R) Core(TM) i5-5200U CPU @ 2.20GHz   2.20 GHz, bộ nhớ 8.00 GB, chạy hệ điều hành Windows 10 (build 19045.2965). Các chương trình cài đặt được thực thi bằng Python 3.11 với giới hạn thời gian 600 giây được áp đặt cho mỗi bộ dữ liệu.
+
+
+\subsection{Đánh giá Hiệu năng tổng thể}
+Bảng~\ref{tab:outcomes} và Hình~\ref{fig:outcomes} tổng hợp kết quả của sáu phương pháp trên $113$ instance, phân chia thành nhóm đồ thị chuẩn và nhóm Harwell--Boeing. Các kết quả này phân tách rõ ràng giữa các bộ dữ liệu đã chứng minh được tính tối ưu, các bộ dữ liệu tìm thấy nghiệm khả thi nhưng chưa chứng minh được tính tối ưu, các trường hợp hết thời gian mà chưa tìm được nghiệm khả thi hiện hành, các lỗi thực thi và các bộ dữ liệu bị bỏ qua do các giới hạn cài đặt định trước.
+
+\begin{center}
+\captionof{table}{Số instance theo kết quả, tách theo nhóm.
+In đậm: nhiều OPT nhất trong nhóm.}\label{tab:outcomes}
+\input{tables/tab_outcomes.tex}
+\end{center}
+
+\begin{center}
+    \includegraphics[scale = 0.55]{thumbnails/fig1_outcome_counts.png}
+    \label{fig:outcomes}    
+    Hình 5.2: Phân bố kết quả của sáu phương pháp trên $113$ instance.
+\end{center}
+
+Các kết quả cho thấy sự khác biệt rõ rệt về hiệu năng giữa các phương pháp được đánh giá. Mã hóa theo thứ tự (Order Encoding) chứng minh tối ưu nhiều nhất với $62$ bộ dữ liệu, tiếp theo là CP-SAT chứng minh được $60$ bộ dữ liệu, CPLEX CP được $49$ bộ, Pairwise Encoding chứng minh được 48 bộ dữ liệu, Gurobi chứng minh được $45$ bộ và CPLEX MIP chứng minh được $36$ bộ dữ liệu. CP-SAT là phương pháp duy nhất có nghiệm khả thi cho toàn bộ $113$ instance, theo sau là Order Encoding có nghiệm cho $111$ bộ dữ liệu, chỉ bỏ qua 2 bộ dữ liệu. Trong khi đó, Pairwise Encoding chỉ tìm được nghiệm khả thi cho 81 bộ dữ liệu và phải bỏ qua 32 bộ dữ liệu do giới hạn kích thước mã hóa được định trước, CPLEX CP gặp $21$ lỗi và CPLEX MIP cùng Gurobi hết thời gian mà không tìm được nghiệm lần lượt trên $41$ và $48$ bộ dữ liệu.
+
+Vì nghiệm tối ưu $C_b^*$ của $85$ đồ thị chuẩn đã biết, ta có thể đánh giá chất lượng nghiệm ngay cả khi phương pháp chưa chứng minh được tối ưu (Bảng~\ref{tab:known-opt}). Trước hết, không có kết quả nào thấp hơn
+$C_b^*$ và mọi kết quả \texttt{OPT} đều bằng đúng $C_b^*$; điều này kiểm chứng độc lập tính đúng đắn của các mã hóa và bộ giải. Về số instance đạt đúng $C_b^*$, CP-SAT dẫn đầu với $74$ trên $85$ ($47$ đã chứng minh, $27$ chưa chứng minh), tiếp theo là Order đạt được $66$ và CPLEX CP làm được $63$ instance. Nếu gộp sáu phương pháp, $79$ trên $85$ đồ thị đạt $C_b^*$; $6$ đồ thị còn lại là \texttt{caterpillar35}, \texttt{caterpillar39}, \texttt{caterpillar44}, \texttt{tree2x9}, \texttt{mesh2D15x20} và \texttt{mesh2D25x26}.
+
+\begin{center}
+\captionof{table}{So sánh với nghiệm tối ưu đã biết $C_b^*$ trên $85$ đồ thị chuẩn. \emph{Đạt $C_b^*$}: bandwidth trả về
+bằng đúng $C_b^*$, tách thành đã chứng minh (\texttt{OPT}) và chưa chứng minh (\texttt{FEAS}); \emph{Cao hơn}: biểu thị bandwidth lớn hơn $C_b^*$.}\label{tab:known-opt}
+\input{tables/tab_known_opt.tex}
+\end{center}
+
+Cần thận trọng khi diễn giải phần \texttt{FEAS} đạt $C_b^*$. Với mã hóa SAT, $37$ trong $49$ kết quả \texttt{FEAS} của Order và $18$ trong $33$ kết quả của Pairwise có số lời gọi SAT hoàn thành bằng $0$: giá trị bandwidth trả về tương ứng với nghiệm khởi tạo từ bước tiền xử lý. Cụ thể, $16$ trong $18$ kết quả \texttt{FEAS} đạt $C_b^*$ của Order (và $8$ trong $8$ của Pairwise) thuộc loại này. Do đó phần \texttt{FEAS} đạt $C_b^*$ phản ánh chủ yếu chất lượng của heuristic khởi tạo, không phải khả năng tìm kiếm của mã hóa SAT. Số liệu \texttt{OPT} không bị ảnh hưởng vì đó là kết quả đã chứng minh (Bảng~\ref{tab:seed} ở Phụ lục).
+
+Các kết quả cũng chỉ ra rằng khả năng tìm kiếm nghiệm và khả năng chứng nhận tính tối ưu là hai khía cạnh tách biệt trong hiệu năng của bộ giải. Một số phương pháp tìm được nghiệm khả thi nhưng không hoàn thành được việc chứng minh tính tối ưu, trong khi các phương pháp khác kết thúc mà không có nghiệm khả thi hiện hành hoặc gặp phải lỗi thực thi. Do đó, cả số lượng chứng minh tính tối ưu lẫn số lượng nghiệm khả thi đều cần thiết để đặc trưng hóa hiệu năng của các phương pháp này.
+
+\subsection{So sánh giữa 2 SAT Encoding}
+
+Hai phép mã hóa SAT thể hiện các đặc tính hiệu năng khác nhau trên toàn bộ tập dữ liệu chuẩn. Mã hóa theo thứ tự (Order Encoding) chứng minh được tính tối ưu cho 62 bộ dữ liệu, trong khi Mã hóa theo cặp (Pairwise Encoding) chứng minh được tính tối ưu cho 48 bộ dữ liệu. Hơn nữa, Mã hóa theo thứ tự tìm được nghiệm khả thi cho 111 bộ dữ liệu, so với 81 bộ dữ liệu của Mã hóa theo cặp. Nguyên nhân chính cho việc này là kích thước công thức. Bảng ~\ref{tab:clauses} cho thấy số mệnh đề dự báo của Pairwise lớn hơn Order nhiều bậc về độ lớn: trung vị trên nhóm chuẩn là $1{,}06\times10^{7}$ so với $3{,}00\times10^{5}$, và lớn nhất là $2{,}46\times10^{12}$ so với $1{,}34\times10^{9}$. Vì vậy Pairwise phải bỏ qua $23$ đồ thị chuẩn và $9$ đồ thị Harwell--Boeing, còn Order chỉ bỏ qua $2$ đồ thị chuẩn (hai siêu lập phương lớn nhất). Những kết quả này cho thấy mã hóa theo thứ tự đạt hiệu quả cao hơn xét về độ bao phủ nghiệm và khả năng chứng nhận tính tối ưu dưới cấu hình thực nghiệm hiện tại.
+
+\begin{center}
+\captionof{table}{Số mệnh đề \emph{dự báo} của hai mã hóa SAT, bao gồm các instance bị bỏ qua. Giới hạn là $3\times10^{8}$.}
+\label{tab:clauses}
+\input{tables/tab_clauses.tex}
+\end{center}
+
+\begin{center}
+    \includegraphics[scale = 0.65]{thumbnails/fig4_sat_paired_runtime.png}
+    \label{fig:sat-paired}
+    \\Hình 5.3: Thời gian chạy của Pairwise và Order trên $48$ instance cả hai cùng chứng minh tối ưu (thang log). Các điểm nằm dưới đường chéo biểu thị Order chạy nhanh hơn.
+\end{center}
+
+So sánh sâu hơn về hiệu năng tính toán của hai phép mã hóa SAT, xét trên $48$ bộ dữ liệu cả hai mã hoá cùng chứng minh tối ưu, Order nhanh hơn trên $44$ bộ dữ liệu, Pairwise nhanh hơn trên $2$ bộ và có 2 bộ dữ liệu bằng nhau. Từ đó ta có tỷ số thời gian chạy trung vị giữa Mã hóa theo cặp và Mã hóa theo thứ tự xấp xỉ 1.195, cho thấy Order Encoding thường tiêu tốn ít thời gian tính toán hơn trên tập con đối chiếu này. Kết hợp với độ bao phủ lớn hơn về tính tối ưu và tính khả thi, các kết quả này khẳng định ưu thế của Mã hóa theo thứ tự dưới các thiết lập cài đặt và tập dữ liệu chuẩn hiện tại.
+
+\subsection{So sánh giữa các bộ giải}
+
+Bốn bộ giải tối ưu hóa được đánh giá dựa trên các tiêu chí: khả năng chứng nhận tính tối ưu, độ bao phủ nghiệm khả thi và thời gian tính toán. CP-SAT đạt độ bao phủ nghiệm khả thi cao nhất khi trả về nghiệm cho toàn bộ 113 bộ dữ liệu. Về khả năng chứng minh tối ưu, CP-SAT chứng minh được 60 bộ dữ liệu - con số lớn nhất trong số 4 bộ giải, sau đó là CPLEX CP chứng minh được tính tối ưu cho 49 bộ dữ liệu, theo sau là Gurobi với 45 bộ dữ liệu và CPLEX MIP với 36 bộ dữ liệu. Tuy nhiên, các thống kê thời gian cần được diễn giải cẩn thận. Có $18$ instance (chủ yếu là đường đi và vài đồ thị Harwell--Boeing nhỏ) mà bước tiền xử lý đã chứng minh tối ưu, nên cả bốn bộ giải trả kết quả trong chưa đến $0{,}02$ giây mà chưa thực sự chạy. Bảng~\ref{tab:time} loại các instance này khỏi các thống kê thời gian và đồng thời báo cáo PAR2, trong đó mỗi instance không giải được tính với chi phí gấp đôi giới hạn thời gian, vốn công bằng hơn giữa các phương pháp có số instance giải được khác nhau. Các kết quả cho thấy bộ giải có độ bao phủ nghiệm khả thi rộng nhất không nhất thiết là bộ giải có số lượng chứng minh tính tối ưu lớn nhất, và do đó hai chỉ số này cần được xem xét một cách tách biệt.
+\begin{center}
+\captionof{table}{Thời gian trên các instance giải tối ưu và PAR2. $^{\dagger}$: số instance mà tiền xử lý đã chứng minh tối ưu
+(thời gian $<0{,}02$ s); các instance này bị loại khỏi trung vị, trung bình và lớn nhất.}\label{tab:time}
+\input{tables/tab_time.tex}
+\end{center}
+
+Theo PAR2, Order tốt nhất ($559$ s), tiếp theo là CP-SAT ($584$ s); các bộ giải còn lại đều trên $680$ s. Order cũng có thời gian trung vị thấp ($1{,}44$ s) nhưng ta cần lưu ý rằng mọi lời gọi SAT đều mất ít nhất khoảng $1$ giây cho việc sinh mã hóa, trong khi CPLEX CP có trung vị chỉ $0{,}24$ s trên các instance nó giải được.
+
+\begin{center}
+\includegraphics[width=0.7\linewidth]{figures/fig_cactus.pdf}
+\label{fig:cactus}
+\\ Hình 5.4: Cactus plot thể hiện số instance giải tối ưu theo thời gian (thang log).\\ Đường càng thấp và dài biểu thị hiệu năng càng tốt.
+\end{center}
+
+Hình~\ref{fig:cactus} cho thấy với các đồ thị nhỏ CPLEX CP và các bộ giải khác nhanh hơn do chi phí khởi tạo thấp, nhưng khi số instance tăng, Order và CP-SAT chứng minh được thêm nhiều instance trong giới hạn thời gian. Phân phối thời gian chạy cho thấy CPLEX CP và CPLEX MIP có thời gian chạy trung vị tương đối thấp trên các tập con tối ưu tương ứng của chúng. Gurobi và CP-SAT có thời gian chạy trung vị lớn hơn, mặc dù chúng chứng minh được tính tối ưu cho nhiều bộ dữ liệu hơn so với CPLEX MIP.
+
+Trên các instance cả hai cùng \texttt{OPT} (không tính instance giải bằng tiền xử lý), Order nhanh hơn Pairwise ($44/48$), CPLEX MIP ($13/18$) và Gurobi ($20/27$), nhưng chậm hơn CPLEX CP (nhanh hơn $6/31$) và CP-SAT (nhanh hơn $18/41$) (Bảng~\ref{tab:time-pairs}, Phụ lục). Về chất lượng nghiệm, trên các instance chuẩn mà Order chỉ có nghiệm \texttt{FEAS},
+CPLEX CP và CP-SAT đều cho bandwidth nhỏ hơn kết quả của Order ở $14$ instance (Bảng~\ref{tab:bw-compare}, Phụ lục). Vì thế Order không vượt trội trên mọi tiêu chí: ưu thế của nó nằm ở khả năng chứng minh tối ưu, chưa phải ở chất lượng nghiệm \texttt{FEAS}.
+
+\subsection{Phân tích theo họ Đồ thị}
+
+Hiệu năng của các phương pháp tiếp tục được phân tích theo từng họ đồ thị. Phân tích này giúp xác định các đặc điểm cấu trúc gắn liền với độ khó của việc chứng minh tính tối ưu. Bảng~\ref{tab:family-opt} báo cáo số lượng bộ dữ liệu mà mỗi phương pháp chứng minh được tính tối ưu trong từng họ đồ thị.
+
+\begin{center}
+\captionof{table}{Số instance giải tối ưu theo họ đồ thị.}\label{tab:family-opt}
+\input{tables/tab_family_opt.tex}
+% [THAY] bảng gõ tay cũ bằng bảng tự sinh (số liệu y hệt, thêm cột số instance và in đậm giá trị lớn nhất).
+\end{center}
+
+\begin{center}
+    \includegraphics[scale = 0.55]{thumbnails/fig2_family_optimality.png}
+    \label{fig:family}
+    \\Hình 5.5: Tỷ lệ tìm được nghiệm tối ưu trên các nhóm đồ thị
+\end{center}
+
+Các kết quả cho thấy độ khó của các bộ dữ liệu CBMP biến thiên đáng kể giữa các họ đồ thị. Đối với Path, tất cả các phương pháp ngoại trừ Pairwise Encoding đều chứng minh được tính tối ưu trên toàn bộ 15 instances. Với Cycle, Order Encoding, CPLEX CP và CP-SAT đều chứng minh được tính tối ưu trên cả 15 instances, trong khi Pairwise Encoding, Gurobi và CPLEX MIP lần lượt chứng minh được 11, 12 và 5 instances. Mã hóa theo cặp (Pairwise Encoding) cũng đạt hiệu quả tốt trên các họ đồ thị này, mặc dù phải bỏ qua một vài bộ dữ liệu do giới hạn kích thước mã hóa. Hình~\ref{fig:family} cho thấy mesh 3D và Hypercube không được chứng minh tối ưu bởi bất kỳ phương pháp nào, cho thấy các cấu trúc đồ thị này thách thức hơn đối với các chương trình cài đặt hiện tại, đặc biệt là ở khía cạnh chứng nhận tính tối ưu. Tuy nhiên, nếu xét việc đạt đúng $C_b^*$ (không cần chứng minh tính tối ưu), Order Encoding và CP-SAT đều đạt $C_b^*$ trên cả $10$ instances Mesh 3D. Đối với Hypercube, chỉ CP-SAT đạt được $3/3$ instance trong khi Order chỉ đạt được 1 instance. Các giá trị này phần lớn đến từ nghiệm khởi tạo của tiền xử lý chứ không phải từ quá trình tìm kiếm của bộ giải. Hai họ đồ thị Cây (Tree) và Caterpillar (Caterpillar) thể hiện mức hiệu năng trung bình, trong đó CP-SAT và Order Encoding nhìn chung chứng minh được tính tối ưu cho nhiều bộ dữ liệu hơn so với các phương pháp khác. 
+
+Trong $28$ đồ thị Harwell--Boeing, $14$ đồ thị được chứng minh tối ưu bởi ít nhất một phương pháp (Bảng~\ref{tab:hb-certified}). Trong số đó, bảy đồ thị đã biết nghiệm tối ưu từ tài liệu và kết quả thực nghiệm của chúng tôi trùng khớp với các giá trị này. Bảy đồ thị còn lại (\texttt{bcsstk01}, \texttt{bcspwr02}, \texttt{curtis54}, \texttt{will57}, \texttt{ash85}, \texttt{nos4}, \texttt{dwt\_234}) chỉ có cận được báo cáo trong tài liệu. Trong thực nghiệm này, chúng tôi chứng minh tính tối ưu cho chúng với các giá trị bằng đúng kết quả tốt nhất mà NILS đã tìm được. Với $14$ đồ thị Harwell-Boeing còn lại, không phương pháp nào chứng minh được tối ưu và cận dưới thu được chỉ bằng cận từ công thức, chưa cải thiện được cận dưới. Hơn nữa, trên $13$ đồ thị lớn, kết quả tốt nhất trong sáu phương pháp còn cao hơn kết quả của NILS, rõ nhất là \texttt{can\_715} ($109$ so với $60$) và \texttt{685\_bus} ($66$ so với $32$) (Bảng~\ref{tab:hb-bounds}, Phụ lục).
+Điều này cho thấy giới hạn của phương pháp chính xác khi đồ thị lớn so với các thuật toán heuristic chuyên dụng.
+
+\begin{center}
+\scriptsize\setlength{\tabcolsep}{4pt}
+\captionof{table}{Các đồ thị Harwell--Boeing đã được chứng minh tối ưu. Bảy instance đầu đã biết $C_b^*$; bảy instance sau chỉ có cận trong
+tài liệu và được chứng nhận tối ưu trong báo cáo này. Pw: Pairwise, Or: Order, CPX: CPLEX, Gu: Gurobi.}\label{tab:hb-certified}
+\input{tables/tab_hb_certified.tex}
+\end{center}
+
+\subsection{Kết luận về Hiệu năng}
+
+Các kết quả thực nghiệm cung cấp nhiều góc nhìn chuyên sâu về hiệu năng của các phép mã hóa dựa trên SAT và các bộ giải tối ưu hóa đa dụng đối với bài toán CBMP.
+
+Thứ nhất, hai mã hóa SAT thể hiện các mức độ hiệu quả khác nhau rõ rệt. Mã hóa theo thứ tự (Order Encoding) có nghiệm khả thi cho nhiều bộ dữ liệu hơn ($111$ so với $81$) và chứng minh được tính tối ưu cho nhiều bộ dữ liệu hơn ($62$ so với $48$ bộ) so với Mã hóa theo cặp (Pairwise Encoding). Ưu thế này thể hiện đặc biệt rõ qua số lượng bộ dữ liệu bị bỏ qua trong quá trình tiền xử lý, cho thấy các ràng buộc về kích thước mã hóa của Mã hóa theo cặp đã hạn chế khả năng áp dụng của nó trên một phần tập dữ liệu chuẩn. Đồng thời, ta thấy thời gian chạy theo cặp cũng chỉ ra rằng Mã hóa theo thứ tự đạt tốc độ nhanh hơn trên $44$ bộ dữ liệu trong $48$ bộ dữ liệu mà cả hai phép mã hóa đều chứng minh được tính tối ưu.
+
+Thứ hai, CP-SAT thể hiện độ bao phủ nghiệm mạnh mẽ khi tìm được nghiệm khả thi cho toàn bộ 113 bộ dữ liệu của benchmark và đạt đúng nghiệm tối ưu đã biết nhiều nhất ($74/85$ đồ thị chuẩn). Điều này làm nổi bật hiệu quả của nó trong việc tìm kiếm nghiệm khả thi đồng thời duy trì khả năng chứng nhận tính tối ưu trên một tỷ lệ đáng kể của tập dữ liệu chuẩn. Trong khi Order Encoding chứng minh tối ưu nhiều nhất; CP-SAT có độ bao phủ nghiệm khả thi rộng hơn, do đó hai phương pháp có thể dùng bổ trợ nhau.
+
+Thứ ba, mọi kết quả đều nhất quán với nghiệm tối ưu đã biết: không có nghiệm nào thấp hơn $C_b^*$ và mọi \texttt{OPT} bằng $C_b^*$. 
+
+Thứ tư, phân tích theo họ đồ thị cho thấy sự biến thiên đáng kể trong khả năng chứng minh tính tối ưu. Các bộ dữ liệu thuộc nhóm Path và Cycle nhìn chung được giải đến mức tối ưu bởi hầu hết các phương pháp, còn các kết quả đối với Lưới 2D (2D Mesh), Cây (Tree), Caterpillar và Harwell--Boeing tiếp tục khẳng định rằng hiệu năng thay đổi tùy thuộc vào đặc điểm cấu trúc của các đồ thị chuẩn. Trên nhóm Harwell--Boeing, báo cáo chứng minh tính tối ưu cho $14$ đồ thị, trong đó có $7$ đồ thị có nghiệm tối ưu được chứng minh. Hạn chế của nghiên cứu thể hiện ở Mesh 3D và Hypercube khi chưa được chứng minh tối ưu; trên các đồ thị lớn kết quả vẫn kém hơn các heuristic chuyên dụng, nhiều kết quả \texttt{FEAS} thực chất là nghiệm khởi tạo, và mỗi phương pháp chỉ chạy một lần với điều kiện khác các công trình tham chiếu.
+
+Nhìn chung, các thực nghiệm cho thấy cả việc thiết kế phép mã hóa lẫn việc lựa chọn bộ giải đều đóng vai trò quan trọng trong việc giải quyết bài toán CBMP. Những khác biệt về hiệu năng được ghi nhận nhấn mạnh tầm quan trọng của việc đánh giá các phương pháp giải chính xác bằng nhiều tiêu chí thay vì chỉ dựa vào một chỉ số đơn lẻ về thời gian chạy hoặc chất lượng nghiệm.
+
+%% ---------- 6th Section -----------
+\section{Conclusion}
+
+Trong báo cáo này, chúng tôi đã nghiên cứu bài toán Cyclic Bandwidth Minimization Problem thông qua các phương pháp giải chính xác dựa trên SAT và các bộ giải tối ưu hóa hiện đại. Hai SAT encodings, Pairwise Encoding và Order Encoding, đã được triển khai và đánh giá cùng với CPLEX CP, CPLEX MIP, Gurobi và CP-SAT trên 113 benchmark instances thuộc nhiều họ đồ thị khác nhau. Mục tiêu của nghiên cứu là đánh giá khả năng tìm nghiệm khả thi, chứng minh tính tối ưu và hiệu năng của các phương pháp trong những điều kiện thực nghiệm thống nhất.
+
+Kết quả thực nghiệm cho thấy sự khác biệt rõ rệt giữa các phương pháp. Trong hai SAT encodings, Order Encoding chứng minh được tính tối ưu trên 62 instances, nhiều hơn Pairwise Encoding với 48 instances. Order Encoding cũng có khả năng tìm nghiệm cao hơn trên bộ benchmark, trong khi Pairwise Encoding gặp giới hạn về kích thước công thức đối với một số instances lớn. Trong nhóm các bộ giải đối chiếu, CP-SAT thể hiện kết quả nổi bật khi tìm được nghiệm khả thi trên toàn bộ 113 instances và chứng minh tính tối ưu trên 60 instances. Các bộ giải còn lại có hiệu năng khác nhau tùy theo instance, cho thấy không có một phương pháp nào luôn đạt kết quả tốt nhất trên mọi trường hợp.
+
+Phân tích theo họ đồ thị cho thấy độ khó của việc chứng minh tính tối ưu không đồng đều giữa các nhóm instances. Các đồ thị Path và Cycle nhìn chung được giải hiệu quả hơn, trong khi một số nhóm như 2D Mesh, 3D Mesh, Hypercube và các instances thuộc Harwell--Boeing đặt ra những thách thức lớn hơn đối với các phương pháp được đánh giá. Việc tìm được nghiệm khả thi không đồng nghĩa với việc chứng minh nghiệm đó tối ưu, và sự khác biệt này thể hiện rõ trong kết quả của các thực nghiệm.
+
+Nghiên cứu vẫn tồn tại một số hạn chế. Khả năng giải của các phương pháp bị ảnh hưởng bởi giới hạn thời gian cho phép, kích thước mô hình và đặc điểm của từng instance. Một số phương pháp không thể xử lý toàn bộ benchmark hoặc không hoàn thành quá trình chứng minh tối ưu trong giới hạn thực nghiệm. Ngoài ra, kết quả được thu thập trong một môi trường tính toán cụ thể, do đó cần thận trọng khi khái quát hiệu năng sang các nền tảng phần cứng khác.
+
+Trong tương lai, nghiên cứu có thể tập trung vào việc cải thiện SAT encodings nhằm giảm kích thước công thức và tăng khả năng giải các instances lớn, khảo sát thêm các kỹ thuật xử lý ràng buộc cardinality, symmetry breaking và chiến lược tìm kiếm cận tối ưu. Việc kết hợp các ưu điểm của SAT-based approaches với những kỹ thuật từ constraint programming và mathematical programming cũng là một hướng tiềm năng. Bên cạnh đó, mở rộng đánh giá trên các nền tảng tính toán khác và nghiên cứu sâu hơn ảnh hưởng của cấu trúc đồ thị đến hiệu năng solver có thể cung cấp thêm những hiểu biết về việc lựa chọn phương pháp phù hợp cho CBMP.
+
+Nhìn chung, kết quả của báo cáo cho thấy SAT-based approaches là một hướng tiếp cận có giá trị đối với CBMP, đặc biệt khi sử dụng các encoding phù hợp với cấu trúc bài toán. Đồng thời, việc so sánh với các solver tối ưu hóa hiện đại cho thấy hiệu năng giải phụ thuộc vào cả cách mô hình hóa lẫn đặc điểm của instance, tạo cơ sở cho những nghiên cứu tiếp theo nhằm phát triển các phương pháp giải chính xác hiệu quả hơn.
+
+
+%% .......................
+
+\section*{Data availability}
+
+Các tệp kết quả và mã nguồn được sử dụng trong bản thảo này có sẵn trong kho dự án: \\ \href{https://github.com/TuongGiaHan/-Cyclic-Bandwidth-Minimization-Problem-with-SAT}{https://github.com/TuongGiaHan/-Cyclic-Bandwidth-Minimization-Problem-with-SAT}. \\ Kho dự án cần bao gồm các tệp triển khai, chương trình benchmark, dữ liệu kết quả và hướng dẫn chạy thực nghiệm tương ứng với những kết quả được trình bày trong bài viết.
+
+\section*{Tuyên bố về AI và các công nghệ được hỗ trợ bởi AI trong quá trình làm bản báo cáo }
+
+Trong quá trình hoàn thành bản báo cáo, tác giả đã sử dụng ChatGPT của OpenAI và Gemini của Google để hỗ trợ tra cứu, rà soát nội dung, kiểm tra lỗi, hỗ trợ lập trình và hỗ trợ dịch thuật. Tác giả hiểu rằng AI có thể tạo ra lỗi sai trong quá trình làm việc. Bằng việc sử dụng công cụ này, tác giả đã đọc, xem xét, chỉnh sửa nội dung và chịu trách nhiệm hoàn toàn về nội dung của bài báo cáo.
+
+\section*{CRediT authorship contribution statement}
+Tuong Gia Han: Conceptualization, Methodology,
+Software, Validation, Formal analysis, Investigation,
+Writing – original draft, Writing – review and editing.
+
+\appendix
+\section{Các bảng bổ sung}
+\begin{center}
+\captionof{table}{Kết quả \texttt{FEAS} của hai mã hóa SAT có $^{\dagger}$calls $=0$ (chưa có lời gọi SAT nào hoàn thành):
+bandwidth trả về chính là nghiệm khởi tạo.}\label{tab:seed}
+\input{tables/tab_seed_note.tex}
+\end{center}
+
+\begin{center}
+\captionof{table}{So sánh thời gian giữa Order và từng phương pháp khác trên các instance cả hai cùng \texttt{OPT} (loại instance
+giải bằng tiền xử lý).}\label{tab:time-pairs}
+\input{tables/tab_time_pairs.tex}
+\end{center}
+
+\begin{center}
+\captionof{table}{So sánh bandwidth của Order với từng phương pháp khác. \emph{Thấp hơn}: Order cho bandwidth nhỏ hơn.
+Cột cuối: số instance Order có nghiệm còn phương pháp kia thì không.}\label{tab:bw-compare}
+\input{tables/tab_bw_compare.tex}
+\end{center}
+
+\begin{center}
+\captionof{table}{Số instance đạt đúng $C_b^*$ theo họ đồ thị (kể cả chưa chứng minh tối ưu). Cột cuối: tốt nhất trong sáu phương pháp.}
+\label{tab:known-opt-family}
+\input{tables/tab_known_opt_family.tex}
+\end{center}
+
+\begin{center}
+\captionof{table}{Bandwidth trung bình theo họ: nghiệm tối ưu đã biết, ba heuristic đã công bố (TSCB, ITPS, NILS; $50$ lần chạy, C++)
+và tốt nhất trong sáu phương pháp của báo cáo. $^{\dagger}$Số instance đạt mốc ($C_b^*$ nếu biết, ngược lại là NILS).}
+\label{tab:family-summary}
+\input{tables/tab_family_summary.tex}
+\end{center}
+
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\captionof{table}{So sánh bandwidth với kết quả đã công bố (Thấp/Bằng/Cao: bandwidth của phương pháp ta thấp hơn/bằng/cao hơn).
+Điều kiện chạy khác nhau nên chỉ mang tính tham chiếu; ba instance Hypercube ``thấp hơn NILS'' nhiều khả năng do nghiệm khởi tạo.}
+\label{tab:vs-heuristics}
+\input{tables/tab_vs_heuristics.tex}
+\end{center}
+
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\captionof{table}{Toàn bộ $28$ đồ thị Harwell--Boeing. LB--UB: cận $\lceil\Delta(G)/2\rceil$ và $\lfloor n/2\rfloor$.
+\emph{Tốt nhất (ta)}: tốt nhất trong sáu phương pháp, dấu $^{*}$ nếu đã chứng minh tối ưu; in nghiêng nếu cao hơn NILS.}
+\label{tab:hb-bounds}
+\input{tables/tab_hb_bounds.tex}
+\end{center}
+
+\section{Kết quả chi tiết}
+% Bảng dài (tự có \caption, \label{tab:appendix-detail})
+\input{tables/tab_appendix_E1.tex}
+
+
+%% ----------------- Bliography -----------------
+\bibliographystyle{cas-model2-names}
+\bibliography{cas-refs}
+
+
+%% ------------ End Document ----------------------
+\end{document}

@@ -1,0 +1,853 @@
+%%------------------ Package -------------------------
+\documentclass[a4paper,fleqn]{cas-sc}
+
+\usepackage[no-math]{fontspec}
+
+\usepackage[vietnamese,english]{babel} 
+
+\usepackage{amsmath}
+\usepackage{booktabs,longtable}
+\usepackage{caption}
+\usepackage{tabularx}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\usepackage{tikz}
+\usepackage{natbib}
+\usepackage{indentfirst}
+\pgfplotsset{compat=1.18}
+\def\tsc#1{\csdef{#1}{\textsc{\lowercase{#1}}\xspace}}
+\tsc{WGM}
+\tsc{QE}
+\tsc{EP}
+\tsc{PMS}
+\tsc{BEC}
+\tsc{DE}
+
+%--------------space for section -----------------
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2ex \@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\Large\bfseries}}
+
+\renewcommand{\subsection}{\@startsection{subsection}{2}%
+  {1em}%
+  {-2ex \@plus -1ex \@minus -.2ex}%
+  {1ex \@plus .2ex}%
+  {\normalfont\large\bfseries}} 
+
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}%
+  {2em}%
+  {-2ex \@plus -1ex \@minus -.2ex}%
+  {1ex \@plus .2ex}%
+  {\normalfont\bfseries}} 
+\makeatother
+
+%% ------------------- Start Document ----------------
+
+\begin{document}
+
+% ------------- Title Page -------------------
+\begin{titlepage}
+    \centering
+
+    \vspace*{1.5cm}
+
+    {\Large\bfseries VIETNAM NATIONAL UNIVERSITY, HANOI\par}
+    \vspace{0.5cm}
+    {\large UNIVERSITY OF ENGINEERING AND TECHNOLOGY\par}
+
+    \vspace{2.5cm}
+
+    {\Large\bfseries COURSE PROJECT REPORT\par}
+    \vspace{1cm}
+
+    {\LARGE\bfseries
+    SAT-Based Exact Approaches for the Cyclic Bandwidth Minimization Problem\par}
+
+    \vspace{1.5cm}
+
+    {\large Course: Problems in Computer Science \par }
+     {\large Class: 2627I\_INT3011E\_4 \par}
+
+    \vfill
+
+    \begin{tabular}{rl}
+        Student: & Tuong Gia Han - 24021461 \\
+        Instructor: & Dr. To Van Khanh \\
+        Academic Year: & 2026
+    \end{tabular}
+
+    \vspace{1.5cm}
+\end{titlepage}
+
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+
+% Short title / authors
+\shorttitle{SAT-Based Approaches for the CBMP}
+\shortauthors{Tường Gia Hân}
+
+% Main title of the paper
+\title [mode = title] {\bfseries SAT-Based Exact Approaches for the Cyclic Bandwidth Minimization Problem}
+\tnotemark[1]
+
+\tnotetext[1]{This report is submitted as Assignment 2 for the course in Computer Science.}
+
+% Author
+\author{Tường Gia Hân}
+\credit{Author of the report}
+
+
+% Here goes the abstract
+\begin{abstract}
+This report investigates the Cyclic Bandwidth Minimization Problem - a combinatorial optimization problem on graphs that seeks an arrangement of vertices on a cycle such that the maximum cyclic distance between the endpoints of every edge is minimized. The report implements two SAT encoding methods, Pairwise Encoding and Order Encoding, alongside four optimization solvers: CPLEX CP, CPLEX MIP, Gurobi, and CP-SAT. These methods are evaluated on a benchmark dataset comprising 113 instances across diverse graph families to compare their ability to find feasible solutions, prove optimality, and achieve high solving efficiency. Overall, this study provides an empirical investigation of exact solving methods for the CBMP while analyzing the strengths, limitations, and differences between SAT-based approaches and modern optimization solvers.
+\end{abstract}
+
+\begin{keywords}
+CBMP \sep SAT Encoding \sep Solver
+\end{keywords}
+
+\maketitle
+
+%% ----------------- First section ---------------
+\section{Introduction}
+Graph optimization problems play a pivotal role in the study and design of network structures, where requirements regarding connectivity, layout, and resource utilization must be satisfied simultaneously. One prominent research direction in this domain involves vertex layout problems, in which the structure of a graph is mapped onto a specific host layout space to optimize an edge-related objective criterion. Such problems typically exhibit vast solution spaces, making efficient solution search and optimality verification significant computational challenges.
+
+In cyclic layout problems, a ring topology provides a natural model for systems in which positions are connected cyclically. The Cyclic Bandwidth Minimization Problem (CBMP) studies the arrangement of the vertices of a graph on a cycle structure with the objective of minimizing the cyclic bandwidth \citep{leung1984, ren2020nils}. Unlike linear layout problems, the cyclic structure allows positions at both ends of a linear ordering to be considered adjacent via the wrap-around connection between the two ends of the cycle. This property introduces distinct characteristics in evaluating vertex assignments and makes the development of exact solving models for the CBMP an intriguing research direction.
+
+A major challenge in solving the CBMP lies not only in finding a vertex arrangement that satisfies all constraints, but also in determining whether that arrangement achieves the optimal objective value. As the graph size increases, searching for and proving an optimal solution can become prohibitively expensive in terms of runtime and computational resources. Consequently, investigating exact solving methods with different representations and modeling paradigms helps assess problem-solving capabilities across instances of varying characteristics and scales.
+
+In this report, SAT-based approaches are studied through two encoding: Pairwise Encoding and Order Encoding. Both methods reformulate the CBMP into SAT decision problems, yet they employ distinct variable representations and constraint constructions, which can substantially influence formula size and SAT solver performance. To evaluate these approaches in a broader context, this report also implements and compares four baseline optimization solvers: CPLEX CP, CPLEX MIP, Gurobi, and CP-SAT. Experiments are conducted on 113 instances spanning multiple graph families, focusing on feasibility detection, optimality certification, and solving runtime for each method.
+
+The main contributions of this report are summarized as follows:
+\begin{itemize}
+    \item Formulating and implementing two SAT encoding methods, Pairwise Encoding and Order Encoding, for the CBMP.
+    \item Implementing four optimization solvers as baseline methods utilizing different modeling paradigms.
+    \item Conducting an empirical evaluation on a benchmark suite of 113 instances, analyzing results by solving method and by graph family.
+    \item Comparing solution-finding capability, optimality certification, and empirical performance to identify the strengths and limitations of the investigated approaches.
+\end{itemize}
+
+The remainder of this report is organized as follows. Section 2 presents the Cyclic Bandwidth Minimization Problem, its fundamental properties, and the decision problem formulation. Section 3 introduces the two SAT encoding schemes employed in this study. Section 4 describes the baseline solvers and how the CBMP is modeled in each solver. Section 5 presents the experimental results and performance analysis of the methods. Finally, Section 6 summarizes the main findings and outlines potential directions for future work.
+%% --------------- Second Section ------------
+\section{The Cyclic Bandwidth Minimization Problem }
+
+\subsection{Problem definition}
+Let $G=(V,E)$ be a finite, simple undirected graph with $n=|V| \ge 2$ vertices and $m = |E|$ edges. Consider a bijective mapping $\varphi: V \to \{ 0, 1, ..., n-1 \}$, which places the vertices onto a host cycle $C_n$ such that each vertex is assigned a unique label and each label is used exactly once.
+
+The cyclic distance between two vertices $u$ and $v$ is defined as:
+\begin{equation}
+    d_c(u,v) = min(|\varphi(u)-\varphi(v)|, n-|\varphi(u)-\varphi(v)|)
+\end{equation}
+
+The distance $d_c(u,v)$ represents the number of edges on the shortest path between the corresponding positions of $u$ and $v$ on the cycle $C_n$, i.e., the minimum number of steps required to traverse from $u$ to $v$ along the cycle in the shorter direction. For example, given $n=8$ and two vertices labeled 1 and 6, their linear distance is 5, whereas their cyclic distance is $d_c(u,v) = min(5,8-5) = 3$.
+    
+The cyclic bandwidth of $\varphi$ is the maximum cyclic distance taken over all edges:
+\begin{equation}
+    B_c(G,\varphi) = max_{uv \in E} d_c(\varphi(u),\varphi(v))
+\end{equation}
+    
+with the convention that $B_c(G,\varphi) = 0$ if $E= \emptyset$. The cyclic bandwidth of the graph $G$ is $B^{*}_c(G) = min_{\varphi}B_c(G,\varphi)$, where the minimum is taken over all $n!$ possible labelings.
+
+Given a graph $G$, the Cyclic Bandwidth Minimization Problem asks for an optimal vertex labeling that minimizes the cyclic bandwidth of the graph. Correspondingly, the decision version of the problem, given an integer threshold $K$, determines whether there exists a labeling $\varphi$ satisfying $B_c(G,\varphi)\le K$ \citep{leung1984, ren2020nils}. In other words, for a given integer $K$, the decision problem asks: Does there exist a vertex numbering such that the cyclic bandwidth of the graph does not exceed $K$?
+
+Intuitively, a labeling $\varphi$ places $n$ vertices onto $n$ slots arranged around a ring, with each vertex occupying a distinct slot. Each edge of $G$ represents a pair of vertices that must be connected, and $d_c$ counts the minimum number of hops between their two positions along the cycle. The cyclic bandwidth is the worst-case (maximum) distance across all edges, and the objective is to find an arrangement that minimizes this worst-case distance. This is precisely the context in which the problem was originally introduced, namely in the design of ring interconnection networks \citep{leung1984}.
+
+The CBMP is the cyclic counterpart of the classical Bandwidth Minimization Problem, in which the host graph is a path rather than a cycle: the \emph{bandwidth} of a labeling is $B(G,\varphi)=\max_{uv\in E}\vert{}\varphi(u)-\varphi(v)\vert{}$ and $B(G)=\min_\varphi B(G,\varphi)$ \citep{harper1964,chinn1982}. Since $d_c(p,q)\le |p-q|$, it always holds that $B_c(G,\varphi) \le B(G,\varphi)$, and hence $B_c(G)\le B(G)$; the ability to ``wrap around'' from position $n-1$ to position $0$ is the sole distinction between the two problems.
+
+\begin{center}
+    
+\includegraphics[scale = 0.4]{thumbnails/fig2_1_graph_labeling.png}
+\includegraphics[scale = 0.4]{thumbnails/fig2_2_cycle_embedding.png}
+
+Figure 2.1, 2.2: Graph $G$ labeled from 0 to $n-1$ and Graph $G$ embedded onto the cycle $C_{n}$
+\end{center}
+
+Consider the ten-vertex graph $G=(V,E)$ illustrated in Figures 2.1 and 2.2 \citep{ren2020nils}. Each vertex $v\in V$ is assigned a distinct label $\varphi(v)$ drawn from the set $\{0,1,\ldots,9\}$. Figure 2.2 illustrates the corresponding embedding of $G$ into the cycle $C_{10}$, where vertices are ordered clockwise according to their assigned labels. For each edge $(u,v)\in E$, its cyclic distance is computed via $d_{10}(u,v)=\min\{\vert{}\varphi(u)-\varphi(v)\vert{},10-\vert{}\varphi(u)-\varphi(v)\vert{}\}$. For instance, consider edge $(b,d)$ with $\varphi(b)=7$ and $\varphi(d)=0$. The absolute difference between the two labels is 7, whereas the cyclic distance is $\min\{7,10-7\}=3$, because the shorter path between these two vertices along the cycle has length 3. Similarly, edges $(d,e)$, $(e,g)$, and $(i,j)$ each have a cyclic distance of 4. Since no edge has a cyclic distance greater than 4, the cyclic bandwidth of this labeling is $B_c(G,\varphi)=4$.
+
+\subsection{Basic Properties and Bounds}
+Cyclic distance depends solely on the relative positions of vertices along the cycle. Consequently, rotating or reflecting a vertex labeling around the ring preserves the cyclic distances between all pairs of vertices. This symmetry implies that any valid labeling can be transformed into an equivalent labeling with the exact same cyclic bandwidth. Rotational symmetry allows us to fix the position of one vertex without loss of optimality.
+
+Let $B_c(G)$ denote the optimal cyclic bandwidth and $B(G)$ denote the optimal linear bandwidth. For any labeling $\varphi$, the following properties and bounds hold:
+\begin{itemize}
+   \item The cyclic distance between any two vertices never exceeds their linear distance:
+    \begin{equation}
+        B_c(G) \le B(G)
+    \end{equation}
+    \item The optimal cyclic bandwidth is at least half of the optimal linear bandwidth, established via a global lower bound:    
+    \begin{equation}
+        \frac{1}{2} B(G) \le B_c(G) \le B(G)
+    \end{equation}
+    \item For a graph with at least one edge, let $\Delta (G)$ denote its maximum vertex degree. A vertex can be adjacent to at most $2K$ other vertices within a cyclic distance of $K$ if a labeling with cyclic bandwidth at most $K$ exists; hence, the cyclic bandwidth lies between 1 and half the number of vertices (Degree-based lower bound):
+    \begin{equation}
+        B_c(G) \ge [\frac{\Delta(G)}{2}]
+    \end{equation}
+    \item Since the cyclic distance between any two positions on an $n$-vertex ring is at most $[n/2]$, we obtain the upper bound:
+    \begin{equation}
+        B_c(G) \le [\frac{n}{2}]
+    \end{equation}
+    \item If $G$ is connected and has diameter $D$, we obtain the diameter-based lower bound for connected graphs:
+    \begin{equation}
+        B_c(G) \ge [\frac{[n/2]}{D}]
+    \end{equation}
+\end{itemize}
+These upper and lower bounds are utilized to narrow the range of candidate thresholds examined in an exact solving algorithm. For graphs with no edges, we follow the convention $B_c(G) = 0$.
+
+\subsection{From Optimization to the Decision Problem (SAT)}
+The optimization objective of the problem is to find the minimum cyclic bandwidth $B_c(G)$ \citep{lin1994}. Given an integer threshold $K$, the decision problem is defined as determining whether there exists a bijective labeling $\varphi$ such that: 
+\begin{equation}
+    B_c(G,\varphi) \le K
+\end{equation}
+
+Monotonicity with respect to the threshold $K$ implies that if the decision problem is satisfiable at threshold $K$, it is also satisfiable at all thresholds greater than $K$. Conversely, if the decision problem is unsatisfiable at $K$, no threshold smaller than $K$ can admit a valid solution. Therefore, the decision problem for threshold $K$ evaluates to ``True'' if and only if $K$ is greater than or equal to the cyclic bandwidth of the graph. The cyclic bandwidth is thus the smallest integer $K$ for which the decision problem is satisfiable.
+Combining this property with the basic bounds above, we only need to test candidate thresholds $K$ ranging from the maximum of 1 and half the maximum vertex degree up to half the number of vertices. The optimal objective value is determined via a sequence of decision queries:
+\begin{itemize}
+    \item When iteratively decreasing the threshold $K$ from an upper bound, a SAT response indicates the existence of a valid labeling satisfying the new threshold, thereby updating the upper bound on the optimal solution.
+    \item Upon encountering the first UNSAT result, we conclude that no labeling exists with a cyclic bandwidth not exceeding $K$, proving that the best labeling found up to that point achieves the optimal cyclic bandwidth.
+\end{itemize}
+Each decision query constitutes a finite-domain constraint satisfaction problem: assigning each vertex a position such that all positions are distinct (forming a permutation) and, for every edge, the assigned positions are distinct and their cyclic distance does not exceed $K$. This problem can be encoded as a Boolean formula in Conjunctive Normal Form (CNF) whose satisfying assignments correspond directly to valid vertex labelings.
+
+\subsection{Related work}
+Research on the Cyclic Bandwidth Problem has explored both theoretical properties of graph labelings and practical algorithms for finding high-quality solutions. Early studies primarily investigated exact values for specific graph classes, relationships between cyclic bandwidth and other graph invariants, as well as the establishment of lower and upper bounds. These results provide a solid theoretical foundation for understanding the structural nature of the problem and evaluating candidate solutions. In addition, exact solving methods based on Branch-and-Bound algorithms \citep{romero2012branchbound} have been investigated to solve small-scale instances, though their applicability becomes limited as graph size and structural complexity grow. As the problem becomes more computationally demanding, heuristic and metaheuristic approaches have garnered significant attention. Tabu Search \citep{rodrigueztello2015} was introduced as a practical approach to exploring the space of graph labelings, with computational studies demonstrating its effectiveness on standard benchmark datasets. Simulated Annealing \citep{rodrigueztello2015} has also been adapted to this problem, offering an alternative search strategy. Subsequent studies proposed multi-phase heuristic methods that improved upon previously published results across numerous benchmarks. Population-based approaches combining permutation-based genetic operators with local search have also been explored, although their empirical performance has not consistently outperformed the strongest existing methods.
+
+More recent works have further advanced the performance of metaheuristic algorithms. Specifically, the Iterated Local Search (ILS) algorithm proposed by Ren et al. integrates a dedicated local search procedure with complementary perturbation strategies to enhance solution-space exploration \citep{ren2019}. Evaluations of this algorithm on standard benchmarks highlighted the continued importance of specialized search strategies in tackling challenging problem instances. Despite the progress achieved by these approaches, heuristic methods generally focus on finding high-quality solutions without necessarily providing a certificate of optimality. This motivates the investigation of exact optimization methods capable of systematically traversing the search space and certifying optimal solutions \citep{ren2020recombination, ren2020nils}. Within this context, SAT-based modeling offers an alternative framework for representing the problem using Boolean variables and logical clauses, while modern constraint programming and mathematical programming solvers provide complementary paradigms for exact optimization.
+
+%% ------------ Third Section ---------------
+\section{SAT-Based Exact Approach}
+
+\subsection{Overview of SAT Encoding}
+
+The Cyclic Bandwidth Minimization Problem (CBMP) is modeled as a sequence of SAT decision problems. Given a graph $G = (V,E)$ and a non-negative integer threshold $K$, the objective is to determine whether there exists a bijective labeling such that the cyclic distance of every edge does not exceed $K$, i.e., $B_c(G,\varphi) \le K$.
+
+To solve this decision problem, we construct a Boolean formula in Conjunctive Normal Form (CNF), denoted by $F(G,K)$. The formula is formulated such that a satisfying assignment exists if and only if there is a valid cyclic labeling with bandwidth at most $K$. It comprises four components:
+\begin{equation}
+    F(G,K)= \Phi_{\mathrm{assign}} \wedge \Phi_{\mathrm{occ}} \wedge
+        \Phi_{\mathrm{dist}}(K) \wedge \Phi_{\mathrm{sym}}.
+\end{equation}
+These four components serve the following purposes:
+\begin{itemize}
+    \item $\Phi_{\mathrm{assign}}$ ensures that each vertex is assigned to exactly one position on the cycle. 
+
+    \item $\Phi_{\mathrm{occ}}$ ensures that no two distinct vertices occupy the same position. Together, $\Phi_{\mathrm{assign}}$ and $\Phi_{\mathrm{occ}}$ enforce that the assignment of vertices to cycle positions forms a valid bijection. 
+
+    \item $\Phi_{\mathrm{dist}}(K)$ ensures that every edge has a cyclic distance not exceeding $K$. This is the only component that depends on the threshold $K$. 
+
+    \item $\Phi_{\mathrm{sym}}$ introduces symmetry-breaking constraints to eliminate equivalent solutions obtained via rotations and reflections of the cycle. These constraints reduce the search space without altering the satisfiability of the formula.
+\end{itemize}
+
+The symmetry-breaking component exploits the dihedral symmetry of a cycle. Because rotating or reflecting all vertex positions preserves cyclic distances, equivalent solutions can be restricted to a canonical representative by fixing an anchor vertex and constraining the position of a second vertex.
+
+The optimization problem is solved by finding the smallest threshold $K$ for which $F(G,K)$ is satisfiable. In particular, the following equivalence establishes the correctness of the SAT formulation:
+\begin{equation}
+    F(G,K)\text{ is SAT} \iff \exists\varphi: B_c(G,\varphi)\leq K.
+\end{equation}
+If $F(G,K)$ is SAT, the satisfying assignment corresponds to a valid labeling with cyclic bandwidth at most $K$. Conversely, if $F(G,K)$ is UNSAT, no labeling satisfies this threshold. This equivalence forms the basis for using a SAT solver to verify feasibility at each candidate threshold $K$ \citep{prestwich2009}.
+
+In this report, two SAT encoding schemes are investigated: Pairwise Encoding and Order Encoding. Although both SAT encodings represent the same CBMP decision problem and employ the same four groups of constraints, they differ in their Boolean variable representations as well as in how the assignment and occupancy constraints are encoded.
+
+
+\subsection{Pairwise Encoding}
+Pairwise Encoding introduces one Boolean variable for each vertex--position pair and expresses all constraints as logical clauses over pairs of variables \citep{prestwich2009}. For $n$ vertices and $n$ positions, this encoding uses a total of $n^2$ Boolean variables defined as follows:
+
+\begin{equation}
+x_{v,p}=
+\begin{cases}
+1 & \text{if vertex }v\text{ is assigned to position }p,\\
+0 & \text{otherwise}.
+\end{cases}
+\end{equation}
+
+\begin{itemize}
+    \item Assignment Constraints:
+
+    Each vertex must be assigned to exactly one position on the cycle. This condition is expressed through two types of constraints: At-Least-One (ALO) and At-Most-One (AMO).
+
+    The ALO constraint requires that each vertex be assigned to at least one position, whereas the AMO constraint ensures that a vertex cannot be simultaneously assigned to two distinct positions. Combining these two constraint types yields:
+
+    \begin{equation}
+    \label{eq:assign}
+    \Phi^{\mathrm{pair}}_{\mathrm{assign}} = \bigwedge_{v\in V} \left(
+        \bigvee_{p=0}^{n-1}x_{v,p} \wedge \bigwedge_{0\leq p<q<n}
+        (\neg x_{v,p}\vee\neg x_{v,q}) \right).
+    \end{equation}
+
+    Here, the ALO clause contains $n$ literals corresponding to the $n$ candidate positions of a vertex, while each AMO clause consists of two negated literals that forbid assigning the vertex to two distinct positions simultaneously.
+
+    \item Occupancy Constraints:
+
+    In addition to ensuring that each vertex is assigned to a single position, each position on the cycle must be occupied by exactly one vertex. Thus, ALO and AMO constraints are also imposed for every position:
+
+    \begin{equation}
+    \label{eq:occ}
+    \Phi^{\mathrm{pair}}_{\mathrm{occ}} = \bigwedge_{p=0}^{n-1} \left( \bigvee_{v\in V}x_{v,p} \wedge \bigwedge_{\substack{u,v\in V\\u<v}} (\neg x_{u,p}\vee\neg x_{v,p}) \right).
+    \end{equation}
+
+    The ALO clause requires that each position be occupied by at least one vertex, while the AMO clauses prevent two distinct vertices from occupying the same position.
+
+    \item Cyclic Distance Constraints:
+
+    For every edge $\{u,v\}\in E$, the cyclic distance between the positions assigned to its two endpoints must not exceed the threshold $K$. Given two positions $p,q\in\{0,1,\ldots,n-1\}$, their cyclic distance is defined by:
+\begin{equation}
+    \label{eq:cyclic_distance}
+    d_c(p,q)=\min(|p-q|,n-|p-q|).
+    \end{equation}
+    To enforce the bandwidth bound, any pair of positions $(p,q)$ whose cyclic distance exceeds $K$ must be forbidden. Specifically, if $d_c(p,q)>K$, vertices $u$ and $v$ cannot simultaneously occupy positions $p$ and $q$. The corresponding CNF constraint is written as:
+    \begin{equation}
+    \label{eq:dist}
+    \Phi^{\mathrm{pair}}_{\mathrm{dist}}(K) = \bigwedge_{\substack{\{u,v\}\in E\\u<v}} \; 
+    \bigwedge_{\substack{0\leq p,q<n\\d_c(p,q)>K}} (\neg x_{u,p}\vee\neg x_{v,q}).
+    \end{equation}
+    Each clause in the formula above prohibits an invalid position assignment. Specifically, a clause is violated when both $x_{u,p}$ and $x_{v,q}$ evaluate to 1, meaning the two endpoints of an edge are placed at positions whose cyclic distance exceeds $K$.
+
+    In the implementation, rather than iterating directly over all position pairs $(p,q)$, we fix position $p$ and use an offset $\delta$ to determine the second position: $q=(p+\delta)\bmod n$. Then $d_c(p,q)=\min(\delta,n-\delta)$.
+    The condition $d_c(p,q)>K$ is equivalent to $K<\delta<n-K$. Consequently, the generator only needs to iterate over $\delta=K+1,\ldots,n-K-1$, directly emitting the required clauses without testing all position pairs.
+
+    \item Symmetry-Breaking Constraints:
+
+    Because the cycle is invariant under rotations and reflections, multiple distinct labelings can represent the exact same configuration and yield identical cyclic bandwidths. To reduce the number of equivalent cases explored, symmetry-breaking constraints are added.
+
+    First, an anchor vertex $a$ is selected according to the following tie-breaking priority:
+    \begin{enumerate}
+        \item The vertex with the highest degree.
+        \item If multiple vertices share the maximum degree, select the vertex with the largest sum of neighbor degrees.
+        \item If ties remain, select the vertex with the smallest index.
+    \end{enumerate}
+
+    Next, a second vertex $b$ is chosen as the highest-priority vertex among the neighbors of $a$ using the exact same ranking criteria. If $a$ is an isolated vertex, $b$ is selected from all vertices other than $a$. Exploiting rotational invariance, we fix vertex $a$ at position $0$. Subsequently, using cycle reflection symmetry, the position of vertex $b$ can be restricted to the first half of the cycle. Accordingly, the symmetry-breaking constraints are formulated as:
+    \begin{equation}
+    \label{eq:sym}
+    \Phi^{\mathrm{pair}}_{\mathrm{sym}} = x_{a,0} \wedge \bigwedge_{p=\lfloor n/2\rfloor+1}^{n-1} \neg x_{b,p}.
+    \end{equation}
+    The first unit clause fixes the anchor vertex $a$ at position $0$, while the remaining unit clauses prevent vertex $b$ from being assigned to positions strictly greater than $\lfloor n/2\rfloor$.
+
+    These constraints guarantee that every equivalence class of solutions under cycle rotations and reflections retains at least one canonical representative satisfying symmetry breaking. Because these transformations preserve cyclic distances, they do not alter the satisfiability of the decision problem at threshold $K$.
+
+    \item Encoding Size: The numbers of variables and clauses in Pairwise Encoding can be determined directly from each constraint group.
+
+    For $n$ vertices, the number of clauses in the Assignment component is:
+    \begin{equation}
+    N_{\mathrm{assign}} = n\left(1+\binom{n}{2}\right).
+    \end{equation}
+    Similarly, when including both ALO and AMO clauses for every position, the Occupancy component contains:
+    \begin{equation}
+    N_{\mathrm{occ}} = n\left(1+\binom{n}{2}\right).
+    \end{equation}
+    With $m=|E|$, for each position $p$ there are exactly $\max\{0,n-2K-1\}$ positions $q$ satisfying $d_c(p,q)>K$. Thus, the number of clauses in the Distance component is:
+    \begin{equation}
+    N_{\mathrm{dist}} = mn\max\{0,n-2K-1\}.
+    \end{equation}
+    Finally, when symmetry breaking is enabled, the number of unit clauses in this component is:
+    \begin{equation}
+    N_{\mathrm{sym}}= \left\lceil\frac{n}{2}\right\rceil.
+    \end{equation}
+    Therefore, under the default configuration of our implementation, with both per-position ALO clauses and symmetry breaking enabled, the total number of clauses is:
+    \begin{equation}
+    \label{eq:size}
+    \begin{aligned}
+    |F^{\mathrm{pair}}(G,K)|
+    ={}n^2(n-1)+2n+\left\lceil\frac{n}{2}\right\rceil+mn\max\{0,n-2K-1\}.
+    \end{aligned}
+    \end{equation}
+    The encoding uses $n^2$ primary Boolean variables, and its clause count grows asymptotically as $O(n^3+mn^2)$. Specifically, the Assignment and Occupancy components generate AMO clauses whose count scales cubically with $n$, while the Distance component additionally depends on the edge count $m$ and the threshold $K$.
+
+    For example, consider a graph with $n=8$ vertices, $m=10$ edges, and threshold $K=2$. In this case, the Assignment and Occupancy components each generate $232$ clauses, the Distance component yields $240$ clauses, and Symmetry Breaking adds $4$ clauses. The resulting total clause count is:
+    \begin{equation}
+    |F^{\mathrm{pair}}(G,2)|
+    =232+232+240+4
+    =\boxed{708}.
+    \end{equation}
+    Although Pairwise Encoding offers a direct representation without auxiliary variables, the rapid growth in the number of AMO clauses as $n$ increases constitutes its primary limitation and motivates the consideration of Order Encoding in the following subsection.
+
+\end{itemize}
+
+%%---------------------------------------------------
+\subsection{Order Encoding}
+
+Order Encoding represents the position of each vertex using a sequence of threshold Boolean variables. For each vertex $v\in V$ and each $i\in\{0,\ldots,n-2\}$, the variable $y_{v,i}$ evaluates to true if and only if $\varphi(v)\le i$. To express clauses uniformly, we adopt the boundary conventions $y_{v,j}=\bot$ for $j<0$ and $y_{v,j}=\top$ for $j\ge n-1$. These denote logical constants rather than variables; hence, when constructing the CNF formula, any clause containing $\top$ is omitted and any literal $\bot$ is removed from its clause.
+
+In addition, the encoding utilizes $n^2$ direct variables $x_{v,p}$, which are true if and only if $\varphi(v)=p$ for $p\in\{0,\ldots,n-1\}$, along with three selector variables $s^1_e,s^2_e,s^3_e$ for each edge $e\in E$. The key advantage of this representation is that a linear inequality between two integer variables requires only $O(n)$ clauses, rather than the $O(n^2)$ conflict clauses required in Pairwise Encoding \citep{ansotegui2004}.
+
+Equation~\eqref{eq:o-chain} defines the assignment component $\Phi^{\mathrm{ord}}_{\mathrm{assign}}$:
+\begin{equation}
+\label{eq:o-chain}
+\Phi^{\mathrm{ord}}_{\mathrm{assign}}
+=
+\bigwedge_{v\in V}
+\bigwedge_{i=0}^{n-3}
+\left(\neg y_{v,i}\vee y_{v,i+1}\right)
+\end{equation}
+These clauses enforce monotonicity on the sequence $y_{v,0},\ldots,y_{v,n-2}$: if $y_{v,i}$ is true, then $y_{v,i+1}$ must also be true. Consequently, there exists a unique index $t_v\in\{0,\ldots,n-1\}$ such that $y_{v,i}$ is false for $i<t_v$ and true for $i\ge t_v$. We set $\varphi(v)=t_v$, where the case $t_v=n-1$ occurs when all threshold variables for $v$ are false. Thus, each vertex is assigned a unique position without requiring separate ALO and AMO clauses. This constraint group requires only $n(n-2)$ clauses, compared to $n\left(1+\binom{n}{2}\right)$ clauses in Pairwise Encoding.
+
+The component $\Phi^{\mathrm{ord}}_{\mathrm{occ}}$ requires that no two distinct vertices share the same position. To enforce this, we first channel the direct variables with the threshold variables via Equations~\eqref{eq:o-link1}--\eqref{eq:o-link3}, establishing the equivalence $x_{v,p} \iff y_{v,p}\wedge\neg y_{v,p-1}$:
+
+\begin{align}
+\neg x_{v,p}\vee y_{v,p}
+&\qquad \forall v\in V,\ p\in\{0,\ldots,n-1\}
+\label{eq:o-link1}\\
+\neg x_{v,p}\vee\neg y_{v,p-1}
+&\qquad \forall v\in V,\ p\in\{0,\ldots,n-1\}
+\label{eq:o-link2}\\
+x_{v,p}\vee\neg y_{v,p}\vee y_{v,p-1}
+&\qquad \forall v\in V,\ p\in\{0,\ldots,n-1\}
+\label{eq:o-link3}
+\end{align}
+
+The CNF clauses~\eqref{eq:o-link1} and~\eqref{eq:o-link2} ensure that if $x_{v,p}$ is true, then $\varphi(v)\le p$ and $\varphi(v)>p-1$. Equation~\eqref{eq:o-link3} enforces the converse: if $\varphi(v)=p$, then $x_{v,p}$ must be true.
+
+Under the constant conventions above, the clauses at the boundaries $p=0$ and $p=n-1$ are simplified by eliminating constant literals. Next, for each position $p$, we require at most one vertex at position $p$ via Equation~\eqref{eq:o-amo} and at least one vertex via Equation~\eqref{eq:o-alo}:
+\begin{equation}
+\label{eq:o-amo}
+\sum_{v\in V}x_{v,p}\le 1 \qquad \forall p\in\{0,\ldots,n-1\}
+\end{equation}
+\begin{equation}
+\label{eq:o-alo}
+\bigvee_{v\in V}x_{v,p} \qquad \forall p\in\{0,\ldots,n-1\}
+\end{equation}
+Constraint~\eqref{eq:o-amo} is translated into CNF using Sinz's Sequential Counter encoding \citep{sinz2005}, which requires $3n-4$ clauses and $n-1$ auxiliary variables per position. As in Pairwise Encoding, the ALO clause~\eqref{eq:o-alo} is logically implied by the remaining constraints and is retained to strengthen unit propagation in the SAT solver. The occupancy component $\Phi^{\mathrm{ord}}_{\mathrm{occ}}$ is the conjunction of Equations~\eqref{eq:o-link1}--\eqref{eq:o-alo} and comprises $\Theta(n^2)$ clauses.
+
+To express the cyclic distance constraints, we first define a clause group encoding the conditional difference inequality $\varphi(a)\le\varphi(b)+c$ guarded by a selector variable $s$, as given in Equation~\eqref{eq:o-diff}:
+\begin{equation}
+\label{eq:o-diff}
+D(a,b,c;s)
+=
+\bigwedge_{i=0}^{n-1}
+\left(\neg s\vee\neg y_{b,i}\vee y_{a,i+c}\right)
+\end{equation}
+Assume the monotonicity clauses hold. Then the clause group $D(a,b,c;s)$ is satisfied if and only if $s$ is false or $\varphi(a)\le\varphi(b)+c$. If $s$ is false, every clause in $D(a,b,c;s)$ is trivially satisfied. Suppose $s$ is true. By monotonicity, $y_{v,j}$ is true if and only if $\varphi(v)\le j$ for any integer $j$, under the boundary constant conventions. The $i$-th clause is falsified precisely when $\varphi(b)\le i$ and $\varphi(a)>i+c$. If $\varphi(a)\le\varphi(b)+c$, then $\varphi(a)\le i+c$ for all $i\ge\varphi(b)$, so no clause is falsified. Conversely, if $\varphi(a)>\varphi(b)+c$, the clause corresponding to $i=\varphi(b)$ is falsified. This establishes the correctness of the conditional difference encoding.
+
+Equation~\eqref{eq:o-dist} defines the cyclic distance constraint. For each edge $e=\{u,v\}$, let $\delta=\varphi(u)-\varphi(v)$. The cyclic distance does not exceed $K$ if and only if $|\delta|\le K$ or $|\delta|\ge n-K$.
+
+This condition is partitioned into three cases: $|\delta|\le K$, which is equivalent to the two inequalities $\varphi(u)\le\varphi(v)+K$ and $\varphi(v)\le\varphi(u)+K$; $\delta\ge n-K$, which is equivalent to $\varphi(v)\le\varphi(u)+(K-n)$; and $\delta\le-(n-K)$, which is equivalent to $\varphi(u)\le\varphi(v)+(K-n)$. The latter two cases capture edges that wrap around the boundary between positions $n-1$ and $0$.
+\begin{equation}
+\label{eq:o-dist}
+\begin{aligned}
+\Phi^{\mathrm{ord}}_{\mathrm{dist}}(K) = \bigwedge_{\substack{e=\{u,v\}\in E\\u<v}}
+\Bigl( &\bigl(s^1_e\vee s^2_e\vee s^3_e\bigr) \wedge D(u,v,K;s^1_e) \wedge D(v,u,K;s^1_e)
+\\ &\wedge D(v,u,K-n;s^2_e) \wedge D(u,v,K-n;s^3_e) \Bigr)
+\end{aligned}
+\end{equation}
+Equation~\eqref{eq:o-dist} applies when $K<\lfloor n/2\rfloor$; when $K\ge\lfloor n/2\rfloor$, every cyclic distance is trivially at most $K$, so $\Phi^{\mathrm{ord}}_{\mathrm{dist}}(K)$ is empty.
+
+When expanding the $D(\cdot)$ groups into CNF, tautological clauses (where $i+c\ge n-1$) are eliminated. For $c<0$, clauses with $i+c<0$ simplify to $\neg s\vee\neg y_{b,i}$. By monotonicity of the threshold variables, these clauses are subsumed by the single clause corresponding to the largest index $i$ in that range. Consequently, each edge generates exactly $2n+1$ clauses, independent of $K$.
+
+For example, when $n=4$ and $K=1$, the second case permits only $(\varphi(u),\varphi(v))=(3,0)$, while the third case permits only $(\varphi(u),\varphi(v))=(0,3)$. These correspond precisely to the two adjacent position pairs across the wrap-around boundary of the cycle.
+
+Symmetry breaking uses the same anchor vertex $a$ and second vertex $b$ as in Pairwise Encoding. We fix the anchor vertex at position $0$ and restrict the second vertex to positions at most $\lfloor n/2\rfloor$. This condition is expressed as:
+\begin{equation}
+\label{eq:o-sym}
+\Phi^{\mathrm{ord}}_{\mathrm{sym}} = y_{a,0}\wedge y_{b,\lfloor n/2\rfloor}
+\end{equation}
+Here, $y_{a,0}$ fixes $\varphi(a)=0$, while $y_{b,\lfloor n/2\rfloor}$ ensures $\varphi(b)\le\lfloor n/2\rfloor$. For $n=2$, the second literal evaluates to the constant $\top$ and is omitted, leaving a single unit clause.
+
+The variables in this encoding consist of $n(n-1)$ threshold variables $y$, $n^2$ direct variables $x$, $n(n-1)$ Sequential Counter auxiliary variables, and $3m$ selector variables, yielding a total of $N_{\mathrm{vars}}=3n^2-2n+3m$ variables. The clauses consist of $n(n-2)$ assignment clauses in $\Phi^{\mathrm{ord}}_{\mathrm{assign}}$, $n(3n-2)$ channeling clauses, $n(3n-4)$ AMO clauses, $n$ ALO clauses, two symmetry-breaking unit clauses, and $m(2n+1)$ distance clauses.
+
+Therefore, for $n\ge3$ and $0\le K<\lfloor n/2\rfloor$, the total number of clauses is:
+\begin{equation}
+\label{eq:o-size}
+\boxed{
+|F^{\mathrm{ord}}(G,K)|
+=
+7n(n-1)+2+m(2n+1)
+}
+\end{equation}
+
+Thus, Order Encoding requires $\Theta(n^2+mn)$ clauses, compared to $\Theta(n^3+mn^2)$ for Pairwise Encoding, at the trade-off of increasing the variable count from $n^2$ to approximately $3n^2$.
+
+For $n=100$, $m=180$, and $K=10$, Order Encoding generates approximately $1.05\cdot10^5$ clauses, compared to $2.4\cdot10^6$ clauses for Pairwise Encoding.
+
+For $n=1000$, $m=1000$, and $K=1$, Order Encoding generates approximately $9.0\cdot10^6$ clauses, compared to $2.0\cdot10^9$ clauses for Pairwise Encoding.
+%% ------------ Fourth Section -----------------
+\section{Baseline Solvers}
+\label{sec:baseline}
+
+To evaluate the SAT encodings developed in Section 3, four exact optimization solvers are implemented as baseline methods: IBM CPLEX CP Optimizer, IBM CPLEX MIP, Gurobi MIP, and Google OR-Tools CP-SAT. These solvers provide alternative paradigms for tackling the Cyclic Bandwidth Minimization Problem (CBMP), enabling a comparative performance analysis between SAT-based approaches and Constraint Programming (CP) as well as Mixed-Integer Programming (MIP) models. Unlike SAT-based approaches, which solve a sequence of decision queries by testing whether a vertex labeling exists for a given cyclic bandwidth threshold $K$, the baseline solvers formulate the CBMP directly as an optimization problem with the objective of minimizing the cyclic bandwidth $B$ across all valid vertex labelings. Consequently, these solvers do not require an external search loop over candidate bandwidth thresholds.
+
+The four baseline implementations can be categorized into two primary modeling paradigms. CPLEX CP Optimizer and CP-SAT employ integer position variables coupled with the global pairwise distinctness constraint (\texttt{AllDifferent}) to represent a valid vertex labeling. Conversely, CPLEX MIP and Gurobi MIP utilize binary assignment variables to explicitly represent the correspondence between vertices and positions on the cycle, supplemented by integer variables that link assignment decisions to vertex positions. Although all four solvers share the same mathematical objective and preprocessing pipeline, they differ in how vertex permutations are represented and how absolute value and minimum operations are modeled when computing cyclic distances.
+
+\subsection{Shared Components}
+
+Prior to constructing solver-specific models, each instance undergoes a unified preprocessing procedure. This procedure provides an initial vertex labeling, lower and upper bounds on the optimal cyclic bandwidth, a pair of anchor vertices for symmetry breaking, and an indicator specifying whether optimality has already been established.
+
+Let $\varphi_0$ denote the initial labeling generated by the preprocessing routine. Its cyclic bandwidth yields an upper bound $ub$, as it corresponds to a feasible solution of the problem. A lower bound $lb$ is determined from the theoretical bounds of the problem. Thus, the optimal cyclic bandwidth satisfies $lb \leq B_c^*(G) \leq ub$. The initial labeling is also used to establish an upper bound on the objective variable $B$, restricting its domain to $lb \leq B \leq ub$.
+
+This bounding interval narrows the search space of the optimization model while preserving the optimal solution. If the initial labeling matches the lower bound, i.e., $ub=lb$, the optimality of the instance is immediately certified. In such cases, the solver-specific model is not constructed, and the preprocessing result is returned directly. These instances are reported as optimal (OPT) with zero solving time, as no solver optimization search is executed after preprocessing.
+
+The cyclic structure of the CBMP induces equivalent labelings under rotations and reflections of the circle. These transformations preserve cyclic distances between vertices and therefore leave the cyclic bandwidth unchanged. Exploring all equivalent labelings can lead to redundant search effort. To mitigate this symmetry, the preprocessing routine selects two anchor vertices, $a$ and $b$. The solver models enforce the following symmetry-breaking constraints:
+
+$$
+\varphi(a)=0,
+\qquad
+\varphi(b)\leq \left\lfloor \frac{n}{2}\right\rfloor.
+$$
+
+The first constraint fixes one anchor vertex at position zero, eliminating equivalent labelings generated by rotation. The second constraint restricts the position of the second anchor vertex to one half of the circle, reducing equivalent configurations arising from reflection. These constraints do not alter the optimal cyclic bandwidth, since any optimal labeling can always be transformed into an equivalent labeling satisfying the anchor restrictions. The exact same symmetry-breaking strategy is applied across all four baseline solvers to ensure consistency in experimental comparisons.
+
+For a vertex $v$, let $p_v$ denote its assigned position on the cycle. For every edge $\{u,v\}\in E$, the cyclic distance between the two assigned positions is given by
+$$
+d_c(u,v) = \min\left( |p_u-p_v|, n-|p_u-p_v| \right).
+$$
+The cyclic bandwidth is the maximum cyclic distance across all edges. By introducing an integer variable $B$, the optimization objective is formulated as
+$$
+\begin{aligned}
+\min \quad & B\\
+\text{s.t.}\quad
+& B\geq d_c(u,v),
+&&\forall \{u,v\}\in E,\\
+& lb\leq B\leq ub.
+\end{aligned}
+$$
+Each solver implements this common objective and edge-distance relationship using its respective modeling constructs. The primary differences lie in how vertex positions are represented and how absolute value and minimum operations are handled.
+
+\subsection{CPLEX CP Optimizer}
+
+CPLEX CP Optimizer models the CBMP using integer decision variables representing the cyclic positions of vertices. This formulation directly captures vertex permutations without requiring a binary assignment matrix \citep{ibm_cplex_cp}.
+
+For each vertex $v\in V$, an integer variable $p_v$ is introduced with domain $p_v\in\{0,\ldots,n-1\}$. To ensure each vertex occupies a unique position, the model enforces the global pairwise distinctness constraint (\texttt{AllDifferent}):
+$$
+\mathrm{AllDifferent}(p_0,p_1,\ldots,p_{n-1}).
+$$
+Because there are $n$ vertices and $n$ available positions, this constraint guarantees that the position variables form a valid permutation of the cycle positions. Compared to an explicit assignment matrix, this representation requires only one position variable per vertex and captures the permutation structure through a single global constraint.
+
+The cyclic distance between two vertices is computed directly from their position variables. For every edge $\{u,v\}\in E$, the model defines $\Delta_{uv}=|p_u-p_v|$ and subsequently computes the cyclic distance as $d_c(u,v)=\min(\Delta_{uv},n-\Delta_{uv})$.
+
+The objective variable $B$ is constrained to be greater than or equal to the cyclic distance of every edge. The complete model is formulated as
+$$
+\begin{aligned}
+\min \quad & B\\
+\text{s.t.}\quad
+& \mathrm{AllDifferent}(p_0,\ldots,p_{n-1}),\\
+& p_a=0,\\
+& p_b\leq \left\lfloor n/2\right\rfloor,\\
+& B\geq \min\left(|p_u-p_v|, n-|p_u-p_v| \right),
+& \hspace{2.8cm}\forall \{u,v\}\in E,\\
+& p_v\in\{0,\ldots,n-1\},
+&\forall v\in V,\\
+& lb\leq B\leq ub.
+\end{aligned}
+$$
+The absolute value and minimum operations are expressed directly via mathematical expressions natively supported by the CP modeling engine. Thus, no additional binary variables are needed to determine the sign of position differences or to select the shorter of the two cyclic distances.
+
+The model is implemented using the \texttt{docplex.cp} library of IBM CPLEX. Position variables are declared as integer variables with domains ranging from $0$ to \(n-1\). Subsequently, the implementation adds the `AllDifferent` constraint, symmetry-breaking constraints, and per-edge distance constraints. The objective variable \(B\) is declared over the domain \([lb,ub]\), with bounds supplied by preprocessing. The model utilizes absolute value expressions and the `min` function to represent cyclic distances, and then minimizes \(B\).
+
+A time limit is passed to the solver when specified during experiments. Upon solver termination, the program extracts the position of each vertex and the objective value from the returned solution. If the solver returns no solution, the program records the status ``NOSOLUTION'' (also denoted as ``NOSOL'' in result tables) and skips solution extraction. Otherwise, it returns the solving status, objective value, position assignment, solving runtime, lower bound, and upper bound.
+\subsection{CPLEX MIP}
+
+Unlike the CP formulation, CPLEX MIP models vertex-to-position assignments explicitly via binary decision variables \citep{ibm_cplex_mip}. Let
+\begin{equation}
+    x_{v,i}=
+    \begin{cases}
+    1,&\text{if vertex }v\text{ is assigned to position }i,\\
+    0,&\text{otherwise}.
+    \end{cases}    
+\end{equation}
+Each vertex must be assigned to exactly one position, and each position must be occupied by exactly one vertex. The constraints establishing a one-to-one correspondence between vertices and cycle positions are enforced by
+$$
+\sum_{i=0}^{n-1}x_{v,i}=1,
+\qquad
+\forall v\in V,
+$$
+$$
+\sum_{v\in V}x_{v,i}=1,
+\qquad
+\forall i\in\{0,\ldots,n-1\}.
+$$
+To compute edge distances, the model also introduces an integer position variable $p_v$ for each vertex. The assignment variables and position variables are linked via
+$$
+p_v=\sum_{i=0}^{n-1}i\,x_{v,i},
+\qquad
+\forall v\in V.
+$$
+Thus, the binary assignment matrix determines the placement of each vertex, while the integer position variables are utilized in the cyclic distance formulation. This representation introduces $n^2$ binary assignment variables alongside $n$ integer position variables.
+
+For every edge $\{u,v\}\in E$, the model must compute the absolute difference between the assigned positions and select the shorter cyclic distance. These operations are modeled using auxiliary variables and indicator constraints. Let $\delta_{uv}=p_u-p_v$. An auxiliary integer variable $q_{uv}$ represents the absolute value of this difference. Constraints enforce that $q_{uv}=|\delta_{uv}|$ regardless of the sign of the position difference by employing a binary variable $s_{uv}$ that indicates which sign case holds:
+$$
+\begin{aligned}
+s_{uv}=1
+&\Rightarrow
+\delta_{uv}\geq 0,\quad
+q_{uv}=\delta_{uv},\\
+s_{uv}=0
+&\Rightarrow
+\delta_{uv}\leq 0,\quad
+q_{uv}=-\delta_{uv}.
+\end{aligned}
+$$
+The cyclic distance is then determined by selecting the smaller value between $q_{uv}$ and $n-q_{uv}$. A second binary variable $m_{uv}$ specifies which branch is active, while $d_{uv}$ represents the cyclic distance:
+$$
+\begin{aligned}
+m_{uv}=1
+&\Rightarrow
+q_{uv}\leq n-q_{uv},\quad
+d_{uv}=q_{uv},\\
+m_{uv}=0
+&\Rightarrow
+n-q_{uv}\leq q_{uv},\quad
+d_{uv}=n-q_{uv}.
+\end{aligned}
+$$
+Finally, the objective variable is constrained by $B\geq d_{uv},\forall \{u,v\}\in E$. The resulting cyclic bandwidth is minimized across all valid assignments. For each edge, the model introduces two auxiliary integer variables, $q_{uv}$ and $d_{uv}$, together with two binary variables, $s_{uv}$ and $m_{uv}$, to capture the conditional cases of the absolute value and minimum operations.
+
+The model is implemented using \texttt{docplex.mp}, leveraging CPLEX Mixed-Integer Programming (MIP). The program initializes the binary variable matrix \(x_{v,i}\), integer position variables \(p_v\), and per-edge auxiliary variables to represent absolute differences and cyclic distances. Assignment constraints are constructed first, followed by linking the position variables to the assignment matrix. For each edge, the model sequentially creates the auxiliary variables and indicator constraints to determine linear distance, cyclic distance, and the bounding relationship with the objective variable \(B\). The time limit is configured via the model's `timelimit` parameter. Upon solver termination, if no solution is found, the program returns the solver status, runtime, and bounds without extracting a vertex assignment. If a solution exists, position values are extracted from the \(p_v\) variables, rounded to integers, and the objective value is retrieved from \(B\). The returned output includes the solving status, objective value, assigned positions, runtime, lower bound, and upper bound, which are passed to the benchmarking pipeline for solution verification and logging.
+
+\subsection{Gurobi MIP}
+
+Gurobi employs the same binary assignment formulation as CPLEX MIP. Binary variables $x_{v,i}$ indicate whether vertex $v$ occupies position $i$, and the model enforces identical vertex assignment and position occupancy constraints \citep{gurobi_docs}:
+$$
+\sum_{i=0}^{n-1}x_{v,i}=1,
+\qquad
+\forall v\in V,
+$$
+$$
+\sum_{v\in V}x_{v,i}=1,
+\qquad
+\forall i\in\{0,\ldots,n-1\}.
+$$
+Integer position variables $p_v$ are linked to the assignment variables through
+$$
+p_v=\sum_{i=0}^{n-1}i\,x_{v,i},
+\qquad
+\forall v\in V.
+$$
+This formulation guarantees that each vertex is assigned to a unique position on the cycle and enables cyclic distance constraints to be formulated using the position variables. The same preprocessing bounds and anchor-based symmetry-breaking constraints as in CPLEX MIP are also applied. While Gurobi shares its assignment formulation with CPLEX MIP, it utilizes built-in general constraints to represent absolute value and minimum operations.
+
+For every edge $\{u,v\}\in E$, an integer variable $\delta_{uv}$ represents the signed position difference $\delta_{uv}=p_u-p_v$. An auxiliary variable $q_{uv}$ captures its absolute value via a general absolute value constraint $q_{uv}=|\delta_{uv}|$. The complementary cyclic distance in the opposite direction is defined as $r_{uv}=n-q_{uv}$. The cyclic distance is then modeled using a general minimum constraint $d_{uv}=\min(q_{uv},r_{uv})$.
+
+The model minimizes $B$ subject to the assignment, position-linking, symmetry-breaking, and cyclic distance constraints. The objective variable $B$ must be greater than or equal to the cyclic distance of all edges:
+$$
+B\geq d_{uv}, \forall \{u,v\}\in E.
+$$
+The use of general constraints allows absolute value and minimum relationships to be expressed directly through the modeling interface, avoiding the manual introduction of binary variables for difference signs or shorter-arc selection as required in the CPLEX MIP model.
+
+The model is implemented using the \texttt{gurobipy} library. Assignment variables are declared as binary variables, whereas position variables, position differences, linear distances, complementary distances, and cyclic distances are declared as integer variables with appropriate bounds. After constructing the assignment constraints, the program links the position variables to the assignment matrix, applies symmetry-breaking constraints, and creates the distance variables for each edge. The general constraints \texttt{addGenConstrAbs} and \texttt{addGenConstrMin} are used to model the distance operations. Finally, the model minimizes $B$ and is solved via \texttt{mdl.optimize()}.
+
+The time limit is set via the \texttt{TimeLimit} parameter when specified. After optimization terminates, the program checks the number of solutions found by Gurobi via \texttt{SolCount}. If a solution exists, the vertex assignment is extracted from the $p_v$ variables, the objective value is retrieved from $B$, and the best bound is obtained from the model's \texttt{ObjBound} attribute. Optimality status is determined from Gurobi's status code, distinguishing instances where optimality is proven from those where a feasible solution is found without optimality certification. If no feasible solution exists, the program returns \texttt{None} for \texttt{positions}, \texttt{objective}, and \texttt{bestbound}, while preserving the solver status to differentiate between timeouts, infeasibility, or interruptions.
+
+
+\subsection{OR-Tools CP-SAT}
+
+OR-Tools CP-SAT models the CBMP using integer position variables, analogous to CPLEX CP Optimizer. For each vertex $v\in V$, an integer variable $p_v$ is created with domain $p_v\in\{0,\ldots,n-1\}$. The permutation requirement is enforced via the global constraint $\mathrm{AllDifferent}(p_0,p_1,\ldots,p_{n-1})$. The model introduces an integer objective variable $B$, bounded by the preprocessing lower and upper bounds. Anchor-based symmetry-breaking constraints are applied to the position variables in the same manner as in the other solver implementations \citep{ortools_cpsat}.
+
+For each edge $\{u,v\}\in E$, the model introduces auxiliary integer variables to represent the absolute position difference, complementary cyclic distance, and cyclic distance. The absolute difference is defined as $\delta_{uv}=|p_u-p_v|$ and the complementary distance as $r_{uv}=n-\delta_{uv}$. The cyclic distance is then defined as $d_{uv}=\min(\delta_{uv},r_{uv})$. 
+
+The objective variable is constrained by $B\geq d_{uv}$, $\forall \{u,v\}\in E$. The complete model minimizes $B$ subject to the \texttt{AllDifferent}, symmetry-breaking, cyclic distance, and bound constraints. The absolute value and minimum operations are expressed using CP-SAT's native \texttt{AddAbsEquality} and \texttt{AddMinEquality} constraints.
+
+In addition to the shared symmetry-breaking constraints, CP-SAT receives a set of search hints derived from the initial labeling $\varphi_0$ generated during preprocessing. The program adds a hint for each position variable $p_v=\varphi_0(v), \forall v\in V$, and also provides the initial objective value $B=ub$ as a hint. These values are supplied to the solver via its API. Search hints suggest initial candidate variable values to the solver, but they do not act as hard constraints on the feasible domain. Consequently, they neither restrict the solver to the initial labeling nor guarantee that the hinted assignment will be adopted as the initial feasible solution; the solver remains completely free to explore alternative assignments and improve the objective value while preserving the original optimization formulation.
+
+The implementation utilizes the OR-Tools CP-SAT API to build the model. Position variables are declared as integer variables, the pairwise distinctness constraint is added, and cyclic distance constraints are modeled using the corresponding absolute value and minimum equality constraints. The objective is set to minimize $B$. An optional time limit is configured via \texttt{max\_time\_in\_seconds}, and solver logging is disabled to maintain consistent evaluation output. After solving, the program maps the solver status into the categories \texttt{OPTIMAL}, \texttt{FEASIBLE}, \texttt{INFEASIBLE}, \texttt{MODEL\_INVALID}, and \texttt{UNKNOWN}. Both \texttt{OPTIMAL} and \texttt{FEASIBLE} indicate that a solution is available; however, only \texttt{OPTIMAL} certifies that the solver has proven the objective value to be optimal.
+
+When a solution is available, vertex positions and the objective value are extracted from the solver, and the best objective bound is retrieved via \texttt{BestObjectiveBound()}. If no solution is found, the program returns unavailable placeholders for positions, objective, and best bound, while preserving the solver status and wall-clock solving time. This enables the evaluation pipeline to distinguish among instances with proven optimal solutions, instances with feasible but uncertified solutions, and instances for which no solution was returned.
+
+%% ---------- Firth 5th Section -----------------
+\section{Experiments}
+
+\subsection{Experimental Setup and Benchmark Dataset}
+
+The experiments in this report are conducted on 113 benchmark graphs previously used in \citep{ren2020newILS} to evaluate algorithm performance on the Cyclic Bandwidth Minimization Problem, alongside state-of-the-art algorithms published by Rodriguez-Tello et al. in \citep{rodrigueztello2015} and subsequently by Ren et al. in \citep{ren2019}. The graphs are partitioned into two groups. The first group comprises 85 graphs spanning 7 standard graph families (paths, cycles, two-dimensional grids, three-dimensional grids, complete $r$-level $k$-ary trees, caterpillars, and $r$-dimensional hypercubes) with $9 \le |V| \le 8192$ and $8 \le |E| \le 53248$, for which the optimal values $C_b^*$ of all 85 instances are known in the literature. The second group consists of 28 graphs drawn from the Harwell--Boeing sparse matrix collection \citep{duff1989, ren2020nils}. These instances are constructed directly from sparse adjacency matrices arising in real-world scientific and engineering applications. Their vertex counts range within $9 \leq \vert{}V\vert{} \leq 715$ and their edge counts within $32 \leq \vert{}E\vert{} \leq 3720$. For this group, optimal values are known in the literature for only 7 small instances \citep{ren2020newILS}.
+
+\begin{center}
+\captionof{table}{Summary of the experimental dataset.}\label{tab:dataset}
+\input{tables/tab_dataset.tex}
+\end{center}
+
+We evaluate the performance of six methods---Pairwise Encoding, Order Encoding, CPLEX CP, CPLEX MIP, Gurobi, and CP-SAT---across the $113$ benchmark graphs described above, following the respective implementation settings and solver configurations for each approach. The evaluation focuses on feasibility-finding capability, optimality certification, and computational efficiency. Specifically, the number of instances solved to optimality, feasible solution coverage, and runtime distributions are examined. For the SAT encodings, additional pairwise comparisons are conducted to assess their relative efficiency on the subset of instances solved by both methods. Regarding outcome statuses, \texttt{OPT} denotes proven optimality, \texttt{FEAS} indicates that a feasible solution was found without proving optimality, \texttt{TO} denotes a timeout with no feasible solution found, \texttt{ERR} indicates an execution error (memory or solver limits), and \texttt{SKIP} indicates that the instance was skipped because the estimated clause count exceeded $3\times10^{8}$ (applicable only to the SAT encodings).
+
+All experiments were conducted on a machine equipped with an Intel(R) Core(TM) i5-5200U CPU @ 2.20GHz (2.20 GHz) and 8.00 GB of RAM, running Windows 10 (build 19045.2965). All implementations were executed in Python 3.11 with a time limit of 600 seconds imposed per instance.
+
+
+\subsection{Overall Performance Evaluation}
+Table~\ref{tab:outcomes} and Figure~\ref{fig:outcomes} summarize the results of the six methods across all $113$ instances, partitioned into the standard graph group and the Harwell--Boeing group. These outcomes clearly distinguish among instances with proven optimality, instances for which a feasible solution was found without an optimality certificate, cases that timed out without an incumbent feasible solution, execution errors, and instances skipped due to predefined encoding size thresholds.
+
+\begin{center}
+\captionof{table}{Number of instances by outcome, broken down by group.
+Bold: highest number of OPT instances in each group.}\label{tab:outcomes}
+\input{tables/tab_outcomes.tex}
+\end{center}
+
+\begin{center}
+    \includegraphics[scale = 0.55]{thumbnails/fig1_outcome_counts.png}
+    \label{fig:outcomes}    
+    Figure 5.2: Outcome distribution of the six methods across the $113$ instances.
+\end{center}
+
+The results reveal pronounced performance differences among the evaluated methods. Order Encoding proves optimality on the largest number of instances with $62$ solved to optimality, followed by CP-SAT with $60$ instances, CPLEX CP with $49$ instances, Pairwise Encoding with $48$ instances, Gurobi with $45$ instances, and CPLEX MIP with $36$ instances. CP-SAT is the only method capable of finding a feasible solution for all $113$ instances, closely followed by Order Encoding with feasible solutions on $111$ instances (skipping only $2$ instances). In contrast, Pairwise Encoding obtains feasible solutions for only $81$ instances and must skip $32$ instances due to the predefined encoding size limit; CPLEX CP encounters $21$ execution errors, while CPLEX MIP and Gurobi time out without finding any feasible solution on $41$ and $48$ instances, respectively.
+
+Because the optimal cyclic bandwidth $C_b^*$ is known for all $85$ standard graphs, solution quality can be assessed even when a method fails to prove optimality (Table~\ref{tab:known-opt}). First, no returned objective value is lower than $C_b^*$ and every \texttt{OPT} result matches $C_b^*$ exactly, independently validating the correctness of our encodings and solver models. In terms of the number of instances matching $C_b^*$, CP-SAT leads with $74$ out of $85$ instances ($47$ proven optimal and $27$ unproven), followed by Order Encoding with $66$ and CPLEX CP with $63$ instances. Combining all six methods, $79$ out of $85$ graphs achieve $C_b^*$; the remaining $6$ instances are \texttt{caterpillar35}, \texttt{caterpillar39}, \texttt{caterpillar44}, \texttt{tree2x9}, \texttt{mesh2D15x20}, and \texttt{mesh2D25x26}.
+
+\begin{center}
+\captionof{table}{Comparison against known optimal values $C_b^*$ on the $85$ standard graphs. \emph{Achieved $C_b^*$}: returned bandwidth equal to $C_b^*$, split into proven (\texttt{OPT}) and unproven (\texttt{FEAS}); \emph{Higher}: indicates bandwidth strictly greater than $C_b^*$.}\label{tab:known-opt}
+\input{tables/tab_known_opt.tex}
+\end{center}
+
+Care must be taken when interpreting the \texttt{FEAS} instances that achieve $C_b^*$. For the SAT encodings, $37$ out of $49$ \texttt{FEAS} outcomes for Order Encoding and $18$ out of $33$ for Pairwise Encoding had $0$ completed SAT solver calls: the returned bandwidth corresponds directly to the initial solution constructed during preprocessing. Specifically, $16$ of the $18$ \texttt{FEAS} results matching $C_b^*$ for Order Encoding (and $8$ of the $8$ for Pairwise Encoding) fall into this category. Consequently, the \texttt{FEAS} counts achieving $C_b^*$ primarily reflect the quality of the initial heuristic rather than the search capability of the SAT encodings. By contrast, the \texttt{OPT} counts are unaffected since they represent rigorously certified optimal solutions (see Table~\ref{tab:seed} in the Appendix).
+
+These findings also demonstrate that solution-finding capability and optimality certification represent two distinct dimensions of solver performance. Some methods locate high-quality feasible solutions without completing the optimality proof, whereas others terminate without an incumbent solution or encounter runtime errors. Therefore, both optimality certification counts and feasible solution coverage are essential to thoroughly characterize the performance of these methods.
+
+\subsection{Comparison Between the Two SAT Encodings}
+
+The two SAT encodings exhibit markedly different performance profiles across the benchmark suite. Order Encoding certifies optimality for $62$ instances, compared to $48$ instances for Pairwise Encoding. Moreover, Order Encoding finds feasible solutions for $111$ instances, versus $81$ instances for Pairwise Encoding. The primary driver of this disparity is formula size. Table~\ref{tab:clauses} shows that the estimated clause count of Pairwise Encoding exceeds that of Order Encoding by several orders of magnitude: on the standard graph group, the median clause count is $1{,}06\times10^{7}$ versus $3{,}00\times10^{5}$, and the maximum reaches $2{,}46\times10^{12}$ versus $1{,}34\times10^{9}$. Consequently, Pairwise Encoding must skip $23$ standard graphs and $9$ Harwell--Boeing graphs, whereas Order Encoding skips only $2$ standard graphs (the two largest hypercubes). These results demonstrate that Order Encoding achieves superior scalability in terms of both solution coverage and optimality certification under the current experimental setup.
+
+\begin{center}
+\captionof{table}{\emph{Estimated} clause counts of the two SAT encodings, including skipped instances. The threshold limit is $3\times10^{8}$.}
+\label{tab:clauses}
+\input{tables/tab_clauses.tex}
+\end{center}
+
+\begin{center}
+    \includegraphics[scale = 0.65]{thumbnails/fig4_sat_paired_runtime.png}
+    \label{fig:sat-paired}
+    \\Figure 5.3: Runtime of Pairwise and Order on the $48$ instances where both proved optimality (log scale). Points below the diagonal indicate that Order is faster.
+\end{center}
+
+To further examine the computational efficiency of the two SAT encodings, across the $48$ instances where both encodings certify optimality, Order Encoding is faster on $44$ instances, Pairwise Encoding is faster on $2$ instances, and $2$ instances result in ties. The median runtime ratio between Pairwise Encoding and Order Encoding is approximately $1.195$, confirming that Order Encoding generally incurs lower computational overhead on this jointly solved subset. Combined with its broader optimality and feasibility coverage, these results establish the superiority of Order Encoding under the current experimental settings and benchmark suite.
+\subsection{Comparison Among the Baseline Solvers}
+
+The four optimization solvers are evaluated across three criteria: optimality certification capability, feasible solution coverage, and solving runtime. CP-SAT achieves the highest feasible solution coverage by returning valid solutions for all $113$ instances. In terms of optimality certification, CP-SAT proves optimality on $60$ instances---the highest among the four baseline solvers---followed by CPLEX CP with $49$ instances, Gurobi with $45$ instances, and CPLEX MIP with $36$ instances. However, runtime statistics must be interpreted with care. There are $18$ instances (primarily paths and several small Harwell--Boeing graphs) whose optimality is already certified during preprocessing, causing all four solvers to return in under $0{,}02$ seconds without executing an actual search. Table~\ref{tab:time} excludes these $18$ instances from the runtime statistics and also reports the PAR2 score, in which each unsolved instance is penalized with twice the time limit, providing a fairer comparison across methods that solve different numbers of instances. The results confirm that the solver with the widest feasible coverage does not necessarily achieve the highest number of optimality proofs, underscoring the need to evaluate both metrics separately.
+\begin{center}
+\captionof{table}{Runtime on instances solved to optimality and PAR2. $^{\dagger}$: number of instances proven optimal during preprocessing (runtime $<0{,}02$ s); these instances are excluded from the median, mean, and maximum statistics.}\label{tab:time}
+\input{tables/tab_time.tex}
+\end{center}
+
+According to the PAR2 metric, Order Encoding performs best ($559$ s), followed closely by CP-SAT ($584$ s), while all remaining solvers exceed $680$ s. Order Encoding also exhibits a low median runtime ($1{,}44$ s), although it should be noted that every SAT invocation incurs at least approximately $1$ second for formula generation, whereas CPLEX CP achieves a median runtime of only $0{,}24$ s on the instances it solves.
+
+\begin{center}
+\includegraphics[width=0.7\linewidth]{figures/fig_cactus.pdf}
+\label{fig:cactus}
+\\ Figure 5.4: Cactus plot illustrating the number of instances solved to optimality over time (log scale).\\ Lower and wider curves indicate better performance.
+\end{center}
+
+Figure~\ref{fig:cactus} illustrates that on small graphs, CPLEX CP and the other baseline solvers are faster due to lower initialization overhead; however, as instance difficulty increases, Order Encoding and CP-SAT certify substantially more instances within the time limit. Runtime distributions show that CPLEX CP and CPLEX MIP maintain relatively low median runtimes across their respective optimally solved subsets. Gurobi and CP-SAT exhibit higher median runtimes, although they prove optimality on significantly more instances than CPLEX MIP.
+
+On instances where both methods achieve \texttt{OPT} (excluding instances solved during preprocessing), Order Encoding is faster than Pairwise Encoding ($44/48$), CPLEX MIP ($13/18$), and Gurobi ($20/27$), but slower than CPLEX CP (faster on $6/31$) and CP-SAT (faster on $18/41$) (see Table~\ref{tab:time-pairs} in the Appendix). Regarding solution quality, on standard instances where Order Encoding yields only a \texttt{FEAS} status, both CPLEX CP and CP-SAT obtain strictly smaller cyclic bandwidths than Order Encoding on $14$ instances (see Table~\ref{tab:bw-compare} in the Appendix). Thus, Order Encoding does not dominate across all criteria: its primary strength lies in proving optimality rather than in improving \texttt{FEAS} upper bounds.
+
+\subsection{Analysis by Graph Family}
+
+Method performance is further analyzed across individual graph families to identify structural properties associated with the hardness of proving optimality. Table~\ref{tab:family-opt} reports the number of instances certified optimal by each method within each graph family.
+
+\begin{center}
+\captionof{table}{Number of instances solved to optimality by graph family.}\label{tab:family-opt}
+\input{tables/tab_family_opt.tex}
+% [REPLACED] old manually typed table with auto-generated table (identical numbers, added instance count column and bolded maximum values).
+\end{center}
+
+\begin{center}
+    \includegraphics[scale = 0.55]{thumbnails/fig2_family_optimality.png}
+    \label{fig:family}
+    \\Figure 5.5: Proportion of instances solved to optimality across graph families.
+\end{center}
+
+The results indicate that the computational difficulty of CBMP instances varies substantially across graph families. For Path graphs, all methods except Pairwise Encoding certify optimality across all $15$ instances. For Cycle graphs, Order Encoding, CPLEX CP, and CP-SAT prove optimality on all $15$ instances, whereas Pairwise Encoding, Gurobi, and CPLEX MIP solve $11$, $12$, and $5$ instances, respectively. Pairwise Encoding also performs reasonably well on these two families, despite skipping several larger instances due to the clause-count limit. Figure~\ref{fig:family} reveals that no method proves optimality on any 3D Mesh or Hypercube instance, demonstrating that these higher-dimensional topologies pose severe challenges for current exact formulations, particularly in certifying optimality. Nevertheless, when considering whether the known optimal value $C_b^*$ is matched (without requiring an optimality proof), both Order Encoding and CP-SAT attain $C_b^*$ on all $10$ 3D Mesh instances. For Hypercubes, only CP-SAT attains $C_b^*$ on all $3/3$ instances, whereas Order Encoding achieves it on $1$ instance; however, these values stem largely from the preprocessing heuristic rather than solver search. The Tree and Caterpillar families exhibit intermediate difficulty, with CP-SAT and Order Encoding generally proving optimality on more instances than the competing solvers. 
+
+Among the $28$ Harwell--Boeing graphs, $14$ instances are certified optimal by at least one method (Table~\ref{tab:hb-certified}). Of these, seven already had known optimal values reported in the literature, and our experimental results match all seven values exactly. The remaining seven instances (\texttt{bcsstk01}, \texttt{bcspwr02}, \texttt{curtis54}, \texttt{will57}, \texttt{ash85}, \texttt{nos4}, and \texttt{dwt\_234}) previously had only upper bounds reported in the literature. In this study, we formally certify their optimality, with optimal values matching the best bounds previously found by NILS. For the other $14$ Harwell--Boeing graphs, none of the methods prove optimality, and the resulting lower bounds remain equal to the analytical formula bounds without further tightening. Furthermore, on $13$ large graphs, the best bandwidth obtained among our six methods remains higher than that of NILS, most notably on \texttt{can\_715} ($109$ vs.\ $60$) and \texttt{685\_bus} ($66$ vs.\ $32$) (see Table~\ref{tab:hb-bounds} in the Appendix). This highlights the scalability limitations of exact methods on large graphs compared to specialized metaheuristics.
+
+\begin{center}
+\scriptsize\setlength{\tabcolsep}{4pt}
+\captionof{table}{Harwell--Boeing graphs certified optimal. The first seven instances had known $C_b^*$; the latter seven previously had only bounds in the literature and are certified optimal in this report. Pw: Pairwise, Or: Order, CPX: CPLEX, Gu: Gurobi.}\label{tab:hb-certified}
+\input{tables/tab_hb_certified.tex}
+\end{center}
+
+\subsection{Summary of Performance Findings}
+
+The experimental results provide several key insights into the performance of SAT-based encodings and general-purpose optimization solvers for the CBMP.
+
+First, the two SAT encodings demonstrate substantially different levels of effectiveness. Order Encoding finds feasible solutions for more instances ($111$ vs.\ $81$) and certifies optimality for more instances ($62$ vs.\ $48$) than Pairwise Encoding. This advantage is particularly evident in the number of instances skipped during preprocessing, showing that the quadratic-to-cubic clause growth of Pairwise Encoding limits its applicability on larger benchmarks. Moreover, paired runtime comparisons indicate that Order Encoding is faster on $44$ out of the $48$ instances where both encodings certify optimality.
+
+Second, CP-SAT exhibits strong feasible solution coverage, finding valid solutions for all $113$ benchmark instances and matching the largest number of known optimal values ($74/85$ standard graphs). This highlights its effectiveness in locating high-quality feasible solutions while maintaining competitive optimality certification across a substantial portion of the benchmark suite. While Order Encoding certifies the highest number of optimal solutions, CP-SAT provides broader feasible coverage, suggesting that the two approaches are complementary.
+
+Third, all results are fully consistent with known optimal values: no returned bandwidth is lower than $C_b^*$, and every \texttt{OPT} outcome equals $C_b^*$. 
+
+Fourth, the graph-family analysis reveals substantial variation in optimality certification difficulty. Path and Cycle instances are generally solved to optimality by most methods, whereas results on 2D Mesh, Tree, Caterpillar, and Harwell--Boeing graphs confirm that solver performance depends heavily on the underlying structural characteristics of the graphs. Within the Harwell--Boeing group, this study certifies optimality for $14$ graphs, including $7$ instances whose optimal cyclic bandwidths were previously uncertified. Key limitations of this study include the inability to certify optimality on 3D Mesh and Hypercube graphs, weaker upper bounds than specialized heuristics on large graphs, the fact that many \texttt{FEAS} outcomes originate directly from the initial heuristic, and the use of a single run per method under hardware and time conditions differing from prior literature.
+
+Overall, the experiments show that both encoding design and solver selection play decisive roles in solving the CBMP. The observed performance trade-offs underscore the importance of evaluating exact optimization methods across multiple criteria rather than relying on a single metric such as runtime or objective value alone.
+
+%% ---------- 6th Section -----------
+\section{Conclusion}
+
+In this report, we investigated the Cyclic Bandwidth Minimization Problem using SAT-based exact methods and modern optimization solvers. Two SAT encodings, Pairwise Encoding and Order Encoding, were implemented and evaluated alongside CPLEX CP, CPLEX MIP, Gurobi, and CP-SAT across $113$ benchmark instances spanning diverse graph families. The primary objective was to assess feasible solution discovery, optimality certification, and computational efficiency under unified experimental conditions.
+
+The experimental findings reveal clear performance distinctions among the evaluated methods. Between the two SAT encodings, Order Encoding proves optimality on $62$ instances, outperforming Pairwise Encoding with $48$ instances. Order Encoding also achieves higher feasible coverage across the benchmark suite, whereas Pairwise Encoding is constrained by formula-size limits on larger instances. Among the baseline solvers, CP-SAT achieves standout performance by finding feasible solutions for all $113$ instances and proving optimality on $60$ instances. The remaining solvers exhibit instance-dependent performance, confirming that no single method dominates across all problem classes.
+
+Analysis by graph family shows that the difficulty of proving optimality varies considerably across instance groups. Path and Cycle graphs are generally solved efficiently, whereas 2D Mesh, 3D Mesh, Hypercube, and Harwell--Boeing instances pose greater challenges for the evaluated methods. Finding a feasible solution does not guarantee certifying its optimality, a distinction clearly reflected across our experimental outcomes.
+
+Several limitations remain in this study. Solver scalability is constrained by the imposed time limit, model size, and instance-specific structural complexity. Certain methods cannot process the entire benchmark suite or complete optimality proofs within the experimental budget. Furthermore, because experiments were conducted on a specific hardware configuration, caution is warranted when generalizing absolute runtimes to other computing platforms.
+
+Future work may focus on refining SAT encodings to further reduce formula sizes and improve scalability on large instances, as well as exploring advanced cardinality encodings, stronger symmetry-breaking predicates, and hybrid bounding strategies. Combining the strengths of SAT-based approaches with techniques from constraint programming and mathematical programming represents another promising direction. Additionally, expanding evaluations across diverse hardware platforms and investigating the relationship between graph invariants and solver efficiency could yield deeper insights into algorithm selection for the CBMP.
+
+Overall, the findings of this report demonstrate that SAT-based modeling is a competitive and effective paradigm for the CBMP, particularly when the encoding aligns with the structural properties of the problem. Simultaneously, comparisons with modern optimization solvers confirm that solving efficiency depends jointly on modeling formulation and instance structure, laying a foundation for future research into more scalable exact algorithms.
+
+
+%% .......................
+
+\section*{Data availability}
+
+The result files and source code used in this manuscript are available in the project repository: \\ \href{https://github.com/TuongGiaHan/-Cyclic-Bandwidth-Minimization-Problem-with-SAT}{https://github.com/TuongGiaHan/-Cyclic-Bandwidth-Minimization-Problem-with-SAT}. \\ The repository includes the implementation files, benchmarking scripts, experimental result data, and instructions for reproducing the results presented in this report.
+
+\section*{Declaration of AI and AI-assisted technologies in the writing process}
+
+During the preparation of this report, the author used OpenAI's ChatGPT and Google's Gemini to assist with literature lookup, content review, error checking, programming support, and translation. The author acknowledges that AI tools may generate inaccuracies during use. After utilizing these tools, the author thoroughly read, reviewed, and edited the content and takes full responsibility for the entire content of this report.
+
+\section*{CRediT authorship contribution statement}
+Tuong Gia Han: Conceptualization, Methodology,
+Software, Validation, Formal analysis, Investigation,
+Writing – original draft, Writing – review and editing.
+
+\appendix
+\section{Supplementary Tables}
+\begin{center}
+\captionof{table}{\texttt{FEAS} outcomes of the two SAT encodings with $^{\dagger}$calls $=0$ (no SAT solver call completed):
+the returned bandwidth corresponds directly to the initial heuristic solution.}\label{tab:seed}
+\input{tables/tab_seed_note.tex}
+\end{center}
+
+\begin{center}
+\captionof{table}{Runtime comparison between Order Encoding and each competing method on instances where both achieved \texttt{OPT} (excluding instances solved during preprocessing).}\label{tab:time-pairs}
+\input{tables/tab_time_pairs.tex}
+\end{center}
+
+\begin{center}
+\captionof{table}{Bandwidth comparison of Order Encoding against each competing method. \emph{Lower}: Order achieves a strictly smaller bandwidth.
+Last column: number of instances where Order found a feasible solution while the competing method did not.}\label{tab:bw-compare}
+\input{tables/tab_bw_compare.tex}
+\end{center}
+
+\begin{center}
+\captionof{table}{Number of instances achieving the exact known optimal $C_b^*$ by graph family (including unproven \texttt{FEAS} solutions). Last column: best across all six methods.}
+\label{tab:known-opt-family}
+\input{tables/tab_known_opt_family.tex}
+\end{center}
+
+\begin{center}
+\captionof{table}{Average cyclic bandwidth by graph family: known optimal values, three published heuristics (TSCB, ITPS, NILS; $50$ runs, C++),
+and the best result across the six methods in this report. $^{\dagger}$Number of instances matching the reference target ($C_b^*$ if known, otherwise NILS).}
+\label{tab:family-summary}
+\input{tables/tab_family_summary.tex}
+\end{center}
+
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\captionof{table}{Bandwidth comparison against published results (Lower/Equal/Higher: bandwidth of our method is lower than/equal to/higher than published values).
+Running conditions differ and are provided for reference only; the three Hypercube instances ``lower than NILS'' are likely due to the initial heuristic.}
+\label{tab:vs-heuristics}
+\input{tables/tab_vs_heuristics.tex}
+\end{center}
+
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\captionof{table}{All $28$ Harwell--Boeing graphs. LB--UB: analytical bounds $\lceil\Delta(G)/2\rceil$ and $\lfloor n/2\rfloor$.
+\emph{Best (ours)}: best bandwidth across our six methods, marked with $^{*}$ if proven optimal and italicized if higher than NILS.}
+\label{tab:hb-bounds}
+\input{tables/tab_hb_bounds.tex}
+\end{center}
+
+\section{Detailed Results}
+% Bảng dài (tự có \caption, \label{tab:appendix-detail})
+\input{tables/tab_appendix_E1.tex}
+
+
+%% ----------------- Bliography -----------------
+\bibliographystyle{cas-model2-names}
+\bibliography{cas-refs}
+
+
+%% ------------ End Document ----------------------
+\end{document}
