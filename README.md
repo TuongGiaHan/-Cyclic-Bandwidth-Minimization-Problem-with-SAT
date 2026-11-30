@@ -1,9 +1,8 @@
 # Cyclic Bandwidth Minimization Problem (CBMP) với SAT Encoding
 
 Giải bài toán **Cyclic Bandwidth Minimization** bằng cách mã hóa sang SAT (2 kiểu mã hóa: *pairwise* và *order*), giải bằng CaDiCaL qua PySAT, và so sánh với **4 bộ giải tối ưu hóa tổng quát**: CPLEX CP Optimizer, CPLEX MIP, Gurobi và OR-Tools CP-SAT. Thực nghiệm chạy trên bộ **113 instance** của bài báo NILS.
-- Bản PDF: [report/report.pdf](report/report.pdf)
-- Tải trực tiếp PDF: [report.pdf](https://github.com/TuongGiaHan/-Cyclic-Bandwidth-Minimization-Problem-with-SAT/raw/main/report/report.pdf)
-- Mã nguồn LaTeX: [report/report.tex](report/report.tex)
+- Bản PDF: [report/CBMP_VN.pdf][report/CBMP_EN.pdf]
+- Mã nguồn LaTeX: [report/CBMP_VN.tex][report/CBMP_EN.tex]
 - Biên dịch lại: `cd report && pdflatex report.tex && bibtex report && pdflatex report.tex && pdflatex report.tex`
 
 ## 1. Bài toán
