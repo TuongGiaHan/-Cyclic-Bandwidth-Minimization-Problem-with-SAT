@@ -1,0 +1,679 @@
+instance,family,method,method_key,raw_status,normalized_status,objective,runtime_s,solver_bound,encoding_lower_bound,verification,solver_status,note,n,m
+494_bus,Harwell-Boeing,CP-SAT,cp_sat,FEAS,FEAS,54.0,600.19443,,False,Verified,FEASIBLE,Verified,494,586
+662_bus,Harwell-Boeing,CP-SAT,cp_sat,FEAS,FEAS,68.0,600.336907,,False,Verified,FEASIBLE,Verified,662,906
+685_bus,Harwell-Boeing,CP-SAT,cp_sat,FEAS,FEAS,89.0,600.418097,,False,Verified,FEASIBLE,Verified,685,1282
+ash85,Harwell-Boeing,CP-SAT,cp_sat,OPT,OPT,9.0,407.909072,,True,Verified,OPTIMAL,Verified,85,219
+bcspwr01,Harwell-Boeing,CP-SAT,cp_sat,OPT,OPT,4.0,2.068515,,True,Verified,OPTIMAL,Verified,39,46
+bcspwr02,Harwell-Boeing,CP-SAT,cp_sat,OPT,OPT,7.0,32.30123,,True,Verified,OPTIMAL,Verified,49,59
+bcspwr03,Harwell-Boeing,CP-SAT,cp_sat,FEAS,FEAS,11.0,601.551434,,False,Verified,FEASIBLE,Verified,118,179
+bcsstk01,Harwell-Boeing,CP-SAT,cp_sat,OPT,OPT,12.0,19.867607,,True,Verified,OPTIMAL,Verified,48,176
+bcsstk06,Harwell-Boeing,CP-SAT,cp_sat,FEAS,FEAS,47.0,600.844679,,False,Verified,FEASIBLE,Verified,420,3720
+bcsstk07,Harwell-Boeing,CP-SAT,cp_sat,FEAS,FEAS,47.0,600.748875,,False,Verified,FEASIBLE,Verified,420,3720
+can_24,Harwell-Boeing,CP-SAT,cp_sat,OPT,OPT,5.0,0.404455,,True,Verified,OPTIMAL,Verified,24,68
+can_445,Harwell-Boeing,CP-SAT,cp_sat,FEAS,FEAS,144.0,600.314506,,False,Verified,FEASIBLE,Verified,445,1682
+can_715,Harwell-Boeing,CP-SAT,cp_sat,FEAS,FEAS,126.0,600.839072,,False,Verified,FEASIBLE,Verified,715,2975
+caterpillar13,Caterpillar,CP-SAT,cp_sat,OPT,OPT,10.0,578.701135,,True,Verified,OPTIMAL,Verified,104,103
+caterpillar14,Caterpillar,CP-SAT,cp_sat,FEAS,FEAS,11.0,600.587319,,False,Verified,FEASIBLE,Verified,119,118
+caterpillar16,Caterpillar,CP-SAT,cp_sat,FEAS,FEAS,13.0,601.739259,,False,Verified,FEASIBLE,Verified,152,151
+caterpillar17,Caterpillar,CP-SAT,cp_sat,FEAS,FEAS,14.0,600.534256,,False,Verified,FEASIBLE,Verified,170,169
+caterpillar19,Caterpillar,CP-SAT,cp_sat,FEAS,FEAS,24.0,601.204376,,False,Verified,FEASIBLE,Verified,209,208
+caterpillar23,Caterpillar,CP-SAT,cp_sat,FEAS,FEAS,26.0,600.18357,,False,Verified,FEASIBLE,Verified,299,298
+caterpillar29,Caterpillar,CP-SAT,cp_sat,FEAS,FEAS,24.0,600.246876,,False,Verified,FEASIBLE,Verified,464,463
+caterpillar3,Caterpillar,CP-SAT,cp_sat,OPT,OPT,3.0,0.063549,,True,Verified,OPTIMAL,Verified,9,8
+caterpillar35,Caterpillar,CP-SAT,cp_sat,FEAS,FEAS,54.0,600.262925,,False,Verified,FEASIBLE,Verified,665,664
+caterpillar39,Caterpillar,CP-SAT,cp_sat,FEAS,FEAS,50.0,600.273656,,False,Verified,FEASIBLE,Verified,819,818
+caterpillar4,Caterpillar,CP-SAT,cp_sat,OPT,OPT,3.0,0.114243,,True,Verified,OPTIMAL,Verified,14,13
+caterpillar44,Caterpillar,CP-SAT,cp_sat,FEAS,FEAS,63.0,600.327903,,False,Verified,FEASIBLE,Verified,1034,1033
+caterpillar5,Caterpillar,CP-SAT,cp_sat,OPT,OPT,4.0,0.229398,,True,Verified,OPTIMAL,Verified,20,19
+caterpillar6,Caterpillar,CP-SAT,cp_sat,OPT,OPT,5.0,0.382003,,True,Verified,OPTIMAL,Verified,27,26
+caterpillar7,Caterpillar,CP-SAT,cp_sat,OPT,OPT,6.0,1.223491,,True,Verified,OPTIMAL,Verified,35,34
+curtis54,Harwell-Boeing,CP-SAT,cp_sat,OPT,OPT,8.0,6.64557,,True,Verified,OPTIMAL,Verified,54,124
+cycle100,Cycle,CP-SAT,cp_sat,OPT,OPT,1.0,8.499365,,True,Verified,OPTIMAL,Verified,100,100
+cycle1000,Cycle,CP-SAT,cp_sat,OPT,OPT,1.0,1.59827,,True,Verified,OPTIMAL,Verified,1000,1000
+cycle125,Cycle,CP-SAT,cp_sat,OPT,OPT,1.0,11.591744,,True,Verified,OPTIMAL,Verified,125,125
+cycle150,Cycle,CP-SAT,cp_sat,OPT,OPT,1.0,13.605352,,True,Verified,OPTIMAL,Verified,150,150
+cycle175,Cycle,CP-SAT,cp_sat,OPT,OPT,1.0,16.891649,,True,Verified,OPTIMAL,Verified,175,175
+cycle20,Cycle,CP-SAT,cp_sat,OPT,OPT,1.0,0.20391,,True,Verified,OPTIMAL,Verified,20,20
+cycle200,Cycle,CP-SAT,cp_sat,OPT,OPT,1.0,18.740774,,True,Verified,OPTIMAL,Verified,200,200
+cycle25,Cycle,CP-SAT,cp_sat,OPT,OPT,1.0,0.486833,,True,Verified,OPTIMAL,Verified,25,25
+cycle30,Cycle,CP-SAT,cp_sat,OPT,OPT,1.0,0.801855,,True,Verified,OPTIMAL,Verified,30,30
+cycle300,Cycle,CP-SAT,cp_sat,OPT,OPT,1.0,0.351781,,True,Verified,OPTIMAL,Verified,300,300
+cycle35,Cycle,CP-SAT,cp_sat,OPT,OPT,1.0,0.910888,,True,Verified,OPTIMAL,Verified,35,35
+cycle40,Cycle,CP-SAT,cp_sat,OPT,OPT,1.0,2.336517,,True,Verified,OPTIMAL,Verified,40,40
+cycle475,Cycle,CP-SAT,cp_sat,OPT,OPT,1.0,0.765141,,True,Verified,OPTIMAL,Verified,475,475
+cycle650,Cycle,CP-SAT,cp_sat,OPT,OPT,1.0,0.838317,,True,Verified,OPTIMAL,Verified,650,650
+cycle825,Cycle,CP-SAT,cp_sat,OPT,OPT,1.0,1.115033,,True,Verified,OPTIMAL,Verified,825,825
+dwt_234,Harwell-Boeing,CP-SAT,cp_sat,OPT,OPT,11.0,584.786998,,True,Verified,OPTIMAL,Verified,117,162
+dwt_503,Harwell-Boeing,CP-SAT,cp_sat,FEAS,FEAS,52.0,600.5937,,False,Verified,FEASIBLE,Verified,503,2762
+dwt_592,Harwell-Boeing,CP-SAT,cp_sat,FEAS,FEAS,34.0,600.684608,,False,Verified,FEASIBLE,Verified,592,2256
+hypercube11,Hypercube,CP-SAT,cp_sat,FEAS,FEAS,526.0,602.791559,,False,Verified,FEASIBLE,Verified,2048,11264
+hypercube12,Hypercube,CP-SAT,cp_sat,FEAS,FEAS,988.0,604.554884,,False,Verified,FEASIBLE,Verified,4096,24576
+hypercube13,Hypercube,CP-SAT,cp_sat,FEAS,FEAS,1912.0,612.3681,,False,Verified,FEASIBLE,Verified,8192,53248
+ibm32,Harwell-Boeing,CP-SAT,cp_sat,OPT,OPT,9.0,3.904417,,True,Verified,OPTIMAL,Verified,32,90
+impcol_b,Harwell-Boeing,CP-SAT,cp_sat,FEAS,FEAS,17.0,600.956148,,False,Verified,FEASIBLE,Verified,59,281
+impcol_d,Harwell-Boeing,CP-SAT,cp_sat,FEAS,FEAS,64.0,600.245634,,False,Verified,FEASIBLE,Verified,425,1267
+jgl009,Harwell-Boeing,CP-SAT,cp_sat,OPT,OPT,4.0,0.000268,,True,Verified,OPTIMAL,Verified,9,32
+jgl011,Harwell-Boeing,CP-SAT,cp_sat,OPT,OPT,5.0,0.000353,,True,Verified,OPTIMAL,Verified,11,49
+mesh2D10x10,2D Mesh,CP-SAT,cp_sat,FEAS,FEAS,10.0,600.529948,,False,Verified,FEASIBLE,Verified,100,180
+mesh2D10x15,2D Mesh,CP-SAT,cp_sat,FEAS,FEAS,10.0,600.387515,,False,Verified,FEASIBLE,Verified,150,275
+mesh2D15x20,2D Mesh,CP-SAT,cp_sat,FEAS,FEAS,16.0,600.55614,,False,Verified,FEASIBLE,Verified,300,565
+mesh2D19x25,2D Mesh,CP-SAT,cp_sat,FEAS,FEAS,19.0,600.385859,,False,Verified,FEASIBLE,Verified,475,906
+mesh2D20x50,2D Mesh,CP-SAT,cp_sat,FEAS,FEAS,20.0,600.546858,,False,Verified,FEASIBLE,Verified,1000,1930
+mesh2D25x26,2D Mesh,CP-SAT,cp_sat,FEAS,FEAS,26.0,600.472139,,False,Verified,FEASIBLE,Verified,650,1249
+mesh2D28x30,2D Mesh,CP-SAT,cp_sat,FEAS,FEAS,29.0,600.681708,,False,Verified,FEASIBLE,Verified,840,1622
+mesh2D5x25,2D Mesh,CP-SAT,cp_sat,OPT,OPT,5.0,32.581604,,True,Verified,OPTIMAL,Verified,125,220
+mesh2D5x4,2D Mesh,CP-SAT,cp_sat,OPT,OPT,4.0,0.285221,,True,Verified,OPTIMAL,Verified,20,31
+mesh2D5x5,2D Mesh,CP-SAT,cp_sat,OPT,OPT,5.0,0.579673,,True,Verified,OPTIMAL,Verified,25,40
+mesh2D5x6,2D Mesh,CP-SAT,cp_sat,OPT,OPT,5.0,0.65887,,True,Verified,OPTIMAL,Verified,30,49
+mesh2D5x7,2D Mesh,CP-SAT,cp_sat,OPT,OPT,5.0,0.630968,,True,Verified,OPTIMAL,Verified,35,58
+mesh2D5x8,2D Mesh,CP-SAT,cp_sat,OPT,OPT,5.0,1.511908,,True,Verified,OPTIMAL,Verified,40,67
+mesh2D7x25,2D Mesh,CP-SAT,cp_sat,FEAS,FEAS,7.0,600.416318,,False,Verified,FEASIBLE,Verified,175,318
+mesh2D8x25,2D Mesh,CP-SAT,cp_sat,FEAS,FEAS,8.0,600.52765,,False,Verified,FEASIBLE,Verified,200,367
+mesh3D10x10x10,3D Mesh,CP-SAT,cp_sat,FEAS,FEAS,80.0,600.948176,,False,Verified,FEASIBLE,Verified,1000,2700
+mesh3D11x11x11,3D Mesh,CP-SAT,cp_sat,FEAS,FEAS,96.0,601.426859,,False,Verified,FEASIBLE,Verified,1331,3630
+mesh3D12x12x12,3D Mesh,CP-SAT,cp_sat,FEAS,FEAS,114.0,601.310746,,False,Verified,FEASIBLE,Verified,1728,4752
+mesh3D13x13x13,3D Mesh,CP-SAT,cp_sat,FEAS,FEAS,133.0,601.093883,,False,Verified,FEASIBLE,Verified,2197,6084
+mesh3D4x4x4,3D Mesh,CP-SAT,cp_sat,FEAS,FEAS,14.0,600.39,,False,Verified,FEASIBLE,Verified,64,144
+mesh3D5x5x5,3D Mesh,CP-SAT,cp_sat,FEAS,FEAS,21.0,600.481218,,False,Verified,FEASIBLE,Verified,125,300
+mesh3D6x6x6,3D Mesh,CP-SAT,cp_sat,FEAS,FEAS,30.0,600.715847,,False,Verified,FEASIBLE,Verified,216,540
+mesh3D7x7x7,3D Mesh,CP-SAT,cp_sat,FEAS,FEAS,40.0,600.448188,,False,Verified,FEASIBLE,Verified,343,882
+mesh3D8x8x8,3D Mesh,CP-SAT,cp_sat,FEAS,FEAS,52.0,600.411818,,False,Verified,FEASIBLE,Verified,512,1344
+mesh3D9x9x9,3D Mesh,CP-SAT,cp_sat,FEAS,FEAS,65.0,600.731482,,False,Verified,FEASIBLE,Verified,729,1944
+nos4,Harwell-Boeing,CP-SAT,cp_sat,FEAS,FEAS,10.0,600.983689,,False,Verified,FEASIBLE,Verified,100,247
+nos6,Harwell-Boeing,CP-SAT,cp_sat,FEAS,FEAS,30.0,600.372768,,False,Verified,FEASIBLE,Verified,675,1290
+path100,Path,CP-SAT,cp_sat,OPT,OPT,1.0,0.001074,,True,Verified,OPTIMAL,Verified,100,99
+path1000,Path,CP-SAT,cp_sat,OPT,OPT,1.0,0.013661,,True,Verified,OPTIMAL,Verified,1000,999
+path125,Path,CP-SAT,cp_sat,OPT,OPT,1.0,0.001418,,True,Verified,OPTIMAL,Verified,125,124
+path150,Path,CP-SAT,cp_sat,OPT,OPT,1.0,0.001559,,True,Verified,OPTIMAL,Verified,150,149
+path175,Path,CP-SAT,cp_sat,OPT,OPT,1.0,0.001871,,True,Verified,OPTIMAL,Verified,175,174
+path20,Path,CP-SAT,cp_sat,OPT,OPT,1.0,0.000262,,True,Verified,OPTIMAL,Verified,20,19
+path200,Path,CP-SAT,cp_sat,OPT,OPT,1.0,0.002042,,True,Verified,OPTIMAL,Verified,200,199
+path25,Path,CP-SAT,cp_sat,OPT,OPT,1.0,0.000366,,True,Verified,OPTIMAL,Verified,25,24
+path30,Path,CP-SAT,cp_sat,OPT,OPT,1.0,0.000781,,True,Verified,OPTIMAL,Verified,30,29
+path300,Path,CP-SAT,cp_sat,OPT,OPT,1.0,0.003223,,True,Verified,OPTIMAL,Verified,300,299
+path35,Path,CP-SAT,cp_sat,OPT,OPT,1.0,0.000425,,True,Verified,OPTIMAL,Verified,35,34
+path40,Path,CP-SAT,cp_sat,OPT,OPT,1.0,0.000473,,True,Verified,OPTIMAL,Verified,40,39
+path475,Path,CP-SAT,cp_sat,OPT,OPT,1.0,0.005445,,True,Verified,OPTIMAL,Verified,475,474
+path650,Path,CP-SAT,cp_sat,OPT,OPT,1.0,0.00792,,True,Verified,OPTIMAL,Verified,650,649
+path825,Path,CP-SAT,cp_sat,OPT,OPT,1.0,0.012525,,True,Verified,OPTIMAL,Verified,825,824
+pores_1,Harwell-Boeing,CP-SAT,cp_sat,OPT,OPT,7.0,3.03095,,True,Verified,OPTIMAL,Verified,30,103
+rgg010,Harwell-Boeing,CP-SAT,cp_sat,OPT,OPT,5.0,0.000145,,True,Verified,OPTIMAL,Verified,10,45
+sherman4,Harwell-Boeing,CP-SAT,cp_sat,FEAS,FEAS,41.0,600.36715,,False,Verified,FEASIBLE,Verified,546,1341
+tree10x2,Tree,CP-SAT,cp_sat,OPT,OPT,28.0,97.856382,,True,Verified,OPTIMAL,Verified,111,110
+tree13x2,Tree,CP-SAT,cp_sat,FEAS,FEAS,46.0,600.425113,,False,Verified,FEASIBLE,Verified,183,182
+tree17x2,Tree,CP-SAT,cp_sat,FEAS,FEAS,77.0,600.264306,,False,Verified,FEASIBLE,Verified,307,306
+tree21x2,Tree,CP-SAT,cp_sat,FEAS,FEAS,116.0,600.394692,,False,Verified,FEASIBLE,Verified,463,462
+tree25x2,Tree,CP-SAT,cp_sat,FEAS,FEAS,163.0,600.446661,,False,Verified,FEASIBLE,Verified,651,650
+tree2x4,Tree,CP-SAT,cp_sat,OPT,OPT,4.0,0.634014,,True,Verified,OPTIMAL,Verified,31,30
+tree2x7,Tree,CP-SAT,cp_sat,FEAS,FEAS,23.0,600.615798,,False,Verified,FEASIBLE,Verified,255,254
+tree2x9,Tree,CP-SAT,cp_sat,FEAS,FEAS,203.0,600.562458,,False,Verified,FEASIBLE,Verified,1023,1022
+tree3x3,Tree,CP-SAT,cp_sat,OPT,OPT,7.0,2.819204,,True,Verified,OPTIMAL,Verified,40,39
+tree3x4,Tree,CP-SAT,cp_sat,OPT,OPT,15.0,182.968617,,True,Verified,OPTIMAL,Verified,121,120
+tree5x3,Tree,CP-SAT,cp_sat,OPT,OPT,26.0,383.414917,,True,Verified,OPTIMAL,Verified,156,155
+tree5x4,Tree,CP-SAT,cp_sat,FEAS,FEAS,186.0,600.481305,,False,Verified,FEASIBLE,Verified,781,780
+will57,Harwell-Boeing,CP-SAT,cp_sat,OPT,OPT,6.0,14.421281,,True,Verified,OPTIMAL,Verified,57,127
+494_bus,Harwell-Boeing,CPLEX CP,cplex_cp,FEAS,FEAS,40.0,600.871218,,False,Verified,Feasible,Verified,494,586
+662_bus,Harwell-Boeing,CPLEX CP,cplex_cp,FEAS,FEAS,66.0,600.240157,,False,Verified,Feasible,Verified,662,906
+685_bus,Harwell-Boeing,CPLEX CP,cplex_cp,FEAS,FEAS,89.0,600.329217,,False,Verified,Feasible,Verified,685,1282
+ash85,Harwell-Boeing,CPLEX CP,cplex_cp,FEAS,FEAS,9.0,600.094376,,False,Verified,Feasible,Verified,85,219
+bcspwr01,Harwell-Boeing,CPLEX CP,cplex_cp,OPT,OPT,4.0,1.377389,,True,Verified,Optimal,Verified,39,46
+bcspwr02,Harwell-Boeing,CPLEX CP,cplex_cp,FEAS,FEAS,7.0,600.054117,,False,Verified,Feasible,Verified,49,59
+bcspwr03,Harwell-Boeing,CPLEX CP,cplex_cp,FEAS,FEAS,11.0,600.090912,,False,Verified,Feasible,Verified,118,179
+bcsstk01,Harwell-Boeing,CPLEX CP,cplex_cp,FEAS,FEAS,12.0,600.083526,,False,Verified,Feasible,Verified,48,176
+bcsstk06,Harwell-Boeing,CPLEX CP,cplex_cp,ERR,ERROR,,600.531676,,False,Not recorded,Unknown,INVALID SOLUTION: Position assignment contains None values,420,3720
+bcsstk07,Harwell-Boeing,CPLEX CP,cplex_cp,ERR,ERROR,,600.63634,,False,Not recorded,Unknown,INVALID SOLUTION: Position assignment contains None values,420,3720
+can_24,Harwell-Boeing,CPLEX CP,cplex_cp,OPT,OPT,5.0,0.220755,,True,Verified,Optimal,Verified,24,68
+can_445,Harwell-Boeing,CPLEX CP,cplex_cp,FEAS,FEAS,75.0,600.283964,,False,Verified,Feasible,Verified,445,1682
+can_715,Harwell-Boeing,CPLEX CP,cplex_cp,FEAS,FEAS,109.0,600.577341,,False,Verified,Feasible,Verified,715,2975
+caterpillar13,Caterpillar,CPLEX CP,cplex_cp,FEAS,FEAS,10.0,600.083067,,False,Verified,Feasible,Verified,104,103
+caterpillar14,Caterpillar,CPLEX CP,cplex_cp,FEAS,FEAS,11.0,600.081403,,False,Verified,Feasible,Verified,119,118
+caterpillar16,Caterpillar,CPLEX CP,cplex_cp,FEAS,FEAS,13.0,600.095885,,False,Verified,Feasible,Verified,152,151
+caterpillar17,Caterpillar,CPLEX CP,cplex_cp,FEAS,FEAS,14.0,600.095348,,False,Verified,Feasible,Verified,170,169
+caterpillar19,Caterpillar,CPLEX CP,cplex_cp,FEAS,FEAS,15.0,600.094519,,False,Verified,Feasible,Verified,209,208
+caterpillar23,Caterpillar,CPLEX CP,cplex_cp,FEAS,FEAS,19.0,600.130076,,False,Verified,Feasible,Verified,299,298
+caterpillar29,Caterpillar,CPLEX CP,cplex_cp,FEAS,FEAS,26.0,600.146513,,False,Verified,Feasible,Verified,464,463
+caterpillar3,Caterpillar,CPLEX CP,cplex_cp,OPT,OPT,3.0,0.06251,,True,Verified,Optimal,Verified,9,8
+caterpillar35,Caterpillar,CPLEX CP,cplex_cp,FEAS,FEAS,44.0,600.201479,,False,Verified,Feasible,Verified,665,664
+caterpillar39,Caterpillar,CPLEX CP,cplex_cp,FEAS,FEAS,46.0,600.253956,,False,Verified,Feasible,Verified,819,818
+caterpillar4,Caterpillar,CPLEX CP,cplex_cp,OPT,OPT,3.0,0.065179,,True,Verified,Optimal,Verified,14,13
+caterpillar44,Caterpillar,CPLEX CP,cplex_cp,FEAS,FEAS,65.0,600.325841,,False,Verified,Feasible,Verified,1034,1033
+caterpillar5,Caterpillar,CPLEX CP,cplex_cp,OPT,OPT,4.0,0.16696,,True,Verified,Optimal,Verified,20,19
+caterpillar6,Caterpillar,CPLEX CP,cplex_cp,OPT,OPT,5.0,149.022448,,True,Verified,Optimal,Verified,27,26
+caterpillar7,Caterpillar,CPLEX CP,cplex_cp,FEAS,FEAS,6.0,600.059267,,False,Verified,Feasible,Verified,35,34
+curtis54,Harwell-Boeing,CPLEX CP,cplex_cp,OPT,OPT,8.0,1.493636,,True,Verified,Optimal,Verified,54,124
+cycle100,Cycle,CPLEX CP,cplex_cp,OPT,OPT,1.0,0.087855,,True,Verified,Optimal,Verified,100,100
+cycle1000,Cycle,CPLEX CP,cplex_cp,OPT,OPT,1.0,0.460833,,True,Verified,Optimal,Verified,1000,1000
+cycle125,Cycle,CPLEX CP,cplex_cp,OPT,OPT,1.0,0.089977,,True,Verified,Optimal,Verified,125,125
+cycle150,Cycle,CPLEX CP,cplex_cp,OPT,OPT,1.0,0.1178,,True,Verified,Optimal,Verified,150,150
+cycle175,Cycle,CPLEX CP,cplex_cp,OPT,OPT,1.0,0.125149,,True,Verified,Optimal,Verified,175,175
+cycle20,Cycle,CPLEX CP,cplex_cp,OPT,OPT,1.0,0.053443,,True,Verified,Optimal,Verified,20,20
+cycle200,Cycle,CPLEX CP,cplex_cp,OPT,OPT,1.0,0.095614,,True,Verified,Optimal,Verified,200,200
+cycle25,Cycle,CPLEX CP,cplex_cp,OPT,OPT,1.0,0.059172,,True,Verified,Optimal,Verified,25,25
+cycle30,Cycle,CPLEX CP,cplex_cp,OPT,OPT,1.0,0.062285,,True,Verified,Optimal,Verified,30,30
+cycle300,Cycle,CPLEX CP,cplex_cp,OPT,OPT,1.0,0.242169,,True,Verified,Optimal,Verified,300,300
+cycle35,Cycle,CPLEX CP,cplex_cp,OPT,OPT,1.0,0.057571,,True,Verified,Optimal,Verified,35,35
+cycle40,Cycle,CPLEX CP,cplex_cp,OPT,OPT,1.0,0.069678,,True,Verified,Optimal,Verified,40,40
+cycle475,Cycle,CPLEX CP,cplex_cp,OPT,OPT,1.0,0.546985,,True,Verified,Optimal,Verified,475,475
+cycle650,Cycle,CPLEX CP,cplex_cp,OPT,OPT,1.0,0.586466,,True,Verified,Optimal,Verified,650,650
+cycle825,Cycle,CPLEX CP,cplex_cp,OPT,OPT,1.0,0.487841,,True,Verified,Optimal,Verified,825,825
+dwt_234,Harwell-Boeing,CPLEX CP,cplex_cp,FEAS,FEAS,11.0,600.07222,,False,Verified,Feasible,Verified,117,162
+dwt_503,Harwell-Boeing,CPLEX CP,cplex_cp,ERR,ERROR,,600.440657,,False,Not recorded,Unknown,INVALID SOLUTION: Position assignment contains None values,503,2762
+dwt_592,Harwell-Boeing,CPLEX CP,cplex_cp,ERR,ERROR,,600.359793,,False,Not recorded,Unknown,INVALID SOLUTION: Position assignment contains None values,592,2256
+hypercube11,Hypercube,CPLEX CP,cplex_cp,ERR,ERROR,,601.852668,,False,Not recorded,Unknown,INVALID SOLUTION: Position assignment contains None values,2048,11264
+hypercube12,Hypercube,CPLEX CP,cplex_cp,ERR,ERROR,,605.499706,,False,Not recorded,Unknown,INVALID SOLUTION: Position assignment contains None values,4096,24576
+hypercube13,Hypercube,CPLEX CP,cplex_cp,ERR,ERROR,,782.956847,,False,Not recorded,Unknown,INVALID SOLUTION: Position assignment contains None values,8192,53248
+ibm32,Harwell-Boeing,CPLEX CP,cplex_cp,FEAS,FEAS,9.0,600.804796,,False,Verified,Feasible,Verified,32,90
+impcol_b,Harwell-Boeing,CPLEX CP,cplex_cp,FEAS,FEAS,17.0,600.088879,,False,Verified,Feasible,Verified,59,281
+impcol_d,Harwell-Boeing,CPLEX CP,cplex_cp,FEAS,FEAS,47.0,600.253879,,False,Verified,Feasible,Verified,425,1267
+jgl009,Harwell-Boeing,CPLEX CP,cplex_cp,OPT,OPT,4.0,0.00014,,True,Verified,OPTIMAL,Verified,9,32
+jgl011,Harwell-Boeing,CPLEX CP,cplex_cp,OPT,OPT,5.0,0.000186,,True,Verified,OPTIMAL,Verified,11,49
+mesh2D10x10,2D Mesh,CPLEX CP,cplex_cp,FEAS,FEAS,10.0,600.092042,,False,Verified,Feasible,Verified,100,180
+mesh2D10x15,2D Mesh,CPLEX CP,cplex_cp,FEAS,FEAS,10.0,600.095203,,False,Verified,Feasible,Verified,150,275
+mesh2D15x20,2D Mesh,CPLEX CP,cplex_cp,FEAS,FEAS,16.0,600.145353,,False,Verified,Feasible,Verified,300,565
+mesh2D19x25,2D Mesh,CPLEX CP,cplex_cp,ERR,ERROR,,600.20365,,False,Not recorded,Unknown,INVALID SOLUTION: Position assignment contains None values,475,906
+mesh2D20x50,2D Mesh,CPLEX CP,cplex_cp,ERR,ERROR,,600.493014,,False,Not recorded,Unknown,INVALID SOLUTION: Position assignment contains None values,1000,1930
+mesh2D25x26,2D Mesh,CPLEX CP,cplex_cp,ERR,ERROR,,600.410754,,False,Not recorded,Unknown,INVALID SOLUTION: Position assignment contains None values,650,1249
+mesh2D28x30,2D Mesh,CPLEX CP,cplex_cp,ERR,ERROR,,600.296068,,False,Not recorded,Unknown,INVALID SOLUTION: Position assignment contains None values,840,1622
+mesh2D5x25,2D Mesh,CPLEX CP,cplex_cp,OPT,OPT,5.0,76.846152,,True,Verified,Optimal,Verified,125,220
+mesh2D5x4,2D Mesh,CPLEX CP,cplex_cp,OPT,OPT,4.0,0.090284,,True,Verified,Optimal,Verified,20,31
+mesh2D5x5,2D Mesh,CPLEX CP,cplex_cp,OPT,OPT,5.0,0.409206,,True,Verified,Optimal,Verified,25,40
+mesh2D5x6,2D Mesh,CPLEX CP,cplex_cp,OPT,OPT,5.0,0.360135,,True,Verified,Optimal,Verified,30,49
+mesh2D5x7,2D Mesh,CPLEX CP,cplex_cp,OPT,OPT,5.0,0.600975,,True,Verified,Optimal,Verified,35,58
+mesh2D5x8,2D Mesh,CPLEX CP,cplex_cp,OPT,OPT,5.0,3.127089,,True,Verified,Optimal,Verified,40,67
+mesh2D7x25,2D Mesh,CPLEX CP,cplex_cp,FEAS,FEAS,7.0,600.103419,,False,Verified,Feasible,Verified,175,318
+mesh2D8x25,2D Mesh,CPLEX CP,cplex_cp,FEAS,FEAS,8.0,600.091084,,False,Verified,Feasible,Verified,200,367
+mesh3D10x10x10,3D Mesh,CPLEX CP,cplex_cp,ERR,ERROR,,600.423506,,False,Not recorded,Unknown,INVALID SOLUTION: Position assignment contains None values,1000,2700
+mesh3D11x11x11,3D Mesh,CPLEX CP,cplex_cp,ERR,ERROR,,600.816378,,False,Not recorded,Unknown,INVALID SOLUTION: Position assignment contains None values,1331,3630
+mesh3D12x12x12,3D Mesh,CPLEX CP,cplex_cp,ERR,ERROR,,600.813337,,False,Not recorded,Unknown,INVALID SOLUTION: Position assignment contains None values,1728,4752
+mesh3D13x13x13,3D Mesh,CPLEX CP,cplex_cp,ERR,ERROR,,601.026986,,False,Not recorded,Unknown,INVALID SOLUTION: Position assignment contains None values,2197,6084
+mesh3D4x4x4,3D Mesh,CPLEX CP,cplex_cp,FEAS,FEAS,14.0,600.073011,,False,Verified,Feasible,Verified,64,144
+mesh3D5x5x5,3D Mesh,CPLEX CP,cplex_cp,ERR,ERROR,,600.095924,,False,Not recorded,Unknown,INVALID SOLUTION: Position assignment contains None values,125,300
+mesh3D6x6x6,3D Mesh,CPLEX CP,cplex_cp,ERR,ERROR,,600.231183,,False,Not recorded,Unknown,INVALID SOLUTION: Position assignment contains None values,216,540
+mesh3D7x7x7,3D Mesh,CPLEX CP,cplex_cp,ERR,ERROR,,600.194201,,False,Not recorded,Unknown,INVALID SOLUTION: Position assignment contains None values,343,882
+mesh3D8x8x8,3D Mesh,CPLEX CP,cplex_cp,ERR,ERROR,,600.364563,,False,Not recorded,Unknown,INVALID SOLUTION: Position assignment contains None values,512,1344
+mesh3D9x9x9,3D Mesh,CPLEX CP,cplex_cp,ERR,ERROR,,600.347168,,False,Not recorded,Unknown,INVALID SOLUTION: Position assignment contains None values,729,1944
+nos4,Harwell-Boeing,CPLEX CP,cplex_cp,FEAS,FEAS,10.0,600.104898,,False,Verified,Feasible,Verified,100,247
+nos6,Harwell-Boeing,CPLEX CP,cplex_cp,ERR,ERROR,,600.437467,,False,Not recorded,Unknown,INVALID SOLUTION: Position assignment contains None values,675,1290
+path100,Path,CPLEX CP,cplex_cp,OPT,OPT,1.0,0.000425,,True,Verified,OPTIMAL,Verified,100,99
+path1000,Path,CPLEX CP,cplex_cp,OPT,OPT,1.0,0.005618,,True,Verified,OPTIMAL,Verified,1000,999
+path125,Path,CPLEX CP,cplex_cp,OPT,OPT,1.0,0.000558,,True,Verified,OPTIMAL,Verified,125,124
+path150,Path,CPLEX CP,cplex_cp,OPT,OPT,1.0,0.001877,,True,Verified,OPTIMAL,Verified,150,149
+path175,Path,CPLEX CP,cplex_cp,OPT,OPT,1.0,0.000773,,True,Verified,OPTIMAL,Verified,175,174
+path20,Path,CPLEX CP,cplex_cp,OPT,OPT,1.0,0.000121,,True,Verified,OPTIMAL,Verified,20,19
+path200,Path,CPLEX CP,cplex_cp,OPT,OPT,1.0,0.000957,,True,Verified,OPTIMAL,Verified,200,199
+path25,Path,CPLEX CP,cplex_cp,OPT,OPT,1.0,0.000162,,True,Verified,OPTIMAL,Verified,25,24
+path30,Path,CPLEX CP,cplex_cp,OPT,OPT,1.0,0.000161,,True,Verified,OPTIMAL,Verified,30,29
+path300,Path,CPLEX CP,cplex_cp,OPT,OPT,1.0,0.001278,,True,Verified,OPTIMAL,Verified,300,299
+path35,Path,CPLEX CP,cplex_cp,OPT,OPT,1.0,0.000302,,True,Verified,OPTIMAL,Verified,35,34
+path40,Path,CPLEX CP,cplex_cp,OPT,OPT,1.0,0.000227,,True,Verified,OPTIMAL,Verified,40,39
+path475,Path,CPLEX CP,cplex_cp,OPT,OPT,1.0,0.003056,,True,Verified,OPTIMAL,Verified,475,474
+path650,Path,CPLEX CP,cplex_cp,OPT,OPT,1.0,0.007711,,True,Verified,OPTIMAL,Verified,650,649
+path825,Path,CPLEX CP,cplex_cp,OPT,OPT,1.0,0.008939,,True,Verified,OPTIMAL,Verified,825,824
+pores_1,Harwell-Boeing,CPLEX CP,cplex_cp,OPT,OPT,7.0,12.042538,,True,Verified,Optimal,Verified,30,103
+rgg010,Harwell-Boeing,CPLEX CP,cplex_cp,OPT,OPT,5.0,0.000175,,True,Verified,OPTIMAL,Verified,10,45
+sherman4,Harwell-Boeing,CPLEX CP,cplex_cp,FEAS,FEAS,41.0,600.262953,,False,Verified,Feasible,Verified,546,1341
+tree10x2,Tree,CPLEX CP,cplex_cp,FEAS,FEAS,28.0,600.172888,,False,Verified,Feasible,Verified,111,110
+tree13x2,Tree,CPLEX CP,cplex_cp,FEAS,FEAS,46.0,600.086084,,False,Verified,Feasible,Verified,183,182
+tree17x2,Tree,CPLEX CP,cplex_cp,FEAS,FEAS,77.0,600.116398,,False,Verified,Feasible,Verified,307,306
+tree21x2,Tree,CPLEX CP,cplex_cp,FEAS,FEAS,116.0,600.176549,,False,Verified,Feasible,Verified,463,462
+tree25x2,Tree,CPLEX CP,cplex_cp,FEAS,FEAS,163.0,600.246601,,False,Verified,Feasible,Verified,651,650
+tree2x4,Tree,CPLEX CP,cplex_cp,OPT,OPT,4.0,9.540721,,True,Verified,Optimal,Verified,31,30
+tree2x7,Tree,CPLEX CP,cplex_cp,FEAS,FEAS,19.0,600.077595,,False,Verified,Feasible,Verified,255,254
+tree2x9,Tree,CPLEX CP,cplex_cp,FEAS,FEAS,67.0,600.345685,,False,Verified,Feasible,Verified,1023,1022
+tree3x3,Tree,CPLEX CP,cplex_cp,FEAS,FEAS,7.0,600.051023,,False,Verified,Feasible,Verified,40,39
+tree3x4,Tree,CPLEX CP,cplex_cp,FEAS,FEAS,15.0,600.068357,,False,Verified,Feasible,Verified,121,120
+tree5x3,Tree,CPLEX CP,cplex_cp,FEAS,FEAS,26.0,600.086223,,False,Verified,Feasible,Verified,156,155
+tree5x4,Tree,CPLEX CP,cplex_cp,FEAS,FEAS,98.0,600.370135,,False,Verified,Feasible,Verified,781,780
+will57,Harwell-Boeing,CPLEX CP,cplex_cp,OPT,OPT,6.0,114.295423,,True,Verified,Optimal,Verified,57,127
+494_bus,Harwell-Boeing,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,604.06469,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,494,586
+662_bus,Harwell-Boeing,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,607.198658,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,662,906
+685_bus,Harwell-Boeing,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,608.465669,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,685,1282
+ash85,Harwell-Boeing,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,600.509829,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,85,219
+bcspwr01,Harwell-Boeing,CPLEX MIP,cplex_mip,OPT,OPT,4.0,165.932578,,True,Verified,integer optimal solution,Verified,39,46
+bcspwr02,Harwell-Boeing,CPLEX MIP,cplex_mip,FEAS,FEAS,7.0,600.126264,,False,Verified,time limit exceeded,Verified,49,59
+bcspwr03,Harwell-Boeing,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,600.62208,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,118,179
+bcsstk01,Harwell-Boeing,CPLEX MIP,cplex_mip,FEAS,FEAS,17.0,600.243073,,False,Verified,time limit exceeded,Verified,48,176
+bcsstk06,Harwell-Boeing,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,607.113017,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,420,3720
+bcsstk07,Harwell-Boeing,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,606.324762,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,420,3720
+can_24,Harwell-Boeing,CPLEX MIP,cplex_mip,OPT,OPT,5.0,15.437548,,True,Verified,integer optimal solution,Verified,24,68
+can_445,Harwell-Boeing,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,604.449853,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,445,1682
+can_715,Harwell-Boeing,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,609.636452,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,715,2975
+caterpillar13,Caterpillar,CPLEX MIP,cplex_mip,FEAS,FEAS,11.0,601.243207,,False,Verified,time limit exceeded,Verified,104,103
+caterpillar14,Caterpillar,CPLEX MIP,cplex_mip,FEAS,FEAS,22.0,600.549322,,False,Verified,time limit exceeded,Verified,119,118
+caterpillar16,Caterpillar,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,600.499333,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,152,151
+caterpillar17,Caterpillar,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,600.932655,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,170,169
+caterpillar19,Caterpillar,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,601.01296,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,209,208
+caterpillar23,Caterpillar,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,601.691268,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,299,298
+caterpillar29,Caterpillar,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,603.394458,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,464,463
+caterpillar3,Caterpillar,CPLEX MIP,cplex_mip,OPT,OPT,3.0,0.099901,,True,Verified,integer optimal solution,Verified,9,8
+caterpillar35,Caterpillar,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,607.155898,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,665,664
+caterpillar39,Caterpillar,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,610.426701,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,819,818
+caterpillar4,Caterpillar,CPLEX MIP,cplex_mip,OPT,OPT,3.0,0.179358,,True,Verified,integer optimal solution,Verified,14,13
+caterpillar44,Caterpillar,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,616.039091,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,1034,1033
+caterpillar5,Caterpillar,CPLEX MIP,cplex_mip,OPT,OPT,4.0,4.727007,,True,Verified,integer optimal solution,Verified,20,19
+caterpillar6,Caterpillar,CPLEX MIP,cplex_mip,OPT,OPT,5.0,14.130728,,True,Verified,integer optimal solution,Verified,27,26
+caterpillar7,Caterpillar,CPLEX MIP,cplex_mip,FEAS,FEAS,6.0,600.10878,,False,Verified,time limit exceeded,Verified,35,34
+curtis54,Harwell-Boeing,CPLEX MIP,cplex_mip,FEAS,FEAS,10.0,600.32182,,False,Verified,time limit exceeded,Verified,54,124
+cycle100,Cycle,CPLEX MIP,cplex_mip,FEAS,FEAS,2.0,600.285866,,False,Verified,time limit exceeded,Verified,100,100
+cycle1000,Cycle,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,616.128632,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,1000,1000
+cycle125,Cycle,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,600.358738,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,125,125
+cycle150,Cycle,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,600.484984,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,150,150
+cycle175,Cycle,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,600.583689,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,175,175
+cycle20,Cycle,CPLEX MIP,cplex_mip,OPT,OPT,1.0,0.83412,,True,Verified,integer optimal solution,Verified,20,20
+cycle200,Cycle,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,602.546989,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,200,200
+cycle25,Cycle,CPLEX MIP,cplex_mip,OPT,OPT,1.0,0.32185,,True,Verified,integer optimal solution,Verified,25,25
+cycle30,Cycle,CPLEX MIP,cplex_mip,OPT,OPT,1.0,8.097966,,True,Verified,integer optimal solution,Verified,30,30
+cycle300,Cycle,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,601.662759,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,300,300
+cycle35,Cycle,CPLEX MIP,cplex_mip,OPT,OPT,1.0,16.480185,,True,Verified,integer optimal solution,Verified,35,35
+cycle40,Cycle,CPLEX MIP,cplex_mip,OPT,OPT,1.0,0.397711,,True,Verified,integer optimal solution,Verified,40,40
+cycle475,Cycle,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,603.60157,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,475,475
+cycle650,Cycle,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,606.850559,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,650,650
+cycle825,Cycle,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,610.605188,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,825,825
+dwt_234,Harwell-Boeing,CPLEX MIP,cplex_mip,FEAS,FEAS,27.0,601.253838,,False,Verified,time limit exceeded,Verified,117,162
+dwt_503,Harwell-Boeing,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,606.313141,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,503,2762
+dwt_592,Harwell-Boeing,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,607.247094,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,592,2256
+hypercube11,Hypercube,CPLEX MIP,cplex_mip,NOSOL,ERROR,,673.795503,,False,Not recorded,CPLEX Error  1001: Out of memory.,No position assignment returned,2048,11264
+hypercube12,Hypercube,CPLEX MIP,cplex_mip,NOSOL,ERROR,,688.482113,,False,Not recorded,CPLEX Error  1001: Out of memory.,No position assignment returned,4096,24576
+hypercube13,Hypercube,CPLEX MIP,cplex_mip,ERR,ERROR,,,,False,Not recorded,,MemoryError: ,8192,53248
+ibm32,Harwell-Boeing,CPLEX MIP,cplex_mip,FEAS,FEAS,9.0,600.869261,,False,Verified,time limit exceeded,Verified,32,90
+impcol_b,Harwell-Boeing,CPLEX MIP,cplex_mip,FEAS,FEAS,22.0,600.636703,,False,Verified,time limit exceeded,Verified,59,281
+impcol_d,Harwell-Boeing,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,606.199343,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,425,1267
+jgl009,Harwell-Boeing,CPLEX MIP,cplex_mip,OPT,OPT,4.0,0.000166,,True,Verified,OPTIMAL,Verified,9,32
+jgl011,Harwell-Boeing,CPLEX MIP,cplex_mip,OPT,OPT,5.0,0.000186,,True,Verified,OPTIMAL,Verified,11,49
+mesh2D10x10,2D Mesh,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,600.343474,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,100,180
+mesh2D10x15,2D Mesh,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,600.547167,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,150,275
+mesh2D15x20,2D Mesh,CPLEX MIP,cplex_mip,NOSOL,ERROR,,23.609933,,False,Not recorded,CPLEX Error  1001: Out of memory.,No position assignment returned,300,565
+mesh2D19x25,2D Mesh,CPLEX MIP,cplex_mip,NOSOL,ERROR,,5.652547,,False,Not recorded,CPLEX Error  1001: Out of memory.,No position assignment returned,475,906
+mesh2D20x50,2D Mesh,CPLEX MIP,cplex_mip,ERR,ERROR,,,,False,Not recorded,,MemoryError: ,1000,1930
+mesh2D25x26,2D Mesh,CPLEX MIP,cplex_mip,ERR,ERROR,,,,False,Not recorded,,MemoryError: ,650,1249
+mesh2D28x30,2D Mesh,CPLEX MIP,cplex_mip,ERR,ERROR,,,,False,Not recorded,,MemoryError: ,840,1622
+mesh2D5x25,2D Mesh,CPLEX MIP,cplex_mip,NOSOL,ERROR,,1.048828,,False,Not recorded,CPLEX Error  1001: Out of memory.,No position assignment returned,125,220
+mesh2D5x4,2D Mesh,CPLEX MIP,cplex_mip,OPT,OPT,4.0,7.699721,,True,Verified,integer optimal solution,Verified,20,31
+mesh2D5x5,2D Mesh,CPLEX MIP,cplex_mip,OPT,OPT,5.0,30.748078,,True,Verified,integer optimal solution,Verified,25,40
+mesh2D5x6,2D Mesh,CPLEX MIP,cplex_mip,OPT,OPT,5.0,17.160083,,True,Verified,integer optimal solution,Verified,30,49
+mesh2D5x7,2D Mesh,CPLEX MIP,cplex_mip,OPT,OPT,5.0,66.693256,,True,Verified,integer optimal solution,Verified,35,58
+mesh2D5x8,2D Mesh,CPLEX MIP,cplex_mip,OPT,OPT,5.0,88.632701,,True,Verified,integer optimal solution,Verified,40,67
+mesh2D7x25,2D Mesh,CPLEX MIP,cplex_mip,NOSOL,ERROR,,0.803639,,False,Not recorded,CPLEX Error  1001: Out of memory.,No position assignment returned,175,318
+mesh2D8x25,2D Mesh,CPLEX MIP,cplex_mip,ERR,ERROR,,,,False,Not recorded,,CplexSolverError: CPLEX Error  1001: Out of memory.,200,367
+mesh3D10x10x10,3D Mesh,CPLEX MIP,cplex_mip,ERR,ERROR,,,,False,Not recorded,,MemoryError: ,1000,2700
+mesh3D11x11x11,3D Mesh,CPLEX MIP,cplex_mip,ERR,ERROR,,,,False,Not recorded,,MemoryError: ,1331,3630
+mesh3D12x12x12,3D Mesh,CPLEX MIP,cplex_mip,ERR,ERROR,,,,False,Not recorded,,MemoryError: ,1728,4752
+mesh3D13x13x13,3D Mesh,CPLEX MIP,cplex_mip,ERR,ERROR,,,,False,Not recorded,,MemoryError: ,2197,6084
+mesh3D4x4x4,3D Mesh,CPLEX MIP,cplex_mip,NOSOL,ERROR,,0.679387,,False,Not recorded,CPLEX Error  1001: Out of memory.,No position assignment returned,64,144
+mesh3D5x5x5,3D Mesh,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,600.680881,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,125,300
+mesh3D6x6x6,3D Mesh,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,601.14384,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,216,540
+mesh3D7x7x7,3D Mesh,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,603.801331,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,343,882
+mesh3D8x8x8,3D Mesh,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,604.434963,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,512,1344
+mesh3D9x9x9,3D Mesh,CPLEX MIP,cplex_mip,NOSOL,ERROR,,267.690802,,False,Not recorded,CPLEX Error  1001: Out of memory.,No position assignment returned,729,1944
+nos4,Harwell-Boeing,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,600.795798,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,100,247
+nos6,Harwell-Boeing,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,610.886123,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,675,1290
+path100,Path,CPLEX MIP,cplex_mip,OPT,OPT,1.0,0.001067,,True,Verified,OPTIMAL,Verified,100,99
+path1000,Path,CPLEX MIP,cplex_mip,OPT,OPT,1.0,0.013726,,True,Verified,OPTIMAL,Verified,1000,999
+path125,Path,CPLEX MIP,cplex_mip,OPT,OPT,1.0,0.002608,,True,Verified,OPTIMAL,Verified,125,124
+path150,Path,CPLEX MIP,cplex_mip,OPT,OPT,1.0,0.001539,,True,Verified,OPTIMAL,Verified,150,149
+path175,Path,CPLEX MIP,cplex_mip,OPT,OPT,1.0,0.001825,,True,Verified,OPTIMAL,Verified,175,174
+path20,Path,CPLEX MIP,cplex_mip,OPT,OPT,1.0,0.000429,,True,Verified,OPTIMAL,Verified,20,19
+path200,Path,CPLEX MIP,cplex_mip,OPT,OPT,1.0,0.002077,,True,Verified,OPTIMAL,Verified,200,199
+path25,Path,CPLEX MIP,cplex_mip,OPT,OPT,1.0,0.000315,,True,Verified,OPTIMAL,Verified,25,24
+path30,Path,CPLEX MIP,cplex_mip,OPT,OPT,1.0,0.000502,,True,Verified,OPTIMAL,Verified,30,29
+path300,Path,CPLEX MIP,cplex_mip,OPT,OPT,1.0,0.003132,,True,Verified,OPTIMAL,Verified,300,299
+path35,Path,CPLEX MIP,cplex_mip,OPT,OPT,1.0,0.000466,,True,Verified,OPTIMAL,Verified,35,34
+path40,Path,CPLEX MIP,cplex_mip,OPT,OPT,1.0,0.000551,,True,Verified,OPTIMAL,Verified,40,39
+path475,Path,CPLEX MIP,cplex_mip,OPT,OPT,1.0,0.007592,,True,Verified,OPTIMAL,Verified,475,474
+path650,Path,CPLEX MIP,cplex_mip,OPT,OPT,1.0,0.009166,,True,Verified,OPTIMAL,Verified,650,649
+path825,Path,CPLEX MIP,cplex_mip,OPT,OPT,1.0,0.009693,,True,Verified,OPTIMAL,Verified,825,824
+pores_1,Harwell-Boeing,CPLEX MIP,cplex_mip,OPT,OPT,7.0,457.637366,,True,Verified,integer optimal solution,Verified,30,103
+rgg010,Harwell-Boeing,CPLEX MIP,cplex_mip,OPT,OPT,5.0,0.00017,,True,Verified,OPTIMAL,Verified,10,45
+sherman4,Harwell-Boeing,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,608.254851,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,546,1341
+tree10x2,Tree,CPLEX MIP,cplex_mip,FEAS,FEAS,28.0,600.382266,,False,Verified,time limit exceeded,Verified,111,110
+tree13x2,Tree,CPLEX MIP,cplex_mip,FEAS,FEAS,86.0,600.692863,,False,Verified,time limit exceeded,Verified,183,182
+tree17x2,Tree,CPLEX MIP,cplex_mip,FEAS,FEAS,151.0,602.541762,,False,Verified,time limit exceeded,Verified,307,306
+tree21x2,Tree,CPLEX MIP,cplex_mip,FEAS,FEAS,229.0,603.521236,,False,Verified,time limit exceeded,Verified,463,462
+tree25x2,Tree,CPLEX MIP,cplex_mip,FEAS,FEAS,325.0,606.353648,,False,Verified,time limit exceeded,Verified,651,650
+tree2x4,Tree,CPLEX MIP,cplex_mip,OPT,OPT,4.0,10.017249,,True,Verified,integer optimal solution,Verified,31,30
+tree2x7,Tree,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,601.622124,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,255,254
+tree2x9,Tree,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,615.886437,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,1023,1022
+tree3x3,Tree,CPLEX MIP,cplex_mip,FEAS,FEAS,7.0,600.115059,,False,Verified,time limit exceeded,Verified,40,39
+tree3x4,Tree,CPLEX MIP,cplex_mip,FEAS,FEAS,46.0,600.404399,,False,Verified,time limit exceeded,Verified,121,120
+tree5x3,Tree,CPLEX MIP,cplex_mip,FEAS,FEAS,68.0,600.734201,,False,Verified,time limit exceeded,Verified,156,155
+tree5x4,Tree,CPLEX MIP,cplex_mip,TIMEOUT,TIMEOUT,,611.217786,,False,Not recorded,"time limit exceeded, no integer solution",No position assignment returned,781,780
+will57,Harwell-Boeing,CPLEX MIP,cplex_mip,FEAS,FEAS,7.0,600.345967,,False,Verified,time limit exceeded,Verified,57,127
+494_bus,Harwell-Boeing,Gurobi,gurobi,NOSOL,TIMEOUT,,604.765742,,False,Not recorded,TIME_LIMIT,No position assignment returned,494,586
+662_bus,Harwell-Boeing,Gurobi,gurobi,NOSOL,TIMEOUT,,605.855722,,False,Not recorded,TIME_LIMIT,No position assignment returned,662,906
+685_bus,Harwell-Boeing,Gurobi,gurobi,NOSOL,TIMEOUT,,604.935476,,False,Not recorded,TIME_LIMIT,No position assignment returned,685,1282
+ash85,Harwell-Boeing,Gurobi,gurobi,FEAS,FEAS,14.0,600.146462,,False,Verified,TIME_LIMIT,Verified,85,219
+bcspwr01,Harwell-Boeing,Gurobi,gurobi,OPT,OPT,4.0,46.300885,,True,Verified,OPTIMAL,Verified,39,46
+bcspwr02,Harwell-Boeing,Gurobi,gurobi,FEAS,FEAS,7.0,600.126334,,False,Verified,TIME_LIMIT,Verified,49,59
+bcspwr03,Harwell-Boeing,Gurobi,gurobi,FEAS,FEAS,22.0,600.215854,,False,Verified,TIME_LIMIT,Verified,118,179
+bcsstk01,Harwell-Boeing,Gurobi,gurobi,FEAS,FEAS,17.0,600.09862,,False,Verified,TIME_LIMIT,Verified,48,176
+bcsstk06,Harwell-Boeing,Gurobi,gurobi,NOSOL,TIMEOUT,,602.234231,,False,Not recorded,TIME_LIMIT,No position assignment returned,420,3720
+bcsstk07,Harwell-Boeing,Gurobi,gurobi,NOSOL,TIMEOUT,,602.238129,,False,Not recorded,TIME_LIMIT,No position assignment returned,420,3720
+can_24,Harwell-Boeing,Gurobi,gurobi,OPT,OPT,5.0,20.138928,,True,Verified,OPTIMAL,Verified,24,68
+can_445,Harwell-Boeing,Gurobi,gurobi,NOSOL,TIMEOUT,,602.298598,,False,Not recorded,TIME_LIMIT,No position assignment returned,445,1682
+can_715,Harwell-Boeing,Gurobi,gurobi,NOSOL,TIMEOUT,,605.606952,,False,Not recorded,TIME_LIMIT,No position assignment returned,715,2975
+caterpillar13,Caterpillar,Gurobi,gurobi,NOSOL,TIMEOUT,,600.275896,,False,Not recorded,TIME_LIMIT,No position assignment returned,104,103
+caterpillar14,Caterpillar,Gurobi,gurobi,FEAS,FEAS,14.0,600.188509,,False,Verified,TIME_LIMIT,Verified,119,118
+caterpillar16,Caterpillar,Gurobi,gurobi,FEAS,FEAS,18.0,600.296581,,False,Verified,TIME_LIMIT,Verified,152,151
+caterpillar17,Caterpillar,Gurobi,gurobi,NOSOL,TIMEOUT,,600.356051,,False,Not recorded,TIME_LIMIT,No position assignment returned,170,169
+caterpillar19,Caterpillar,Gurobi,gurobi,NOSOL,TIMEOUT,,600.491078,,False,Not recorded,TIME_LIMIT,No position assignment returned,209,208
+caterpillar23,Caterpillar,Gurobi,gurobi,NOSOL,TIMEOUT,,601.25374,,False,Not recorded,TIME_LIMIT,No position assignment returned,299,298
+caterpillar29,Caterpillar,Gurobi,gurobi,NOSOL,TIMEOUT,,602.347362,,False,Not recorded,TIME_LIMIT,No position assignment returned,464,463
+caterpillar3,Caterpillar,Gurobi,gurobi,OPT,OPT,3.0,0.074281,,True,Verified,OPTIMAL,Verified,9,8
+caterpillar35,Caterpillar,Gurobi,gurobi,NOSOL,TIMEOUT,,604.650708,,False,Not recorded,TIME_LIMIT,No position assignment returned,665,664
+caterpillar39,Caterpillar,Gurobi,gurobi,NOSOL,TIMEOUT,,606.890761,,False,Not recorded,TIME_LIMIT,No position assignment returned,819,818
+caterpillar4,Caterpillar,Gurobi,gurobi,OPT,OPT,3.0,0.245651,,True,Verified,OPTIMAL,Verified,14,13
+caterpillar44,Caterpillar,Gurobi,gurobi,NOSOL,TIMEOUT,,611.874847,,False,Not recorded,TIME_LIMIT,No position assignment returned,1034,1033
+caterpillar5,Caterpillar,Gurobi,gurobi,OPT,OPT,4.0,1.913184,,True,Verified,OPTIMAL,Verified,20,19
+caterpillar6,Caterpillar,Gurobi,gurobi,OPT,OPT,5.0,3.91928,,True,Verified,OPTIMAL,Verified,27,26
+caterpillar7,Caterpillar,Gurobi,gurobi,OPT,OPT,6.0,11.233756,,True,Verified,OPTIMAL,Verified,35,34
+curtis54,Harwell-Boeing,Gurobi,gurobi,OPT,OPT,8.0,229.641975,,True,Verified,OPTIMAL,Verified,54,124
+cycle100,Cycle,Gurobi,gurobi,OPT,OPT,1.0,8.746053,,True,Verified,OPTIMAL,Verified,100,100
+cycle1000,Cycle,Gurobi,gurobi,NOSOL,TIMEOUT,,610.306272,,False,Not recorded,TIME_LIMIT,No position assignment returned,1000,1000
+cycle125,Cycle,Gurobi,gurobi,OPT,OPT,1.0,12.409505,,True,Verified,OPTIMAL,Verified,125,125
+cycle150,Cycle,Gurobi,gurobi,OPT,OPT,1.0,29.554212,,True,Verified,OPTIMAL,Verified,150,150
+cycle175,Cycle,Gurobi,gurobi,OPT,OPT,1.0,399.523164,,True,Verified,OPTIMAL,Verified,175,175
+cycle20,Cycle,Gurobi,gurobi,OPT,OPT,1.0,0.32892,,True,Verified,OPTIMAL,Verified,20,20
+cycle200,Cycle,Gurobi,gurobi,OPT,OPT,1.0,48.811052,,True,Verified,OPTIMAL,Verified,200,200
+cycle25,Cycle,Gurobi,gurobi,OPT,OPT,1.0,0.369807,,True,Verified,OPTIMAL,Verified,25,25
+cycle30,Cycle,Gurobi,gurobi,OPT,OPT,1.0,0.802222,,True,Verified,OPTIMAL,Verified,30,30
+cycle300,Cycle,Gurobi,gurobi,OPT,OPT,1.0,220.127213,,True,Verified,OPTIMAL,Verified,300,300
+cycle35,Cycle,Gurobi,gurobi,OPT,OPT,1.0,0.905687,,True,Verified,OPTIMAL,Verified,35,35
+cycle40,Cycle,Gurobi,gurobi,OPT,OPT,1.0,0.768579,,True,Verified,OPTIMAL,Verified,40,40
+cycle475,Cycle,Gurobi,gurobi,OPT,OPT,1.0,563.802915,,True,Verified,OPTIMAL,Verified,475,475
+cycle650,Cycle,Gurobi,gurobi,NOSOL,TIMEOUT,,604.355534,,False,Not recorded,TIME_LIMIT,No position assignment returned,650,650
+cycle825,Cycle,Gurobi,gurobi,NOSOL,TIMEOUT,,607.194198,,False,Not recorded,TIME_LIMIT,No position assignment returned,825,825
+dwt_234,Harwell-Boeing,Gurobi,gurobi,FEAS,FEAS,27.0,600.189973,,False,Verified,TIME_LIMIT,Verified,117,162
+dwt_503,Harwell-Boeing,Gurobi,gurobi,NOSOL,TIMEOUT,,602.93417,,False,Not recorded,TIME_LIMIT,No position assignment returned,503,2762
+dwt_592,Harwell-Boeing,Gurobi,gurobi,NOSOL,TIMEOUT,,603.707048,,False,Not recorded,TIME_LIMIT,No position assignment returned,592,2256
+hypercube11,Hypercube,Gurobi,gurobi,NOSOL,TIMEOUT,,653.40766,,False,Not recorded,TIME_LIMIT,No position assignment returned,2048,11264
+hypercube12,Hypercube,Gurobi,gurobi,NOSOL,TIMEOUT,,856.924033,,False,Not recorded,TIME_LIMIT,No position assignment returned,4096,24576
+hypercube13,Hypercube,Gurobi,gurobi,ERR,ERROR,,,,False,Not recorded,,MemoryError: ,8192,53248
+ibm32,Harwell-Boeing,Gurobi,gurobi,FEAS,FEAS,9.0,600.166367,,False,Verified,TIME_LIMIT,Verified,32,90
+impcol_b,Harwell-Boeing,Gurobi,gurobi,FEAS,FEAS,19.0,600.106477,,False,Verified,TIME_LIMIT,Verified,59,281
+impcol_d,Harwell-Boeing,Gurobi,gurobi,NOSOL,TIMEOUT,,601.736799,,False,Not recorded,TIME_LIMIT,No position assignment returned,425,1267
+jgl009,Harwell-Boeing,Gurobi,gurobi,OPT,OPT,4.0,0.000144,,True,Verified,OPTIMAL,Verified,9,32
+jgl011,Harwell-Boeing,Gurobi,gurobi,OPT,OPT,5.0,0.000186,,True,Verified,OPTIMAL,Verified,11,49
+mesh2D10x10,2D Mesh,Gurobi,gurobi,NOSOL,TIMEOUT,,600.137987,,False,Not recorded,TIME_LIMIT,No position assignment returned,100,180
+mesh2D10x15,2D Mesh,Gurobi,gurobi,NOSOL,TIMEOUT,,600.299886,,False,Not recorded,TIME_LIMIT,No position assignment returned,150,275
+mesh2D15x20,2D Mesh,Gurobi,gurobi,NOSOL,TIMEOUT,,600.941183,,False,Not recorded,TIME_LIMIT,No position assignment returned,300,565
+mesh2D19x25,2D Mesh,Gurobi,gurobi,NOSOL,TIMEOUT,,602.15122,,False,Not recorded,TIME_LIMIT,No position assignment returned,475,906
+mesh2D20x50,2D Mesh,Gurobi,gurobi,NOSOL,TIMEOUT,,609.332353,,False,Not recorded,TIME_LIMIT,No position assignment returned,1000,1930
+mesh2D25x26,2D Mesh,Gurobi,gurobi,NOSOL,TIMEOUT,,603.888298,,False,Not recorded,TIME_LIMIT,No position assignment returned,650,1249
+mesh2D28x30,2D Mesh,Gurobi,gurobi,NOSOL,TIMEOUT,,606.730088,,False,Not recorded,TIME_LIMIT,No position assignment returned,840,1622
+mesh2D5x25,2D Mesh,Gurobi,gurobi,NOSOL,TIMEOUT,,600.197313,,False,Not recorded,TIME_LIMIT,No position assignment returned,125,220
+mesh2D5x4,2D Mesh,Gurobi,gurobi,OPT,OPT,4.0,4.315204,,True,Verified,OPTIMAL,Verified,20,31
+mesh2D5x5,2D Mesh,Gurobi,gurobi,OPT,OPT,5.0,20.895178,,True,Verified,OPTIMAL,Verified,25,40
+mesh2D5x6,2D Mesh,Gurobi,gurobi,OPT,OPT,5.0,207.436262,,True,Verified,OPTIMAL,Verified,30,49
+mesh2D5x7,2D Mesh,Gurobi,gurobi,OPT,OPT,5.0,173.888227,,True,Verified,OPTIMAL,Verified,35,58
+mesh2D5x8,2D Mesh,Gurobi,gurobi,OPT,OPT,5.0,86.893282,,True,Verified,OPTIMAL,Verified,40,67
+mesh2D7x25,2D Mesh,Gurobi,gurobi,NOSOL,TIMEOUT,,600.341506,,False,Not recorded,TIME_LIMIT,No position assignment returned,175,318
+mesh2D8x25,2D Mesh,Gurobi,gurobi,NOSOL,TIMEOUT,,600.457197,,False,Not recorded,TIME_LIMIT,No position assignment returned,200,367
+mesh3D10x10x10,3D Mesh,Gurobi,gurobi,NOSOL,TIMEOUT,,609.319806,,False,Not recorded,TIME_LIMIT,No position assignment returned,1000,2700
+mesh3D11x11x11,3D Mesh,Gurobi,gurobi,NOSOL,TIMEOUT,,616.629319,,False,Not recorded,TIME_LIMIT,No position assignment returned,1331,3630
+mesh3D12x12x12,3D Mesh,Gurobi,gurobi,NOSOL,TIMEOUT,,632.256233,,False,Not recorded,TIME_LIMIT,No position assignment returned,1728,4752
+mesh3D13x13x13,3D Mesh,Gurobi,gurobi,NOSOL,TIMEOUT,,658.096697,,False,Not recorded,TIME_LIMIT,No position assignment returned,2197,6084
+mesh3D4x4x4,3D Mesh,Gurobi,gurobi,NOSOL,TIMEOUT,,600.176646,,False,Not recorded,TIME_LIMIT,No position assignment returned,64,144
+mesh3D5x5x5,3D Mesh,Gurobi,gurobi,NOSOL,TIMEOUT,,600.223967,,False,Not recorded,TIME_LIMIT,No position assignment returned,125,300
+mesh3D6x6x6,3D Mesh,Gurobi,gurobi,NOSOL,TIMEOUT,,600.531331,,False,Not recorded,TIME_LIMIT,No position assignment returned,216,540
+mesh3D7x7x7,3D Mesh,Gurobi,gurobi,NOSOL,TIMEOUT,,601.233996,,False,Not recorded,TIME_LIMIT,No position assignment returned,343,882
+mesh3D8x8x8,3D Mesh,Gurobi,gurobi,NOSOL,TIMEOUT,,602.440757,,False,Not recorded,TIME_LIMIT,No position assignment returned,512,1344
+mesh3D9x9x9,3D Mesh,Gurobi,gurobi,NOSOL,TIMEOUT,,604.883288,,False,Not recorded,TIME_LIMIT,No position assignment returned,729,1944
+nos4,Harwell-Boeing,Gurobi,gurobi,NOSOL,TIMEOUT,,600.128819,,False,Not recorded,TIME_LIMIT,No position assignment returned,100,247
+nos6,Harwell-Boeing,Gurobi,gurobi,NOSOL,TIMEOUT,,605.133607,,False,Not recorded,TIME_LIMIT,No position assignment returned,675,1290
+path100,Path,Gurobi,gurobi,OPT,OPT,1.0,0.000467,,True,Verified,OPTIMAL,Verified,100,99
+path1000,Path,Gurobi,gurobi,OPT,OPT,1.0,0.004148,,True,Verified,OPTIMAL,Verified,1000,999
+path125,Path,Gurobi,gurobi,OPT,OPT,1.0,0.000619,,True,Verified,OPTIMAL,Verified,125,124
+path150,Path,Gurobi,gurobi,OPT,OPT,1.0,0.000729,,True,Verified,OPTIMAL,Verified,150,149
+path175,Path,Gurobi,gurobi,OPT,OPT,1.0,0.00073,,True,Verified,OPTIMAL,Verified,175,174
+path20,Path,Gurobi,gurobi,OPT,OPT,1.0,0.00013,,True,Verified,OPTIMAL,Verified,20,19
+path200,Path,Gurobi,gurobi,OPT,OPT,1.0,0.000803,,True,Verified,OPTIMAL,Verified,200,199
+path25,Path,Gurobi,gurobi,OPT,OPT,1.0,0.00016,,True,Verified,OPTIMAL,Verified,25,24
+path30,Path,Gurobi,gurobi,OPT,OPT,1.0,0.000187,,True,Verified,OPTIMAL,Verified,30,29
+path300,Path,Gurobi,gurobi,OPT,OPT,1.0,0.001205,,True,Verified,OPTIMAL,Verified,300,299
+path35,Path,Gurobi,gurobi,OPT,OPT,1.0,0.00019,,True,Verified,OPTIMAL,Verified,35,34
+path40,Path,Gurobi,gurobi,OPT,OPT,1.0,0.000212,,True,Verified,OPTIMAL,Verified,40,39
+path475,Path,Gurobi,gurobi,OPT,OPT,1.0,0.001905,,True,Verified,OPTIMAL,Verified,475,474
+path650,Path,Gurobi,gurobi,OPT,OPT,1.0,0.002613,,True,Verified,OPTIMAL,Verified,650,649
+path825,Path,Gurobi,gurobi,OPT,OPT,1.0,0.0034,,True,Verified,OPTIMAL,Verified,825,824
+pores_1,Harwell-Boeing,Gurobi,gurobi,OPT,OPT,7.0,128.97763,,True,Verified,OPTIMAL,Verified,30,103
+rgg010,Harwell-Boeing,Gurobi,gurobi,OPT,OPT,5.0,0.000152,,True,Verified,OPTIMAL,Verified,10,45
+sherman4,Harwell-Boeing,Gurobi,gurobi,NOSOL,TIMEOUT,,603.01386,,False,Not recorded,TIME_LIMIT,No position assignment returned,546,1341
+tree10x2,Tree,Gurobi,gurobi,FEAS,FEAS,28.0,600.167613,,False,Verified,TIME_LIMIT,Verified,111,110
+tree13x2,Tree,Gurobi,gurobi,FEAS,FEAS,46.0,600.392418,,False,Verified,TIME_LIMIT,Verified,183,182
+tree17x2,Tree,Gurobi,gurobi,FEAS,FEAS,93.0,601.054036,,False,Verified,TIME_LIMIT,Verified,307,306
+tree21x2,Tree,Gurobi,gurobi,FEAS,FEAS,224.0,602.335324,,False,Verified,TIME_LIMIT,Verified,463,462
+tree25x2,Tree,Gurobi,gurobi,FEAS,FEAS,305.0,604.286989,,False,Verified,TIME_LIMIT,Verified,651,650
+tree2x4,Tree,Gurobi,gurobi,OPT,OPT,4.0,8.588223,,True,Verified,OPTIMAL,Verified,31,30
+tree2x7,Tree,Gurobi,gurobi,NOSOL,TIMEOUT,,600.763358,,False,Not recorded,TIME_LIMIT,No position assignment returned,255,254
+tree2x9,Tree,Gurobi,gurobi,NOSOL,TIMEOUT,,610.891411,,False,Not recorded,TIME_LIMIT,No position assignment returned,1023,1022
+tree3x3,Tree,Gurobi,gurobi,FEAS,FEAS,7.0,600.134731,,False,Verified,TIME_LIMIT,Verified,40,39
+tree3x4,Tree,Gurobi,gurobi,FEAS,FEAS,15.0,600.16286,,False,Verified,TIME_LIMIT,Verified,121,120
+tree5x3,Tree,Gurobi,gurobi,FEAS,FEAS,26.0,600.279403,,False,Verified,TIME_LIMIT,Verified,156,155
+tree5x4,Tree,Gurobi,gurobi,FEAS,FEAS,377.0,606.06487,,False,Verified,TIME_LIMIT,Verified,781,780
+will57,Harwell-Boeing,Gurobi,gurobi,FEAS,FEAS,7.0,600.065831,,False,Verified,TIME_LIMIT,Verified,57,127
+494_bus,Harwell-Boeing,Order Encoding,order,FEAS,FEAS,79.0,600.19,,5.0,Not recorded,,hết giờ,494,586
+662_bus,Harwell-Boeing,Order Encoding,order,FEAS,FEAS,113.0,600.33,,5.0,Not recorded,,hết giờ,662,906
+685_bus,Harwell-Boeing,Order Encoding,order,FEAS,FEAS,66.0,600.3,,6.0,Not recorded,,hết giờ,685,1282
+ash85,Harwell-Boeing,Order Encoding,order,OPT,OPT,9.0,141.81,,9.0,Not recorded,,,85,219
+bcspwr01,Harwell-Boeing,Order Encoding,order,OPT,OPT,4.0,2.23,,4.0,Not recorded,,,39,46
+bcspwr02,Harwell-Boeing,Order Encoding,order,OPT,OPT,7.0,4.42,,7.0,Not recorded,,,49,59
+bcspwr03,Harwell-Boeing,Order Encoding,order,FEAS,FEAS,11.0,600.22,,5.0,Not recorded,,hết giờ,118,179
+bcsstk01,Harwell-Boeing,Order Encoding,order,OPT,OPT,12.0,11.06,,12.0,Not recorded,,,48,176
+bcsstk06,Harwell-Boeing,Order Encoding,order,FEAS,FEAS,54.0,600.14,,14.0,Not recorded,,hết giờ,420,3720
+bcsstk07,Harwell-Boeing,Order Encoding,order,FEAS,FEAS,54.0,600.25,,14.0,Not recorded,,hết giờ,420,3720
+can_24,Harwell-Boeing,Order Encoding,order,OPT,OPT,5.0,1.44,,5.0,Not recorded,,,24,68
+can_445,Harwell-Boeing,Order Encoding,order,FEAS,FEAS,120.0,600.12,,6.0,Not recorded,,hết giờ,445,1682
+can_715,Harwell-Boeing,Order Encoding,order,FEAS,FEAS,145.0,600.48,,52.0,Not recorded,,hết giờ,715,2975
+caterpillar13,Caterpillar,Order Encoding,order,OPT,OPT,10.0,63.06,,10.0,Not recorded,,,104,103
+caterpillar14,Caterpillar,Order Encoding,order,FEAS,FEAS,11.0,600.22,,8.0,Not recorded,,hết giờ,119,118
+caterpillar16,Caterpillar,Order Encoding,order,FEAS,FEAS,13.0,600.2,,9.0,Not recorded,,hết giờ,152,151
+caterpillar17,Caterpillar,Order Encoding,order,FEAS,FEAS,27.0,600.22,,9.0,Not recorded,,hết giờ,170,169
+caterpillar19,Caterpillar,Order Encoding,order,FEAS,FEAS,32.0,600.09,,10.0,Not recorded,,hết giờ,209,208
+caterpillar23,Caterpillar,Order Encoding,order,FEAS,FEAS,34.0,600.2,,12.0,Not recorded,,hết giờ,299,298
+caterpillar29,Caterpillar,Order Encoding,order,FEAS,FEAS,40.0,600.22,,15.0,Not recorded,,hết giờ,464,463
+caterpillar3,Caterpillar,Order Encoding,order,OPT,OPT,3.0,1.2,,3.0,Not recorded,,,9,8
+caterpillar35,Caterpillar,Order Encoding,order,FEAS,FEAS,44.0,600.14,,18.0,Not recorded,,hết giờ,665,664
+caterpillar39,Caterpillar,Order Encoding,order,FEAS,FEAS,52.0,600.28,,20.0,Not recorded,,hết giờ,819,818
+caterpillar4,Caterpillar,Order Encoding,order,OPT,OPT,3.0,1.2,,3.0,Not recorded,,,14,13
+caterpillar44,Caterpillar,Order Encoding,order,FEAS,FEAS,66.0,600.53,,23.0,Not recorded,,hết giờ,1034,1033
+caterpillar5,Caterpillar,Order Encoding,order,OPT,OPT,4.0,1.22,,4.0,Not recorded,,,20,19
+caterpillar6,Caterpillar,Order Encoding,order,OPT,OPT,5.0,1.23,,5.0,Not recorded,,,27,26
+caterpillar7,Caterpillar,Order Encoding,order,OPT,OPT,6.0,1.42,,6.0,Not recorded,,,35,34
+curtis54,Harwell-Boeing,Order Encoding,order,OPT,OPT,8.0,7.05,,8.0,Not recorded,,,54,124
+cycle100,Cycle,Order Encoding,order,OPT,OPT,1.0,1.45,,1.0,Not recorded,,,100,100
+cycle1000,Cycle,Order Encoding,order,OPT,OPT,1.0,29.33,,1.0,Not recorded,,,1000,1000
+cycle125,Cycle,Order Encoding,order,OPT,OPT,1.0,1.44,,1.0,Not recorded,,,125,125
+cycle150,Cycle,Order Encoding,order,OPT,OPT,1.0,1.64,,1.0,Not recorded,,,150,150
+cycle175,Cycle,Order Encoding,order,OPT,OPT,1.0,1.83,,1.0,Not recorded,,,175,175
+cycle20,Cycle,Order Encoding,order,OPT,OPT,1.0,1.2,,1.0,Not recorded,,,20,20
+cycle200,Cycle,Order Encoding,order,OPT,OPT,1.0,2.02,,1.0,Not recorded,,,200,200
+cycle25,Cycle,Order Encoding,order,OPT,OPT,1.0,1.03,,1.0,Not recorded,,,25,25
+cycle30,Cycle,Order Encoding,order,OPT,OPT,1.0,1.02,,1.0,Not recorded,,,30,30
+cycle300,Cycle,Order Encoding,order,OPT,OPT,1.0,3.41,,1.0,Not recorded,,,300,300
+cycle35,Cycle,Order Encoding,order,OPT,OPT,1.0,1.22,,1.0,Not recorded,,,35,35
+cycle40,Cycle,Order Encoding,order,OPT,OPT,1.0,1.22,,1.0,Not recorded,,,40,40
+cycle475,Cycle,Order Encoding,order,OPT,OPT,1.0,7.03,,1.0,Not recorded,,,475,475
+cycle650,Cycle,Order Encoding,order,OPT,OPT,1.0,12.48,,1.0,Not recorded,,,650,650
+cycle825,Cycle,Order Encoding,order,OPT,OPT,1.0,19.73,,1.0,Not recorded,,,825,825
+dwt_234,Harwell-Boeing,Order Encoding,order,OPT,OPT,11.0,454.02,,11.0,Not recorded,,,117,162
+dwt_503,Harwell-Boeing,Order Encoding,order,FEAS,FEAS,66.0,600.38,,12.0,Not recorded,,hết giờ,503,2762
+dwt_592,Harwell-Boeing,Order Encoding,order,FEAS,FEAS,42.0,600.19,,7.0,Not recorded,,hết giờ,592,2256
+hypercube11,Hypercube,Order Encoding,order,FEAS,FEAS,526.0,606.72,,6.0,Not recorded,,hết giờ,2048,11264
+hypercube12,Hypercube,Order Encoding,order,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 3.19e+08 mệnh đề > 3e+08,4096,24576
+hypercube13,Hypercube,Order Encoding,order,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 1.34e+09 mệnh đề > 3e+08,8192,53248
+ibm32,Harwell-Boeing,Order Encoding,order,OPT,OPT,9.0,2.28,,9.0,Not recorded,,,32,90
+impcol_b,Harwell-Boeing,Order Encoding,order,FEAS,FEAS,17.0,600.22,,9.0,Not recorded,,hết giờ,59,281
+impcol_d,Harwell-Boeing,Order Encoding,order,FEAS,FEAS,72.0,600.23,,8.0,Not recorded,,hết giờ,425,1267
+jgl009,Harwell-Boeing,Order Encoding,order,OPT,OPT,4.0,1.2,,4.0,Not recorded,,,9,32
+jgl011,Harwell-Boeing,Order Encoding,order,OPT,OPT,5.0,1.02,,5.0,Not recorded,,,11,49
+mesh2D10x10,2D Mesh,Order Encoding,order,FEAS,FEAS,10.0,600.08,,2.0,Not recorded,,hết giờ,100,180
+mesh2D10x15,2D Mesh,Order Encoding,order,FEAS,FEAS,10.0,600.16,,2.0,Not recorded,,hết giờ,150,275
+mesh2D15x20,2D Mesh,Order Encoding,order,FEAS,FEAS,16.0,600.27,,2.0,Not recorded,,hết giờ,300,565
+mesh2D19x25,2D Mesh,Order Encoding,order,FEAS,FEAS,19.0,600.16,,2.0,Not recorded,,hết giờ,475,906
+mesh2D20x50,2D Mesh,Order Encoding,order,FEAS,FEAS,20.0,601.44,,2.0,Not recorded,,hết giờ,1000,1930
+mesh2D25x26,2D Mesh,Order Encoding,order,FEAS,FEAS,26.0,600.61,,2.0,Not recorded,,hết giờ,650,1249
+mesh2D28x30,2D Mesh,Order Encoding,order,FEAS,FEAS,28.0,600.45,,2.0,Not recorded,,hết giờ,840,1622
+mesh2D5x25,2D Mesh,Order Encoding,order,OPT,OPT,5.0,9.69,,5.0,Not recorded,,,125,220
+mesh2D5x4,2D Mesh,Order Encoding,order,OPT,OPT,4.0,1.88,,4.0,Not recorded,,,20,31
+mesh2D5x5,2D Mesh,Order Encoding,order,OPT,OPT,5.0,1.64,,5.0,Not recorded,,,25,40
+mesh2D5x6,2D Mesh,Order Encoding,order,OPT,OPT,5.0,1.81,,5.0,Not recorded,,,30,49
+mesh2D5x7,2D Mesh,Order Encoding,order,OPT,OPT,5.0,1.44,,5.0,Not recorded,,,35,58
+mesh2D5x8,2D Mesh,Order Encoding,order,OPT,OPT,5.0,2.05,,5.0,Not recorded,,,40,67
+mesh2D7x25,2D Mesh,Order Encoding,order,OPT,OPT,7.0,549.25,,7.0,Not recorded,,,175,318
+mesh2D8x25,2D Mesh,Order Encoding,order,OPT,OPT,8.0,168.36,,8.0,Not recorded,,,200,367
+mesh3D10x10x10,3D Mesh,Order Encoding,order,FEAS,FEAS,80.0,600.45,,3.0,Not recorded,,hết giờ,1000,2700
+mesh3D11x11x11,3D Mesh,Order Encoding,order,FEAS,FEAS,96.0,601.03,,3.0,Not recorded,,hết giờ,1331,3630
+mesh3D12x12x12,3D Mesh,Order Encoding,order,FEAS,FEAS,114.0,601.25,,3.0,Not recorded,,hết giờ,1728,4752
+mesh3D13x13x13,3D Mesh,Order Encoding,order,FEAS,FEAS,133.0,605.38,,3.0,Not recorded,,hết giờ,2197,6084
+mesh3D4x4x4,3D Mesh,Order Encoding,order,FEAS,FEAS,14.0,600.03,,3.0,Not recorded,,hết giờ,64,144
+mesh3D5x5x5,3D Mesh,Order Encoding,order,FEAS,FEAS,21.0,600.06,,3.0,Not recorded,,hết giờ,125,300
+mesh3D6x6x6,3D Mesh,Order Encoding,order,FEAS,FEAS,30.0,600.12,,3.0,Not recorded,,hết giờ,216,540
+mesh3D7x7x7,3D Mesh,Order Encoding,order,FEAS,FEAS,40.0,600.14,,3.0,Not recorded,,hết giờ,343,882
+mesh3D8x8x8,3D Mesh,Order Encoding,order,FEAS,FEAS,52.0,600.34,,3.0,Not recorded,,hết giờ,512,1344
+mesh3D9x9x9,3D Mesh,Order Encoding,order,FEAS,FEAS,65.0,600.34,,3.0,Not recorded,,hết giờ,729,1944
+nos4,Harwell-Boeing,Order Encoding,order,OPT,OPT,10.0,191.06,,10.0,Not recorded,,,100,247
+nos6,Harwell-Boeing,Order Encoding,order,FEAS,FEAS,31.0,600.55,,2.0,Not recorded,,hết giờ,675,1290
+path100,Path,Order Encoding,order,OPT,OPT,1.0,1.2,,1.0,Not recorded,,,100,99
+path1000,Path,Order Encoding,order,OPT,OPT,1.0,1.23,,1.0,Not recorded,,,1000,999
+path125,Path,Order Encoding,order,OPT,OPT,1.0,1.03,,1.0,Not recorded,,,125,124
+path150,Path,Order Encoding,order,OPT,OPT,1.0,1.02,,1.0,Not recorded,,,150,149
+path175,Path,Order Encoding,order,OPT,OPT,1.0,1.03,,1.0,Not recorded,,,175,174
+path20,Path,Order Encoding,order,OPT,OPT,1.0,1.03,,1.0,Not recorded,,,20,19
+path200,Path,Order Encoding,order,OPT,OPT,1.0,1.22,,1.0,Not recorded,,,200,199
+path25,Path,Order Encoding,order,OPT,OPT,1.0,1.03,,1.0,Not recorded,,,25,24
+path30,Path,Order Encoding,order,OPT,OPT,1.0,1.03,,1.0,Not recorded,,,30,29
+path300,Path,Order Encoding,order,OPT,OPT,1.0,1.03,,1.0,Not recorded,,,300,299
+path35,Path,Order Encoding,order,OPT,OPT,1.0,1.03,,1.0,Not recorded,,,35,34
+path40,Path,Order Encoding,order,OPT,OPT,1.0,1.02,,1.0,Not recorded,,,40,39
+path475,Path,Order Encoding,order,OPT,OPT,1.0,1.02,,1.0,Not recorded,,,475,474
+path650,Path,Order Encoding,order,OPT,OPT,1.0,1.02,,1.0,Not recorded,,,650,649
+path825,Path,Order Encoding,order,OPT,OPT,1.0,1.03,,1.0,Not recorded,,,825,824
+pores_1,Harwell-Boeing,Order Encoding,order,OPT,OPT,7.0,1.41,,7.0,Not recorded,,,30,103
+rgg010,Harwell-Boeing,Order Encoding,order,OPT,OPT,5.0,1.22,,5.0,Not recorded,,,10,45
+sherman4,Harwell-Boeing,Order Encoding,order,FEAS,FEAS,41.0,600.3,,3.0,Not recorded,,hết giờ,546,1341
+tree10x2,Tree,Order Encoding,order,OPT,OPT,28.0,60.31,,28.0,Not recorded,,,111,110
+tree13x2,Tree,Order Encoding,order,FEAS,FEAS,50.0,600.06,,7.0,Not recorded,,hết giờ,183,182
+tree17x2,Tree,Order Encoding,order,FEAS,FEAS,127.0,600.05,,9.0,Not recorded,,hết giờ,307,306
+tree21x2,Tree,Order Encoding,order,FEAS,FEAS,201.0,600.28,,11.0,Not recorded,,hết giờ,463,462
+tree25x2,Tree,Order Encoding,order,FEAS,FEAS,292.0,600.28,,13.0,Not recorded,,hết giờ,651,650
+tree2x4,Tree,Order Encoding,order,OPT,OPT,4.0,1.42,,4.0,Not recorded,,,31,30
+tree2x7,Tree,Order Encoding,order,FEAS,FEAS,42.0,600.19,,2.0,Not recorded,,hết giờ,255,254
+tree2x9,Tree,Order Encoding,order,FEAS,FEAS,256.0,600.33,,2.0,Not recorded,,hết giờ,1023,1022
+tree3x3,Tree,Order Encoding,order,OPT,OPT,7.0,2.03,,7.0,Not recorded,,,40,39
+tree3x4,Tree,Order Encoding,order,OPT,OPT,15.0,167.99,,15.0,Not recorded,,,121,120
+tree5x3,Tree,Order Encoding,order,FEAS,FEAS,27.0,600.17,,3.0,Not recorded,,hết giờ,156,155
+tree5x4,Tree,Order Encoding,order,FEAS,FEAS,366.0,600.31,,3.0,Not recorded,,hết giờ,781,780
+will57,Harwell-Boeing,Order Encoding,order,OPT,OPT,6.0,11.06,,6.0,Not recorded,,,57,127
+494_bus,Harwell-Boeing,Pairwise Encoding,pairwise,FEAS,FEAS,79.0,602.84,,5.0,Not recorded,,hết giờ,494,586
+662_bus,Harwell-Boeing,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 5.52e+08 mệnh đề > 3e+08,662,906
+685_bus,Harwell-Boeing,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 8.07e+08 mệnh đề > 3e+08,685,1282
+ash85,Harwell-Boeing,Pairwise Encoding,pairwise,FEAS,FEAS,9.0,600.11,,5.0,Not recorded,,hết giờ,85,219
+bcspwr01,Harwell-Boeing,Pairwise Encoding,pairwise,OPT,OPT,4.0,3.62,,4.0,Not recorded,,,39,46
+bcspwr02,Harwell-Boeing,Pairwise Encoding,pairwise,FEAS,FEAS,7.0,600.19,,3.0,Not recorded,,hết giờ,49,59
+bcspwr03,Harwell-Boeing,Pairwise Encoding,pairwise,FEAS,FEAS,14.0,600.2,,5.0,Not recorded,,hết giờ,118,179
+bcsstk01,Harwell-Boeing,Pairwise Encoding,pairwise,OPT,OPT,12.0,105.66,,12.0,Not recorded,,,48,176
+bcsstk06,Harwell-Boeing,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 5.63e+08 mệnh đề > 3e+08,420,3720
+bcsstk07,Harwell-Boeing,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 5.63e+08 mệnh đề > 3e+08,420,3720
+can_24,Harwell-Boeing,Pairwise Encoding,pairwise,OPT,OPT,5.0,1.62,,5.0,Not recorded,,,24,68
+can_445,Harwell-Boeing,Pairwise Encoding,pairwise,FEAS,FEAS,120.0,601.83,,6.0,Not recorded,,hết giờ,445,1682
+can_715,Harwell-Boeing,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 1.27e+09 mệnh đề > 3e+08,715,2975
+caterpillar13,Caterpillar,Pairwise Encoding,pairwise,FEAS,FEAS,12.0,600.14,,7.0,Not recorded,,hết giờ,104,103
+caterpillar14,Caterpillar,Pairwise Encoding,pairwise,FEAS,FEAS,16.0,600.28,,8.0,Not recorded,,hết giờ,119,118
+caterpillar16,Caterpillar,Pairwise Encoding,pairwise,FEAS,FEAS,24.0,600.31,,9.0,Not recorded,,hết giờ,152,151
+caterpillar17,Caterpillar,Pairwise Encoding,pairwise,FEAS,FEAS,32.0,600.28,,9.0,Not recorded,,hết giờ,170,169
+caterpillar19,Caterpillar,Pairwise Encoding,pairwise,FEAS,FEAS,32.0,600.33,,10.0,Not recorded,,hết giờ,209,208
+caterpillar23,Caterpillar,Pairwise Encoding,pairwise,FEAS,FEAS,34.0,600.8,,12.0,Not recorded,,hết giờ,299,298
+caterpillar29,Caterpillar,Pairwise Encoding,pairwise,FEAS,FEAS,40.0,602.16,,15.0,Not recorded,,hết giờ,464,463
+caterpillar3,Caterpillar,Pairwise Encoding,pairwise,OPT,OPT,3.0,1.84,,3.0,Not recorded,,,9,8
+caterpillar35,Caterpillar,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 5.49e+08 mệnh đề > 3e+08,665,664
+caterpillar39,Caterpillar,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 1.03e+09 mệnh đề > 3e+08,819,818
+caterpillar4,Caterpillar,Pairwise Encoding,pairwise,OPT,OPT,3.0,1.23,,3.0,Not recorded,,,14,13
+caterpillar44,Caterpillar,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 2.07e+09 mệnh đề > 3e+08,1034,1033
+caterpillar5,Caterpillar,Pairwise Encoding,pairwise,OPT,OPT,4.0,1.23,,4.0,Not recorded,,,20,19
+caterpillar6,Caterpillar,Pairwise Encoding,pairwise,OPT,OPT,5.0,1.42,,5.0,Not recorded,,,27,26
+caterpillar7,Caterpillar,Pairwise Encoding,pairwise,OPT,OPT,6.0,2.23,,6.0,Not recorded,,,35,34
+curtis54,Harwell-Boeing,Pairwise Encoding,pairwise,OPT,OPT,8.0,10.67,,8.0,Not recorded,,,54,124
+cycle100,Cycle,Pairwise Encoding,pairwise,OPT,OPT,1.0,5.03,,1.0,Not recorded,,,100,100
+cycle1000,Cycle,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 2.00e+09 mệnh đề > 3e+08,1000,1000
+cycle125,Cycle,Pairwise Encoding,pairwise,OPT,OPT,1.0,8.84,,1.0,Not recorded,,,125,125
+cycle150,Cycle,Pairwise Encoding,pairwise,OPT,OPT,1.0,13.47,,1.0,Not recorded,,,150,150
+cycle175,Cycle,Pairwise Encoding,pairwise,OPT,OPT,1.0,21.09,,1.0,Not recorded,,,175,175
+cycle20,Cycle,Pairwise Encoding,pairwise,OPT,OPT,1.0,1.23,,1.0,Not recorded,,,20,20
+cycle200,Cycle,Pairwise Encoding,pairwise,OPT,OPT,1.0,36.75,,1.0,Not recorded,,,200,200
+cycle25,Cycle,Pairwise Encoding,pairwise,OPT,OPT,1.0,1.23,,1.0,Not recorded,,,25,25
+cycle30,Cycle,Pairwise Encoding,pairwise,OPT,OPT,1.0,1.44,,1.0,Not recorded,,,30,30
+cycle300,Cycle,Pairwise Encoding,pairwise,OPT,OPT,1.0,176.83,,1.0,Not recorded,,,300,300
+cycle35,Cycle,Pairwise Encoding,pairwise,OPT,OPT,1.0,1.41,,1.0,Not recorded,,,35,35
+cycle40,Cycle,Pairwise Encoding,pairwise,OPT,OPT,1.0,1.42,,1.0,Not recorded,,,40,40
+cycle475,Cycle,Pairwise Encoding,pairwise,FEAS,FEAS,2.0,602.09,,1.0,Not recorded,,hết giờ,475,475
+cycle650,Cycle,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 5.48e+08 mệnh đề > 3e+08,650,650
+cycle825,Cycle,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 1.12e+09 mệnh đề > 3e+08,825,825
+dwt_234,Harwell-Boeing,Pairwise Encoding,pairwise,FEAS,FEAS,18.0,600.22,,5.0,Not recorded,,hết giờ,117,162
+dwt_503,Harwell-Boeing,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 6.44e+08 mệnh đề > 3e+08,503,2762
+dwt_592,Harwell-Boeing,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 8.87e+08 mệnh đề > 3e+08,592,2256
+hypercube11,Hypercube,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 3.16e+10 mệnh đề > 3e+08,2048,11264
+hypercube12,Hypercube,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 2.82e+11 mệnh đề > 3e+08,4096,24576
+hypercube13,Hypercube,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 2.46e+12 mệnh đề > 3e+08,8192,53248
+ibm32,Harwell-Boeing,Pairwise Encoding,pairwise,OPT,OPT,9.0,4.23,,9.0,Not recorded,,,32,90
+impcol_b,Harwell-Boeing,Pairwise Encoding,pairwise,FEAS,FEAS,17.0,600.06,,9.0,Not recorded,,hết giờ,59,281
+impcol_d,Harwell-Boeing,Pairwise Encoding,pairwise,FEAS,FEAS,72.0,601.77,,8.0,Not recorded,,hết giờ,425,1267
+jgl009,Harwell-Boeing,Pairwise Encoding,pairwise,OPT,OPT,4.0,3.94,,4.0,Not recorded,,,9,32
+jgl011,Harwell-Boeing,Pairwise Encoding,pairwise,OPT,OPT,5.0,3.25,,5.0,Not recorded,,,11,49
+mesh2D10x10,2D Mesh,Pairwise Encoding,pairwise,FEAS,FEAS,10.0,600.11,,2.0,Not recorded,,hết giờ,100,180
+mesh2D10x15,2D Mesh,Pairwise Encoding,pairwise,FEAS,FEAS,10.0,600.2,,2.0,Not recorded,,hết giờ,150,275
+mesh2D15x20,2D Mesh,Pairwise Encoding,pairwise,FEAS,FEAS,16.0,602.91,,2.0,Not recorded,,hết giờ,300,565
+mesh2D19x25,2D Mesh,Pairwise Encoding,pairwise,FEAS,FEAS,19.0,602.19,,2.0,Not recorded,,hết giờ,475,906
+mesh2D20x50,2D Mesh,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 2.85e+09 mệnh đề > 3e+08,1000,1930
+mesh2D25x26,2D Mesh,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 7.61e+08 mệnh đề > 3e+08,650,1249
+mesh2D28x30,2D Mesh,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 1.66e+09 mệnh đề > 3e+08,840,1622
+mesh2D5x25,2D Mesh,Pairwise Encoding,pairwise,OPT,OPT,5.0,120.31,,5.0,Not recorded,,,125,220
+mesh2D5x4,2D Mesh,Pairwise Encoding,pairwise,OPT,OPT,4.0,1.23,,4.0,Not recorded,,,20,31
+mesh2D5x5,2D Mesh,Pairwise Encoding,pairwise,OPT,OPT,5.0,1.42,,5.0,Not recorded,,,25,40
+mesh2D5x6,2D Mesh,Pairwise Encoding,pairwise,OPT,OPT,5.0,1.83,,5.0,Not recorded,,,30,49
+mesh2D5x7,2D Mesh,Pairwise Encoding,pairwise,OPT,OPT,5.0,1.61,,5.0,Not recorded,,,35,58
+mesh2D5x8,2D Mesh,Pairwise Encoding,pairwise,OPT,OPT,5.0,2.84,,5.0,Not recorded,,,40,67
+mesh2D7x25,2D Mesh,Pairwise Encoding,pairwise,OPT,OPT,7.0,585.08,,7.0,Not recorded,,,175,318
+mesh2D8x25,2D Mesh,Pairwise Encoding,pairwise,FEAS,FEAS,8.0,600.3,,2.0,Not recorded,,hết giờ,200,367
+mesh3D10x10x10,3D Mesh,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 3.27e+09 mệnh đề > 3e+08,1000,2700
+mesh3D11x11x11,3D Mesh,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 7.86e+09 mệnh đề > 3e+08,1331,3630
+mesh3D12x12x12,3D Mesh,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 1.75e+10 mệnh đề > 3e+08,1728,4752
+mesh3D13x13x13,3D Mesh,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 3.64e+10 mệnh đề > 3e+08,2197,6084
+mesh3D4x4x4,3D Mesh,Pairwise Encoding,pairwise,FEAS,FEAS,14.0,600.2,,3.0,Not recorded,,hết giờ,64,144
+mesh3D5x5x5,3D Mesh,Pairwise Encoding,pairwise,FEAS,FEAS,21.0,600.25,,3.0,Not recorded,,hết giờ,125,300
+mesh3D6x6x6,3D Mesh,Pairwise Encoding,pairwise,FEAS,FEAS,30.0,600.48,,3.0,Not recorded,,hết giờ,216,540
+mesh3D7x7x7,3D Mesh,Pairwise Encoding,pairwise,FEAS,FEAS,40.0,602.05,,3.0,Not recorded,,hết giờ,343,882
+mesh3D8x8x8,3D Mesh,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 4.15e+08 mệnh đề > 3e+08,512,1344
+mesh3D9x9x9,3D Mesh,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 1.24e+09 mệnh đề > 3e+08,729,1944
+nos4,Harwell-Boeing,Pairwise Encoding,pairwise,FEAS,FEAS,10.0,600.08,,3.0,Not recorded,,hết giờ,100,247
+nos6,Harwell-Boeing,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 8.42e+08 mệnh đề > 3e+08,675,1290
+path100,Path,Pairwise Encoding,pairwise,OPT,OPT,1.0,1.22,,1.0,Not recorded,,,100,99
+path1000,Path,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 2.00e+09 mệnh đề > 3e+08,1000,999
+path125,Path,Pairwise Encoding,pairwise,OPT,OPT,1.0,1.2,,1.0,Not recorded,,,125,124
+path150,Path,Pairwise Encoding,pairwise,OPT,OPT,1.0,1.2,,1.0,Not recorded,,,150,149
+path175,Path,Pairwise Encoding,pairwise,OPT,OPT,1.0,1.2,,1.0,Not recorded,,,175,174
+path20,Path,Pairwise Encoding,pairwise,OPT,OPT,1.0,1.22,,1.0,Not recorded,,,20,19
+path200,Path,Pairwise Encoding,pairwise,OPT,OPT,1.0,1.22,,1.0,Not recorded,,,200,199
+path25,Path,Pairwise Encoding,pairwise,OPT,OPT,1.0,1.22,,1.0,Not recorded,,,25,24
+path30,Path,Pairwise Encoding,pairwise,OPT,OPT,1.0,1.22,,1.0,Not recorded,,,30,29
+path300,Path,Pairwise Encoding,pairwise,OPT,OPT,1.0,1.22,,1.0,Not recorded,,,300,299
+path35,Path,Pairwise Encoding,pairwise,OPT,OPT,1.0,1.22,,1.0,Not recorded,,,35,34
+path40,Path,Pairwise Encoding,pairwise,OPT,OPT,1.0,1.22,,1.0,Not recorded,,,40,39
+path475,Path,Pairwise Encoding,pairwise,OPT,OPT,1.0,1.22,,1.0,Not recorded,,,475,474
+path650,Path,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 5.47e+08 mệnh đề > 3e+08,650,649
+path825,Path,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 1.12e+09 mệnh đề > 3e+08,825,824
+pores_1,Harwell-Boeing,Pairwise Encoding,pairwise,OPT,OPT,7.0,3.23,,7.0,Not recorded,,,30,103
+rgg010,Harwell-Boeing,Pairwise Encoding,pairwise,OPT,OPT,5.0,1.22,,5.0,Not recorded,,,10,45
+sherman4,Harwell-Boeing,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 5.03e+08 mệnh đề > 3e+08,546,1341
+tree10x2,Tree,Pairwise Encoding,pairwise,OPT,OPT,28.0,133.2,,28.0,Not recorded,,,111,110
+tree13x2,Tree,Pairwise Encoding,pairwise,FEAS,FEAS,54.0,600.19,,7.0,Not recorded,,hết giờ,183,182
+tree17x2,Tree,Pairwise Encoding,pairwise,FEAS,FEAS,144.0,600.3,,9.0,Not recorded,,hết giờ,307,306
+tree21x2,Tree,Pairwise Encoding,pairwise,FEAS,FEAS,231.0,600.41,,11.0,Not recorded,,hết giờ,463,462
+tree25x2,Tree,Pairwise Encoding,pairwise,FEAS,FEAS,325.0,600.17,,13.0,Not recorded,,hết giờ,651,650
+tree2x4,Tree,Pairwise Encoding,pairwise,OPT,OPT,4.0,3.53,,4.0,Not recorded,,,31,30
+tree2x7,Tree,Pairwise Encoding,pairwise,FEAS,FEAS,55.0,600.59,,2.0,Not recorded,,hết giờ,255,254
+tree2x9,Tree,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 1.60e+09 mệnh đề > 3e+08,1023,1022
+tree3x3,Tree,Pairwise Encoding,pairwise,OPT,OPT,7.0,5.66,,7.0,Not recorded,,,40,39
+tree3x4,Tree,Pairwise Encoding,pairwise,FEAS,FEAS,16.0,600.27,,2.0,Not recorded,,hết giờ,121,120
+tree5x3,Tree,Pairwise Encoding,pairwise,FEAS,FEAS,33.0,600.22,,3.0,Not recorded,,hết giờ,156,155
+tree5x4,Tree,Pairwise Encoding,pairwise,SKIP,SKIP,,0.0,,,Not recorded,,dự báo 4.77e+08 mệnh đề > 3e+08,781,780
+will57,Harwell-Boeing,Pairwise Encoding,pairwise,OPT,OPT,6.0,69.52,,6.0,Not recorded,,,57,127
